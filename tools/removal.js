@@ -189,10 +189,13 @@ function consentLines(issue, comments) {
   const out = [];
   if (issue && issue.user && issue.user.type !== 'Bot') {
     const t = new Set(I.tickedIn(issue.body));
-    for (const b of I.BOXES.consent.filter((x) => /consent|同意している/.test(x[0]) && /consents? to|同意/.test(x[0]))) if (t.has(b[0]) || t.has(b[1])) out.push({ day: jstDay(issue.created_at), login: issue.user.login, words: b[0], issue: issue.number });
+    /* The boxes of the form now, and the box by which, until 2026-11-30, the submitter consented to the review by three language
+     * models: the record of what was given before then is kept (tools/words.js). */
+    const W0 = require('./words.js');
+    for (const b of I.BOXES.consent.filter((x) => /consent|同意している/.test(x[0]) && /consents? to|同意/.test(x[0])).concat([W0.PAST_REVIEW_BOX])) if (t.has(b[0]) || t.has(b[1])) out.push({ day: jstDay(issue.created_at), login: issue.user.login, words: b[0], issue: issue.number });
   }
   const W = require('./words.js');
-  const fixed = [W.AGREE_CHECKED, I.AGREE, W.CONSENT, W.CONSENT_JA];
+  const fixed = [W.PAST_AGREE_CHECKED, I.AGREE, W.PAST_CONSENT, W.PAST_CONSENT_JA];
   const sq = (s) => String(s || '').replace(/\s+/g, ' ').trim().toLowerCase();
   for (const c of comments || []) {
     if (!c.user || c.user.type === 'Bot') continue;
