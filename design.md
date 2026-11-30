@@ -1,6 +1,6 @@
 # Legal handling of the design
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [デザインに関する法的な扱い（日本語訳）](./design.ja.md). It is a translation; where the two differ, the English text applies.
 

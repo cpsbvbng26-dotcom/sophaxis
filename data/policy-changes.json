@@ -1,5 +1,27 @@
 [
   {
+    "date": "2026-11-30",
+    "policies": ["takedown"],
+    "from": "2026-12-14",
+    "title": "Information harmful to minors taken offline",
+    "text": "From 2026-12-14, when the operator learns that a record page, an abstract or a PDF copy on Sophaxis carries information harmful to youth, as Article 2(3) and (4) of Japan's Youth Internet Act define and illustrate it, the operator takes the material concerned offline and keeps it offline, after asking the authors as the Takedown Policy sets out, except where the harm requires it at once; the record itself is removed only in the four cases of that policy. Sophaxis cannot tell the age of a reader, so this is the only measure it can take. Since its publication on 2026-11-30, such information can be reported by a removal issue or by email, and the decision is kept in the removal issue and in the history of the repository. The operator applies Articles 21 to 23 of the Act as if it were a specified server administrator. This narrows what authors can keep on the site, so it is announced on the top page at least 14 days ahead.",
+    "ja": "2026-12-14 から、Sophaxis の記録の頁・要旨・PDF の写しに、青少年インターネット環境整備法第2条第3項・第4項の青少年有害情報があると運営者が知ったときは、削除の規程のとおり著者に尋ねたうえで、その素材を見えないようにし、そのままにします。害がすぐの措置を求めるときは、尋ねる前に行います。記録そのものを削除するのは、削除の規程の四つの場合だけです。Sophaxis は読者の年齢を知ることができないので、取れる措置はこれだけです。2026-11-30 の公開から、青少年有害情報は削除の issue かメールで知らせることができ、決めたことは削除の issue とリポジトリの履歴に残します。著者の立場を狭めるので、14 日前にトップの頁で告知します。"
+  },
+  {
+    "date": "2026-11-30",
+    "policies": ["terms"],
+    "title": "The information that Article 3(1) of the Consumer Contract Act asks for",
+    "text": "The Terms of Use name Article 3(1) of Japan's Consumer Contract Act, which asks a business operator to endeavour to make the terms clear and plain, to give the information needed to ask to be shown standard terms unless they can easily be read, and to give, on request, the information needed to exercise a right to cancel. The Terms can be read at any time on their page, and the operator gives, on request, by a comment in a submission issue or by email, the information needed to end an agreement under them, to withdraw a work or to withdraw a consent. This narrows no right, so it is in effect since its publication on 2026-11-30.",
+    "ja": "利用規約は、日本の消費者契約法第3条第1項を挙げます。事業者に、条項を明確で平易なものにすること、定型約款を容易に知り得る状態に置いていないときは表示の請求に必要な情報を示すこと、求めに応じて解除権の行使に必要な情報を示すことに努めるよう求める条です。規約はいつでもその頁で読めます。運営者は、投稿の issue のコメントかメールで求められれば、規約による合意を終えること、作品を撤回すること、同意を撤回することに必要な情報を示します。権利を狭めないので、2026-11-30 の公開から効力を持ちます。"
+  },
+  {
+    "date": "2026-11-30",
+    "policies": ["copyright", "privacy", "takedown", "terms"],
+    "title": "The quotations of Japanese law give 2026-11-30",
+    "text": "On 2026-11-30 every article of Japanese law that the weekly watch keeps was fetched again from the e-Gov law API by tools/statutes.js and was the same as recorded, and five articles joined the watch: Articles 2, 21, 22 and 23 of the Youth Internet Act and Article 3 of the Consumer Contract Act, which two fetches of the same day gave with the same SHA-256. The quotations under the policies now give 2026-11-30. These are facts, not new rules: no right or duty changes.",
+    "ja": "2026-11-30 に、週に一度の見張りが記している日本の法令の条を、`tools/statutes.js` で e-Gov 法令 API からすべて取り寄せ直し、どれも記した文と同じでした。青少年インターネット環境整備法第2条・第21条・第22条・第23条と消費者契約法第3条の五つを、見張りに新しく記しました。この五つは、同じ日の二つの取り寄せで同じ SHA-256 でした。規程の下の引用は、2026-11-30 を示します。事実を記したもので、新しい決まりではありません。権利も義務も変わりません。"
+  },
+  {
     "date": "2026-11-26",
     "policies": ["takedown"],
     "title": "The Zenodo community and the identical relation named among what a removal leaves",

@@ -1,6 +1,6 @@
 # Disclaimer
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [免責事項（日本語訳）](./disclaimer.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -175,6 +175,10 @@ Sophaxis has no arrangement with Anthropic, receives nothing from it, and does n
 
 Sophaxis links to repositories, DOIs and other sites that it does not control.
 It is not responsible for their content, their availability or their terms, unless the law makes the operator responsible for them.
+
+## Social media
+
+Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too.
 
 ## Availability
 
