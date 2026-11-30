@@ -6241,8 +6241,8 @@ console.log('\n121. Dates are Japan time, and never earlier than the day the cha
   const mut = (f, a, b) => Object.assign({}, real, { [f]: real[f].replace(a, b) });
   const feedWith = (fn) => Object.assign({}, real, { [CH]: JSON.stringify(fn(JSON.parse(real[CH]))) });
   const breaks = [
-    ['the Copyright Policy dated back to the clock of the work', mut('policies/copyright.md', 'Last updated: 2026-11-23.', 'Last updated: 2026-11-14.'), facts],
-    ['its translation dated back', mut('policies/copyright.ja.md', '最終更新：2026-11-23。', '最終更新：2026-11-14。'), facts],
+    ['the Copyright Policy dated back to the clock of the work', mut('policies/copyright.md', 'Last updated: 2026-11-30.', 'Last updated: 2026-11-14.'), facts],
+    ['its translation dated back', mut('policies/copyright.ja.md', '最終更新：2026-11-30。', '最終更新：2026-11-14。'), facts],
     ['the page for repositories dated back', mut('repositories.md', 'Last updated: 2026-11-23.', 'Last updated: 2026-11-22.'), facts],
     ['the translation of the page in plain words dated back', mut('easy.ja.md', '最終更新：2026-11-23。', '最終更新：2026-11-22。'), facts],
     ['the page of policies dated back to the day before its English text', mut('policy.ja.md', '最終更新：2026-11-20。', '最終更新：2026-11-19。'), facts],
@@ -10796,7 +10796,10 @@ console.log('\n151. What stays at Zenodo after a removal (2026-11-26): the Sopha
     try { feed = JSON.parse(x['data/policy-changes.json']); } catch (e) { bad.push('the feed does not parse'); }
     const e = feed.find((c) => c.title === 'The Zenodo community and the identical relation named among what a removal leaves');
     if (!e || e.date !== SEEN || e.from || JSON.stringify(e.policies) !== '["takedown"]' || !String(e.text).endsWith('These are facts, not new rules: no right or duty changes.') || !String(e.ja || '').endsWith('権利も義務も変わりません。')) bad.push('the feed entry of ' + SEEN);
-    for (const f of ['policies/takedown.md', 'policies/takedown.ja.md']) if (!String(x[f] || '').includes(f.endsWith('.ja.md') ? '最終更新：' + SEEN + '。' : 'Last updated: ' + SEEN + '.')) bad.push(f + ': not dated ' + SEEN);
+    /* The policy is dated by the newest entry of the feed that names it, which is not earlier than SEEN (2026-11-30: a later change moved the date). */
+    const dated = feed.filter((c) => (c.policies || []).includes('takedown')).map((c) => c.date).sort().pop() || '';
+    if (dated < SEEN) bad.push('the newest entry of the feed for the Takedown Policy is earlier than ' + SEEN);
+    for (const f of ['policies/takedown.md', 'policies/takedown.ja.md']) if (!String(x[f] || '').includes(f.endsWith('.ja.md') ? '最終更新：' + dated + '。' : 'Last updated: ' + dated + '.')) bad.push(f + ': not dated ' + dated);
     /* The removed work by its id only: no DOI of a version it listed, no DOI of all its versions, no title. */
     const dois = ((x.before || {}).versions || []).map((v) => v.doi);
     const title = String((x.before || {}).title || '');
@@ -10827,12 +10830,132 @@ console.log('\n151. What stays at Zenodo after a removal (2026-11-26): the Sopha
     ['the built page without the item', w151('site/policies/takedown.html', 'The Zenodo record of a removed work can stay', 'The record of a removed work can stay')],
     ['the feed entry under another policy', w151('data/policy-changes.json', '"policies": ["takedown"],\n    "title": "The Zenodo community', '"policies": ["privacy"],\n    "title": "The Zenodo community')],
     ['a task left to the owner', w151('README.md', 'which Claude cannot reach.\n', 'which Claude cannot reach. The operator should remove it.\n')],
-    ['the policy dated earlier', w151('policies/takedown.md', 'Last updated: 2026-11-26.', 'Last updated: 2026-11-25.')],
+    ['the policy dated earlier', w151('policies/takedown.md', 'Last updated: 2026-11-30.', 'Last updated: 2026-11-25.')],
     ['the changelog without the check', w151('CHANGELOG.md', 'A new check (151)', 'A check')],
   ];
   const missed151 = B151.filter(([, b]) => problems151(b).length === 0).map(([k]) => k);
   ok('break on purpose: each of ' + B151.length + ' ways (' + B151.map(([k]) => k).join(', ') + ') fails', missed151.length === 0, missed151.join(' / '));
   ok('the changelog gives the ' + B151.length + ' break tests of this check', real151['CHANGELOG.md'].includes('fails in each of ' + B151.length + ' ways it is broken on purpose.'));
+}
+
+console.log('\n152. The law made firm on 2026-11-30: the section on information harmful to minors (Youth Internet Act, Articles 2 and 21 to 23) in both languages with its day of effect 14 days ahead, the effort duties of Article 3(1) of the Consumer Contract Act in the Terms, the five articles in the weekly watch, the statement that only social media is run loosely in the Disclaimer, the audit and the review, and the changelog');
+{
+  /* The owner asked on 2026-11-30 for Sophaxis to be made as firm in law as it can be, and for every site to say that only social media is
+   * run loosely, in the words the owner gave. Claude decided the rest. The day of effect of the measure under Article 21 is 14 days after
+   * the announcement, because it narrows what authors can keep on the site (Terms, "Changes and closure"). */
+  const DAY = '2026-11-30', FROM = '2026-12-14';
+  const F152 = ['disclaimer.md', 'disclaimer.ja.md', 'site/disclaimer.html', 'site/disclaimer.ja.html', 'policies/takedown.md', 'policies/takedown.ja.md',
+    'site/policies/takedown.html', 'site/policies/takedown.ja.html', 'policies/terms.md', 'policies/terms.ja.md', 'site/policies/terms.html', 'site/policies/terms.ja.html',
+    'data/policy-changes.json', 'site.json', 'site/index.html', 'site/index.ja.html', 'docs/legal-audit-2026-11-12.md', 'docs/legal-review.md',
+    'verification/statutes.json', 'verification/statutes-texts.json', 'CHANGELOG.md'];
+  const real152 = Object.fromEntries(F152.map((f) => [f, read(path.join(ROOT, f))]));
+  const SNS_EN = "Only social media is run loosely. The operator's social media posts are outside this site's policies and checks, and are not verified as strictly as this site. Where a social media post and this site differ, this site prevails. Social media posts form no part of this site's terms or commitments. The looseness concerns only how strictly posts are checked; the law is observed on social media too.";
+  const SNS_JA = 'SNS だけは、緩く運用しています。運営者の SNS の投稿は、このサイトの規程と検査の対象の外にあり、このサイトほど厳密には確かめていません。SNS の投稿とこのサイトの記載が食い違うときは、このサイトの記載が正です。SNS の投稿は、このサイトの規程や約束の一部ではありません。緩いのは確かめの厳密さのことで、法令は SNS でも守ります。';
+  const YOUTH_EN = ['## Information harmful to minors\n', 'so the operator applies Articles 21 to 23 of the Youth Internet Act to Sophaxis as if the operator were such an administrator.',
+    'this is the system for receiving reports that Article 22 of the Youth Internet Act asks for.',
+    'From ' + FROM + ', when the operator learns that a record page, an abstract or a PDF copy on Sophaxis carries information harmful to youth, the operator takes the material concerned offline and keeps it offline, after asking the authors as under "What happens" above, except where the harm requires it at once.',
+    'Until ' + FROM + ', such material is handled under the other provisions of this policy.', 'The record itself is removed only in the four cases above.',
+    'this is the record of the measure that Article 23 of the Youth Internet Act asks for.', '<!-- text: Youth Internet Act 2; Youth Internet Act 21; Youth Internet Act 22; Youth Internet Act 23 -->'];
+  const YOUTH_JA = ['## 青少年有害情報\n', '自らをこの管理者であるものとみなして、青少年インターネット環境整備法第21条から第23条を Sophaxis に当てます。',
+    'これが、青少年インターネット環境整備法第22条の求める、連絡を受け付ける体制です。',
+    FROM + ' から、Sophaxis の記録の頁・要旨・PDF の写しに青少年有害情報があると運営者が知ったときは、上の「求めを受けた後」のとおり著者に尋ねたうえで、その素材を見えないようにし、そのままにします。',
+    FROM + ' までは、そうした素材は、この規程のほかの定めのとおりに扱います。', '記録そのものを削除するのは、上の四つの場合だけです。',
+    'これが、青少年インターネット環境整備法第23条の求める、措置の記録です。', '<!-- text: Youth Internet Act 2; Youth Internet Act 21; Youth Internet Act 22; Youth Internet Act 23 -->'];
+  const TERMS_EN = 'On request, by a comment in a submission issue or by email, the operator gives the information needed to end an agreement under these terms, to withdraw a work or to withdraw a consent;';
+  const TERMS_JA = '運営者は、投稿の issue のコメントかメールで求められれば、この規約による合意を終えること、作品を撤回すること、同意を撤回することに必要な情報を示します。';
+  const NOTICE = 'From ' + FROM + ', when the operator learns that a record page, an abstract or a PDF copy carries information harmful to youth, as Japan\'s Youth Internet Act defines it, the operator takes the material concerned offline and keeps it offline, after asking the authors as the Takedown Policy sets out;';
+  const WATCHED = [['Youth Internet Act', '2', '420AC1000000079'], ['Youth Internet Act', '21', '420AC1000000079'], ['Youth Internet Act', '22', '420AC1000000079'], ['Youth Internet Act', '23', '420AC1000000079'], ['Consumer Contract Act', '3', '412AC0000000061']];
+  const crypto152 = require('crypto');
+  const secOf = (t, h) => { const s = String(t || ''); const i = s.indexOf('\n' + h); if (i < 0) return ''; const j = s.indexOf('\n## ', i + h.length + 1); return s.slice(i, j < 0 ? s.length : j); };
+  function problems152(x) {
+    const bad = [];
+    /* The Disclaimer: the owner's words, each in its own section, before the section on availability, and no account named or linked. */
+    const den = secOf(x['disclaimer.md'], '## Social media\n'), dja = secOf(x['disclaimer.ja.md'], '## SNS\n');
+    if (!den.includes('\n' + SNS_EN + '\n')) bad.push('disclaimer.md: the words on social media');
+    if (!dja.includes('\n' + SNS_JA + '\n')) bad.push('disclaimer.ja.md: the words on SNS');
+    if (String(x['disclaimer.md']).indexOf('\n## Social media\n') > String(x['disclaimer.md']).indexOf('\n## Availability\n')) bad.push('disclaimer.md: the section after Availability');
+    if (/https?:|@\w|x\.com|twitter/i.test(den + dja)) bad.push('the section on social media names or links an account');
+    if (!String(x['site/disclaimer.html']).includes(esc152(SNS_EN))) bad.push('site/disclaimer.html: the words');
+    if (!String(x['site/disclaimer.ja.html']).includes(SNS_JA)) bad.push('site/disclaimer.ja.html: the words');
+    /* The Takedown Policy: the section in both languages, its quotations, and the built pages. */
+    const ten = secOf(x['policies/takedown.md'], '## Information harmful to minors\n'), tja = secOf(x['policies/takedown.ja.md'], '## 青少年有害情報\n');
+    YOUTH_EN.slice(1).forEach((s) => { if (!ten.includes(s)) bad.push('policies/takedown.md: ' + s.slice(0, 40)); });
+    YOUTH_JA.slice(1).forEach((s) => { if (!tja.includes(s)) bad.push('policies/takedown.ja.md: ' + s.slice(0, 20)); });
+    if (!/\nA record is removed in four cases\.\n/.test(String(x['policies/takedown.md']))) bad.push('the Takedown Policy no longer counts four cases');
+    for (const [f, h] of [['site/policies/takedown.html', 'Information harmful to minors'], ['site/policies/takedown.ja.html', '青少年有害情報']]) {
+      const html = String(x[f] || '');
+      if (!html.includes('>' + h + '</h2>') || !html.includes('https://laws.e-gov.go.jp/api/1/lawdata/420AC1000000079') || /not yet among the texts the weekly watch confirms|まだ週に一度の見張りには入っていません/.test(html)) bad.push(f + ': the section and its quotations');
+    }
+    for (const f of ['policies/takedown.md', 'policies/terms.md', 'disclaimer.md']) if (!String(x[f]).includes('Last updated: ' + DAY + '.')) bad.push(f + ': not dated ' + DAY);
+    for (const f of ['policies/takedown.ja.md', 'policies/terms.ja.md', 'disclaimer.ja.md']) if (!String(x[f]).includes('最終更新：' + DAY + '。')) bad.push(f + ': not dated ' + DAY);
+    /* The Terms: Article 3(1) of the Consumer Contract Act, and its quotation. */
+    if (!String(x['policies/terms.md']).includes(TERMS_EN) || !String(x['policies/terms.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.md: Article 3(1)');
+    if (!String(x['policies/terms.ja.md']).includes(TERMS_JA) || !String(x['policies/terms.ja.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.ja.md: Article 3(1)');
+    if (!String(x['site/policies/terms.html']).includes(esc152(TERMS_EN)) || !String(x['site/policies/terms.ja.html']).includes(TERMS_JA)) bad.push('the built Terms: Article 3(1)');
+    /* The feed and the top pages: the narrowing announced at least 14 days ahead, in both languages. */
+    let feed = [];
+    try { feed = JSON.parse(x['data/policy-changes.json']); } catch (e) { bad.push('the feed does not parse'); }
+    const y = feed.find((c) => c.title === 'Information harmful to minors taken offline');
+    if (!y || y.date !== DAY || y.from !== FROM || JSON.stringify(y.policies) !== '["takedown"]' || (Date.parse(y.from) - Date.parse(y.date)) / 86400000 < 14 || !String(y.ja || '').startsWith(FROM + ' から')) bad.push('the feed entry of the measure');
+    const tm = feed.find((c) => c.title === 'The information that Article 3(1) of the Consumer Contract Act asks for');
+    if (!tm || tm.date !== DAY || tm.from !== undefined || JSON.stringify(tm.policies) !== '["terms"]') bad.push('the feed entry of Article 3(1)');
+    let site = {};
+    try { site = JSON.parse(x['site.json']); } catch (e) { bad.push('site.json does not parse'); }
+    if (!String(((site.termsNotice || {}).text) || '').includes(NOTICE)) bad.push('the notice on the top page');
+    if (!String(x['site/index.html']).includes(esc152(NOTICE)) || !String(x['site/index.ja.html']).includes(esc152(String((y || {}).ja || '-')))) bad.push('the built top pages');
+    /* The weekly watch: the five articles, each with the SHA-256 of its text. */
+    let st = { statutes: [] }, tx = {};
+    try { st = JSON.parse(x['verification/statutes.json']); tx = JSON.parse(x['verification/statutes-texts.json']); } catch (e) { bad.push('the watch does not parse'); }
+    for (const [n, a, id] of WATCHED) {
+      const e = (st.statutes || []).find((s) => s.name === n && s.article === a && s.law_id === id);
+      const t = tx[n + ' Article ' + a];
+      if (!e || !t || crypto152.createHash('sha256').update(t).digest('hex') !== e.sha256) bad.push('the watch: ' + n + ' Article ' + a);
+    }
+    if (st.recorded !== DAY) bad.push('the watch is not recorded on ' + DAY);
+    /* The record and the review. */
+    const au = secOf(x['docs/legal-audit-2026-11-12.md'], '## 2026-11-30：法の詰めと SNS の断り\n');
+    const rows = au.split('\n').filter((l) => /^\| [^-]/.test(l) && !l.startsWith('| 箇所 ')).map((l) => l.split(' | ').map((c) => c.replace(/^\| |\s\|$/g, '')));
+    const JUD = ['誤り', '根拠不足', '漏れ', '表現', '問題なし'];
+    const tally = 'この表の判定は、' + JUD.filter((j) => rows.some((r) => r[4] === j)).map((j) => j + ' ' + rows.filter((r) => r[4] === j).length).join('、') + ' です。';
+    if (rows.length !== 5 || !au.includes('\n' + tally + '\n') || !au.includes('SNS の断り') || !au.includes('読んでいません') || !au.includes('\nこの節も、弁護士は見ていません。\n')) bad.push('the audit: the table, its count or what was not read');
+    if (!String(x['docs/legal-audit-2026-11-12.md']).includes('\n## 2026-11-30：法の詰めと SNS の断り\n') || String(x['docs/legal-audit-2026-11-12.md']).indexOf('\n## 2026-11-30：法の詰めと SNS の断り\n') > String(x['docs/legal-audit-2026-11-12.md']).indexOf('\n## この記録について\n')) bad.push('the audit: the section');
+    const rv = String(x['docs/legal-review.md'] || '');
+    if (!rv.includes('\n### Youth, the effort duties of the Terms, email and advertising (2026-11-30)\n') || !rv.includes('The designation of representations whose nature as a business operator\'s representation general consumers find hard to tell was not read') || !rv.includes('the owner gave the words on 2026-11-30.')) bad.push('the review');
+    /* Nothing is left to the owner. */
+    const said = [den, dja, ten, tja, TERMS_EN, TERMS_JA, (y || {}).text || '', (y || {}).ja || '', au].join('\n');
+    if (/\b(?:please|you should|needs? to|has to|the owner will)\b|してください|お願い/i.test(said)) bad.push('a task left to the owner');
+    const ch = String(x['CHANGELOG.md'] || '').split('\n').find((l) => l.startsWith('- The law made firm, and only social media run loosely')) || '';
+    if (!ch.includes('A new check (152)') || !/fails in each of \d+ ways it is broken on purpose\.$/.test(ch)) bad.push('the changelog');
+    return bad;
+  }
+  function esc152(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  const now152 = problems152(real152);
+  ok('the law made firm on ' + DAY + ': the Disclaimer on social media in the owner\'s words, the section on information harmful to minors in both languages and its built pages, Article 3(1) of the Consumer Contract Act in the Terms, the feed and the top pages with the day of effect ' + FROM + ', the five articles in the weekly watch, the audit with its count, the review, and no task left to the owner',
+    now152.length === 0, now152.join(' / '));
+  const w152 = (f, a, b) => Object.assign({}, real152, { [f]: String(real152[f]).replace(a, b) });
+  const B152 = [
+    ['the English words on social media changed', w152('disclaimer.md', 'this site prevails.', 'the post prevails.')],
+    ['the Japanese words without the law', w152('disclaimer.ja.md', '法令は SNS でも守ります。', 'SNS では何でもします。')],
+    ['an account named in the section', w152('disclaimer.md', 'Only social media is run loosely.', 'Only social media (@SophaxisX) is run loosely.')],
+    ['the built page without the words', w152('site/disclaimer.ja.html', 'SNS だけは、緩く運用しています。', 'SNS も厳密に運用しています。')],
+    ['the measure in effect at once', w152('policies/takedown.md', 'From ' + FROM + ', when the operator learns', 'From ' + DAY + ', when the operator learns')],
+    ['the Japanese section without the record of Article 23', w152('policies/takedown.ja.md', 'これが、青少年インターネット環境整備法第23条の求める、措置の記録です。', '')],
+    ['a fifth case of removal', w152('policies/takedown.md', 'A record is removed in four cases.', 'A record is removed in five cases.')],
+    ['the quotation line without Article 22', w152('policies/takedown.md', 'Youth Internet Act 21; Youth Internet Act 22;', 'Youth Internet Act 21;')],
+    ['the Terms without the information on request', w152('policies/terms.md', TERMS_EN, '')],
+    ['the feed entry 13 days ahead', w152('data/policy-changes.json', '"from": "' + FROM + '"', '"from": "2026-12-13"')],
+    ['the notice on the top page without the measure', w152('site.json', NOTICE, '')],
+    ['a watched text that does not match its hash', w152('verification/statutes-texts.json', '国民からの連絡を受け付けるための体制を整備するよう努めなければならない。', '国民からの連絡を受け付けるよう努めなければならない。')],
+    ['the watch on an earlier day', w152('verification/statutes.json', '"recorded": "' + DAY + '"', '"recorded": "2026-11-22"')],
+    ['the audit with a wrong count', w152('docs/legal-audit-2026-11-12.md', 'この表の判定は、漏れ 3、問題なし 2 です。', 'この表の判定は、漏れ 2、問題なし 3 です。')],
+    ['the review claims the designation was read', w152('docs/legal-review.md', 'general consumers find hard to tell was not read', 'general consumers find hard to tell was read')],
+    ['a task left to the owner', w152('policies/takedown.md', 'Sophaxis does not put out such information itself.', 'Sophaxis does not put out such information itself. The owner has to check every page.')],
+    ['the Terms dated earlier', w152('policies/terms.ja.md', '最終更新：' + DAY + '。', '最終更新：2026-11-23。')],
+    ['the changelog without the check', w152('CHANGELOG.md', 'A new check (152)', 'A check')],
+  ];
+  const missed152 = B152.filter(([, b]) => problems152(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B152.length + ' ways (' + B152.map(([k]) => k).join(', ') + ') fails', missed152.length === 0, missed152.join(' / '));
+  ok('the changelog gives the ' + B152.length + ' break tests of this check', real152['CHANGELOG.md'].includes('fails in each of ' + B152.length + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
