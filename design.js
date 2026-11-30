@@ -170,7 +170,7 @@ const decl = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(';');
  * - Japanese breaks lines strictly and keeps the words of a heading together; paragraphs avoid a last line of one word.
  * - Links are underlined thinly, below the descenders, and more strongly under the pointer.
  * - The header: the name on its own line; under it the five places on the left and the other language on the right, divided
- *   by a rule. The places are in small capitals of the sans list, without an underline until the pointer or the focus is on one.
+ *   by a rule. The places are in spaced capitals of the sans list, without an underline until the pointer or the focus is on one.
  * - A title is set in the regular weight, larger on a screen, as on a title page; on a screen each section of a page opens with a
  *   short bar of the accent, the width of the logo's S; a third-level heading in English is set in italic. On paper the sizes and
  *   the spacing of the site stay as they were, so that the leaflet still fits one sheet.
@@ -191,7 +191,7 @@ const ROOM = [
   '.toc ul{columns:2 14rem;column-gap:2rem}.toc li{break-inside:avoid}::selection{background:var(--accent);color:var(--card)}',
 ].join('\n');
 
-/* The icons as pixels (2026-12-01): the SHA-256 of the RGBA pixels of each icon file, frame by frame, as drawn on 2026-10-30.
+/* The icons as pixels (2026-12-01): the SHA-256 of the RGBA pixels of each icon file, frame by frame, as they were drawn before 2026-12-01.
  * On 2026-12-01 the three files were stored again more compactly, without changing a pixel, so that the heaviest page with what
  * it loads stays within 100,000 bytes; the check decodes them and compares their pixels with these. */
 const ICON_PIXELS = {
