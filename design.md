@@ -1,6 +1,6 @@
 # Legal handling of the design
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 Japanese: [デザインに関する法的な扱い（日本語訳）](./design.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -30,6 +30,7 @@ The site serves nothing else of its look as a file: no font, no stylesheet and n
 The [Licence Policy](./policies/licences.md) names two licences of this site: CC BY 4.0 for its text and MIT for its code.
 It names no licence for the logo, the icons, the badge or the share cards, and this page adds none.
 How the logo may be used is on the page [Name, logo and badge](./brand.md).
+On 2026-12-01 the three icon files were stored again more compactly, with the same pixels. The check decodes each file and compares its pixels with the record in `design.js`.
 
 ## Fonts
 
