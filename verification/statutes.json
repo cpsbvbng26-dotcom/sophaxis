@@ -802,6 +802,51 @@
       "article": "8",
       "title": "障害を理由とする差別の解消の推進に関する法律",
       "sha256": "0a058f1f4e2e5968d50afd70576a381409a1e62d19e629036114dea9139934f2"
+    },
+    {
+      "law": "policies/takedown.md: Information harmful to minors",
+      "name": "Youth Internet Act",
+      "label": "Article 2",
+      "law_id": "420AC1000000079",
+      "article": "2",
+      "sha256": "0e4eaf0a640083cddc8ffc7772dcf492600d8955148f1cf9336ccb4a44bc29fd",
+      "title": "青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律"
+    },
+    {
+      "law": "policies/takedown.md: Information harmful to minors",
+      "name": "Youth Internet Act",
+      "label": "Article 21",
+      "law_id": "420AC1000000079",
+      "article": "21",
+      "sha256": "3fc60e44a5b32a33c9c8499ef8a9917ee5a11d5319f02deab1253e8a976f4d00",
+      "title": "青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律"
+    },
+    {
+      "law": "policies/takedown.md: Information harmful to minors",
+      "name": "Youth Internet Act",
+      "label": "Article 22",
+      "law_id": "420AC1000000079",
+      "article": "22",
+      "sha256": "37ab65365d178af991262c02dcf453211e4601719c7778b05a1398f030dcadb4",
+      "title": "青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律"
+    },
+    {
+      "law": "policies/takedown.md: Information harmful to minors",
+      "name": "Youth Internet Act",
+      "label": "Article 23",
+      "law_id": "420AC1000000079",
+      "article": "23",
+      "sha256": "d7dd30aabbe2204fe0cb4f08d62e265361c9f61c54a901352d06fb9e002fcef0",
+      "title": "青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律"
+    },
+    {
+      "law": "policies/terms.md: No warranty",
+      "name": "Consumer Contract Act",
+      "label": "Article 3",
+      "law_id": "412AC0000000061",
+      "article": "3",
+      "sha256": "b33c20e112f271cc652f5e249dfc179b3aa18a8cb6fb80e84f63918be33a37fa",
+      "title": "消費者契約法"
     }
   ],
   "policies": [
@@ -824,7 +869,7 @@
       "commit": "166eb97e485b7de3cd5dbaf8c8d16e4310fda46c"
     }
   ],
-  "recorded": "2026-11-22",
+  "recorded": "2026-11-30",
   "pages": [
     {
       "name": "Vercel Privacy Notice",
