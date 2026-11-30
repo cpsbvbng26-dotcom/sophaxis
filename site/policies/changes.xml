@@ -5,8 +5,32 @@
   <id>https://sophaxis.vercel.app/policies/changes.xml</id>
   <link rel="self" href="https://sophaxis.vercel.app/policies/changes.xml"/>
   <link href="https://sophaxis.vercel.app/policy.html"/>
-  <updated>2026-11-26T00:00:00Z</updated>
+  <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c47</id>
+    <title>Information harmful to minors taken offline</title>
+    <link href="https://sophaxis.vercel.app/policies/takedown.html" title="Takedown Policy"/>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>From 2026-12-14, when the operator learns that a record page, an abstract or a PDF copy on Sophaxis carries information harmful to youth, as Article 2(3) and (4) of Japan's Youth Internet Act define and illustrate it, the operator takes the material concerned offline and keeps it offline, after asking the authors as the Takedown Policy sets out, except where the harm requires it at once; the record itself is removed only in the four cases of that policy. Sophaxis cannot tell the age of a reader, so this is the only measure it can take. Since its publication on 2026-11-30, such information can be reported by a removal issue or by email, and the decision is kept in the removal issue and in the history of the repository. The operator applies Articles 21 to 23 of the Act as if it were a specified server administrator. This narrows what authors can keep on the site, so it is announced on the top page at least 14 days ahead. In effect from 2026-12-14. Policies: Takedown Policy.</summary>
+  </entry>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c46</id>
+    <title>The information that Article 3(1) of the Consumer Contract Act asks for</title>
+    <link href="https://sophaxis.vercel.app/policies/terms.html" title="Terms of Use"/>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>The Terms of Use name Article 3(1) of Japan's Consumer Contract Act, which asks a business operator to endeavour to make the terms clear and plain, to give the information needed to ask to be shown standard terms unless they can easily be read, and to give, on request, the information needed to exercise a right to cancel. The Terms can be read at any time on their page, and the operator gives, on request, by a comment in a submission issue or by email, the information needed to end an agreement under them, to withdraw a work or to withdraw a consent. This narrows no right, so it is in effect since its publication on 2026-11-30. Policies: Terms of Use.</summary>
+  </entry>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c45</id>
+    <title>The quotations of Japanese law give 2026-11-30</title>
+    <link href="https://sophaxis.vercel.app/policies/copyright.html" title="Copyright Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/takedown.html" title="Takedown Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/terms.html" title="Terms of Use"/>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>On 2026-11-30 every article of Japanese law that the weekly watch keeps was fetched again from the e-Gov law API by tools/statutes.js and was the same as recorded, and five articles joined the watch: Articles 2, 21, 22 and 23 of the Youth Internet Act and Article 3 of the Consumer Contract Act, which two fetches of the same day gave with the same SHA-256. The quotations under the policies now give 2026-11-30. These are facts, not new rules: no right or duty changes. Policies: Copyright Policy, Privacy Policy, Takedown Policy, Terms of Use.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c44</id>
     <title>The Zenodo community and the identical relation named among what a removal leaves</title>
