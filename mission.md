@@ -1,6 +1,6 @@
 # Statement of Purpose
 
-Last updated: 2026-11-14.
+Last updated: 2026-11-30.
 
 Japanese: [運営理念・声明（日本語訳）](./mission.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -62,7 +62,7 @@ By doing so, the operator aims to widen the opportunities to reach scholarly wor
 ## Article 9 (Generative models)
 
 1. Work made with language models or other generative models is accepted when the use is disclosed. A generative model is never made an author.
-2. At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written. Claude is not an author of Sophaxis. At present, in moderation, language models assist the review. They decide nothing ([Moderation Policy](./policies/moderation.md), [Transparency](./transparency.md)).
+2. At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written. Claude is not an author of Sophaxis. At present, no language model takes part in moderation. Since 2026-11-30, nothing written by anyone other than the operator is given to one, and the operator reads every submission ([Moderation Policy](./policies/moderation.md), [Transparency](./transparency.md)).
 
 ## Article 10 (Law, and the places where Sophaxis is not offered)
 

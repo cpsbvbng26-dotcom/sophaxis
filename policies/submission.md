@@ -1,6 +1,6 @@
 # Submission Policy
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [投稿の規程（日本語訳）](./submission.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -155,8 +155,9 @@ An email confirmation says the same, and the operator's reply links the Privacy 
 Saving the record to the Internet Archive needs a separate consent from every author, which the form asks and which may be left empty; without it the record is not saved there.
 Any author can withdraw a consent at any time, by a removal issue or by email.
 From 2026-12-01, under the checked intake, only the first way counts, and only for an author for whom the DOI metadata gives an ORCID iD.
-From the same day, the comment says, in place of the words above, "I agree to the listing of this work on Sophaxis, and I consent to the public parts of this submission, what I write in its issue among them, being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the Privacy Policy of Sophaxis sets out under "Services outside Japan"." and gives their ORCID iD.
-Before an author writes them, the [Privacy Policy](./privacy.md#services-outside-japan) gives the information that Japanese law asks to be given before such a consent: the country, the information on its system, and what each recipient says of its measures; the comment of the checked intake that asks for the confirmation links it.
+From the same day, the comment still says "I agree to the listing of this work on Sophaxis." and gives their ORCID iD.
+Until 2026-11-30, this policy said that from 2026-12-01 the words would also carry a consent to giving the submission to language models; since 2026-11-30, nothing written by anyone other than the operator is given to a language model, as the [Privacy Policy](./privacy.md#language-models-in-the-review) sets out. A comment with those longer words still counts as the confirmation, and the consent in them is not used.
+Before an author confirms, the [Privacy Policy](./privacy.md#services-outside-japan) gives the information that Japanese law asks to be given before the consent to the provision that the confirmation covers: the country, the information on its system, and what each recipient says of its measures; the comment of the checked intake that asks for the confirmation links it.
 An author for whom it gives none cannot confirm, and the work waits until the metadata at the repository names one.
 
 ## A researcher who vouches for a first submission
@@ -235,7 +236,7 @@ Sophaxis still charges nothing.
 
 Every author of the work agrees to its listing on Sophaxis.
 The authors have the right to share this version under its licence; if a journal has published the work, the publisher allows it.
-The submitter confirms both, and each point below, by ticking its box in the submission form, which has the same 30 boxes, in the same words and order.
+The submitter confirms both, and each point below, by ticking its box in the submission form, which has the same 29 boxes, in the same words and order.
 The automatic check in the issue refuses a submission unless every box of a group is ticked: the confirmations always, the consent and agreement from 2026-11-21, and where the authors live from 2026-11-22.
 
 ### Confirmations
@@ -257,7 +258,6 @@ The automatic check in the issue refuses a submission unless every box of a grou
 
 - I confirm that every author consents to the record being published and offered through OAI-PMH.
 - I confirm that every author consents to the record being provided to GitHub, Vercel and ORCID in the United States, as the [Privacy Policy](./privacy.md#services-outside-japan) sets out.
-- I confirm that every author consents to the public parts of this submission being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the [Privacy Policy](./privacy.md#services-outside-japan) sets out.
 - I agree to the [Terms of Use](./terms.md), in their version on the day of submission.
 - I agree to the settlement of disputes, and to the court named, under [Disputes](./terms.md#disputes) in the Terms of Use.
 - I agree that Sophaxis gives no warranty, as [No warranty](./terms.md#no-warranty) in the Terms of Use sets out.

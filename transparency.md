@@ -1,6 +1,6 @@
 # Transparency: a self-assessment
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [透明性の自己評価（日本語訳）](./transparency.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -108,7 +108,7 @@ The statements on funding, competing interests and research ethics are asked fro
 
 Met.
 The operator, who is at present the only moderator, accepts or declines each submission in its public issue, on the reasons the Moderation Policy lists; no fee exists that could influence a decision.
-Three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), assist the review, given only public parts by hand, and decide nothing; the Moderation Policy says so.
+Since 2026-11-30, no language model assists the review: nothing written by anyone other than the operator is given to one, and the operator reads every submission; the Moderation Policy says so. Until 2026-11-29, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) assisted it, given only public parts by hand, and decided nothing.
 No submission is guaranteed acceptance, and every record page says that acceptance is moderation, not peer review.
 The [Decisions by year](https://sophaxis.vercel.app/decisions.html) page counts the decisions, with the reasons and the time to a decision.
 

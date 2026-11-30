@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [よくある質問（日本語訳）](./faq.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -72,7 +72,7 @@ Sophaxis does not use GitHub or ORCID sign-in, asks no one for access to their a
 
 Yes. The site, its code and its policies were written with Claude Code (Anthropic) at the operator's request.
 The operator is responsible for them, and Claude is not an author.
-No language model decides on a submission.
+No language model decides on a submission, and, since 2026-11-30, nothing written by anyone other than the operator is given to a language model.
 See the [Disclaimer](./disclaimer.md).
 
 ## Can I use language models?

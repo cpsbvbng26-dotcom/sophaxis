@@ -1,6 +1,6 @@
 # Moderation Policy
 
-Last updated: 2026-11-21.
+Last updated: 2026-11-30.
 
 Japanese: [モデレーションの規程（日本語訳）](./moderation.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -52,25 +52,24 @@ Provisional registration is not acceptance. It ends when a moderator accepts or 
 
 A moderator accepts or declines a submission in its issue, and labels the issue `accepted` or `declined`.
 Every decision stays public in its issue.
-To help the review, the operator gives the public parts of a submission (the issue, the DOI metadata and the abstract) to three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), and compares what they point out.
-The operator does this by hand, in the chat of each service; no submission is sent to them automatically, and they are given nothing that is not already public.
-Since its publication on 2026-11-15, the operator does this only when every GitHub account whose writing is in what would be given has consented to it: the submitter, every co-author, a researcher who vouches and anyone who comments.
-The submitter consents by the box of the submission form on services outside Japan; anyone else consents by a comment in the issue with the fixed words that the [Privacy Policy](./privacy.md#language-models-in-the-review) gives.
-If one of them has not consented, no language model is used for that issue: a person reviews it, or it waits.
-Before anything is given, `tools/llm.js` reads the issue and its comments and lists every account that has written in it without consenting; the operator gives nothing while that list is not empty.
-Comments of bots and of the operator's own account are not counted.
+Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment and no notice, whoever wrote it, and even with consent.
+The operator reads every submission in person. The only help is the automatic check, which is ordinary code and uses no language model.
+The owner asked on 2026-11-30 that Sophaxis depend on language models as little as it can, and Claude decided this, because a person's writing then stays where that person put it, and no provision to a third party in a foreign country is made for the review.
 
-What the three providers' own texts say about training on what they are given, as fetched on 2026-11-15 by `tools/sources.js`:
+Before 2026-11-30, the operator gave the public parts of a submission (the issue, the DOI metadata and the abstract) to three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), by hand in the chat of each service, and compared what they pointed out.
+No submission was sent to them automatically, and they were given nothing that was not already public.
+From the publication of that rule on 2026-11-15, it was done only when every GitHub account whose writing was in what would be given had consented to it.
+The fixed words of that consent, and what was given, stay in the records, as the [Privacy Policy](./privacy.md#language-models-in-the-review) sets out.
+
+What the three providers' own texts said about training on what they were given, as fetched on 2026-11-15 by `tools/sources.js`:
 
 - Anthropic's Consumer Terms of Service: "We may use Materials to provide, maintain, and improve the Services and to develop other products and services, including training our models, unless you opt out of training through your account settings." Its Commercial Terms of Service, for business customers: "Anthropic may not train models on Customer Content from Services."
 - OpenAI's Terms of Use, read from the Internet Archive's copy of 2026-11-09, because OpenAI's own page asked for JavaScript and cookies: "If you do not want us to use your Content to train our models, you can opt out by following the instructions in this article". Its Services Agreement, for business customers, from the Internet Archive's copy of 2026-11-10: "OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use."
 - xAI's Terms of Service for consumers: "When logged into our Service, you can select whether or not you want us to use your User Content to improve our products and services and train our models." Its Terms of Service for enterprises: "SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems or to develop any new products, services, or features, subject to disclosures to Customer and Customer-controlled user settings."
 
-The operator gives the public parts by hand in the chat of each service.
-Which of these terms govern the operator's accounts, and whether training is turned off in them, the operator has not shown, and this policy states neither.
+Which of these terms governed the operator's accounts, and whether training was turned off in them, the operator has not shown, and this policy states neither.
 
-The models only assist. No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
-What a model points out is given as a reason for a decision only after the operator has checked it.
+No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
 As a guide, a decision can come on the day of submission, but it can also take several weeks or a few months.
 Each January, the decisions of the year before are counted from the public issues and the records, with the reasons named for declining and the days to a decision, and the operator records them on the [Decisions by year](https://sophaxis.vercel.app/decisions.html) page.
 The counts of the current year can be recorded before it ends, marked with the day they were counted.

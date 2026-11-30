@@ -1,6 +1,6 @@
 # What runs by itself
 
-Last updated: 2026-11-19.
+Last updated: 2026-11-30.
 
 Japanese: [自動で動く手順（日本語訳）](./automation.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -13,7 +13,7 @@ The code of each step is public, and each section links to it.
 - One step acts before the operator decides: when a removal issue reports exposure of personal data, the record page (its title, authors, abstract and PDF copy) is taken offline at once, while GitHub Actions runs. Taking it offline means that the change is pushed to `main` at once; the live site changes when Vercel deploys that push, and the daily comparison of the live site with `main` shows whether it did. This protects the person concerned, is not a decision on the request, and is undone if the request is not upheld.
 - No step uses a language model. The steps are ordinary code.
 - No step locks an issue (2026-11-15). The operator may lock an issue by hand, as the [Moderation Policy](./policies/moderation.md#locking-an-issue) sets out.
-- The operator gives a submission to language models by hand, and, since 2026-11-15, only after `node tools/llm.js` has found that every account that wrote in the issue has consented, as the [Moderation Policy](./policies/moderation.md#decisions) sets out. That script only reads the issue and its comments; it sends nothing to a language model.
+- Since 2026-11-30, the operator gives nothing written by anyone other than the operator to a language model, by hand or otherwise, as the [Moderation Policy](./policies/moderation.md#decisions) sets out. Before then, the operator gave a submission to language models by hand, from 2026-11-15 only after a script, `tools/llm.js`, had found that every account that wrote in the issue had consented; that script was removed on 2026-11-30.
 - No step signs in to any account. The only key is the token that GitHub gives each run, with the least permissions the step needs; the IndexNow key is public by design.
 - A step that changes the records builds the site and runs every check first, and changes nothing if a check fails.
 - The [Privacy Policy](./policies/privacy.md) says what personal data these steps handle.
