@@ -1,6 +1,6 @@
 # Takedown Policy
 
-Last updated: 2026-11-26.
+Last updated: 2026-11-30.
 
 Japanese: [削除の規程（日本語訳）](./takedown.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -118,6 +118,25 @@ Outside the site:
 - A follow-up issue lists these steps, with the request to the Internet Archive. Each day an automatic step checks whether the emptied issues are deleted and whether the Wayback Machine still lists a copy, ticks what is done, and reminds the operator once a week of the rest.
 
 The Sophaxis id of a removed record is never given to another work.
+
+## Information harmful to minors
+
+Japan's 青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律 is called here the Youth Internet Act; the English name is the operator's.
+Article 2(11) of the Youth Internet Act defines a specified server administrator as one who, using a server for the public's viewing, provides a service of making information available for viewing by the public at another person's request.
+Sophaxis puts the record pages of authors' works and copies of their PDFs on the site at the authors' request, so the operator applies Articles 21 to 23 of the Youth Internet Act to Sophaxis as if the operator were such an administrator.
+Article 2(3) defines information harmful to youth as information made available for viewing by the public on the Internet that markedly hinders the sound growth of youth, and Article 2(1) defines youth as persons under 18.
+Article 2(4) gives three examples: information that directly and expressly undertakes, mediates or induces a crime, or directly and expressly induces suicide; obscene depictions of sexual acts or genitals and other information that markedly arouses or stimulates sexual desire; and markedly cruel content, such as gruesome depictions of murder, execution or abuse.
+The operator reads these as reaching the material itself, not the subject of a scholarly discussion of crime, suicide, sexuality or violence.
+
+Anyone can report such information on Sophaxis by a removal issue or by email, as under "How to ask" above, in English or Japanese; this is the system for receiving reports that Article 22 of the Youth Internet Act asks for.
+Sophaxis cannot tell the age of a reader and has no way to show a page to adults only, so the only measure it can take under Article 21 of the Youth Internet Act is to take the material offline for everyone.
+From 2026-12-14, when the operator learns that a record page, an abstract or a PDF copy on Sophaxis carries information harmful to youth, the operator takes the material concerned offline and keeps it offline, after asking the authors as under "What happens" above, except where the harm requires it at once.
+Until 2026-12-14, such material is handled under the other provisions of this policy.
+The record itself is removed only in the four cases above.
+The decision, its reason and its day are kept in the removal issue and in the history of the repository; this is the record of the measure that Article 23 of the Youth Internet Act asks for.
+Sophaxis does not put out such information itself.
+
+<!-- text: Youth Internet Act 2; Youth Internet Act 21; Youth Internet Act 22; Youth Internet Act 23 -->
 
 ## For the European Union: the Digital Services Act
 

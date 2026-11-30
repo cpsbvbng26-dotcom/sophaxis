@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [利用規約（日本語訳）](./terms.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -113,8 +113,9 @@ That sentence speaks of loss to which no intent or negligence of the operator co
 The operator is responsible for what it does itself: the record pages it writes, the PDF copies it places on the site, its handling of personal data under the [Privacy Policy](./privacy.md), and its handling of requests under the [Takedown Policy](./takedown.md).
 The way to have material on Sophaxis removed is the Takedown Policy; it takes away no right to go to a court.
 Sophaxis applies Japan's Consumer Contract Act to readers and authors as if its operator were a business operator under it.
+Article 3(1) of the Consumer Contract Act asks a business operator to endeavour to make the terms clear and plain, to give the information needed to ask to be shown standard terms unless they can easily be read, and to give, on request, the information needed to exercise a right to cancel. These terms can be read at any time on this page, in English and in Japanese. On request, by a comment in a submission issue or by email, the operator gives the information needed to end an agreement under these terms, to withdraw a work or to withdraw a consent; the [Withdrawal Policy](./withdrawal.md) and the [Takedown Policy](./takedown.md) give it in advance.
 
-<!-- text: Civil Code 416; Consumer Contract Act 8 -->
+<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->
 
 ## Changes and closure
 

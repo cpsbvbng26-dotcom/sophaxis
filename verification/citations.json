@@ -209,6 +209,26 @@
       ],
       "egov": "425AC0000000065"
     },
+    "Youth Internet Act": {
+      "en": [
+        "Youth Internet Act"
+      ],
+      "ja": [
+        "青少年インターネット環境整備法",
+        "青少年が安全に安心してインターネットを利用できる環境の整備等に関する法律"
+      ],
+      "egov": "420AC1000000079"
+    },
+    "Specified Electronic Mail Act": {
+      "en": [
+        "Specified Electronic Mail Act"
+      ],
+      "ja": [
+        "特定電子メール法",
+        "特定電子メールの送信の適正化等に関する法律"
+      ],
+      "egov": "414AC0100000026"
+    },
     "GDPR": {
       "en": [
         "GDPR",
