@@ -125,8 +125,8 @@ Copies that others have already taken are outside Sophaxis's control.
 
 ## Services outside Japan
 
-Sophaxis uses these services outside Japan: GitHub (United States) to receive submissions and keep the records, Vercel (United States) to serve the site, DataCite (Germany) and Crossref (United States) for DOI metadata, ORCID (United States) for public ORCID records, and the Internet Archive (United States) to save the pages and the PDF copies. OpenAlex (United States) is asked how it holds a listed work, by its DOI only, never about a person. Anthropic, OpenAI and xAI (all United States) receive, while a submission is reviewed, its public parts (the issue, the DOI metadata and the abstract), which the operator gives by hand to their language models, Claude, ChatGPT and Grok, to help the review, and only when every account that wrote in the issue has consented, as "Language models in the review" sets out; nothing is given to them after a work is listed.
-Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive, and the public parts of a submission that reach Anthropic, OpenAI and xAI while it is reviewed, as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information.
+Sophaxis uses these services outside Japan: GitHub (United States) to receive submissions and keep the records, Vercel (United States) to serve the site, DataCite (Germany) and Crossref (United States) for DOI metadata, ORCID (United States) for public ORCID records, and the Internet Archive (United States) to save the pages and the PDF copies. OpenAlex (United States) is asked how it holds a listed work, by its DOI only, never about a person. Since 2026-11-30, nothing written by anyone other than the operator is given to a language model, as "Language models in the review" sets out. Before then, Anthropic, OpenAI and xAI (all United States) received, while a submission was reviewed, its public parts (the issue, the DOI metadata and the abstract), which the operator gave by hand to their language models, Claude, ChatGPT and Grok, to help the review, from 2026-11-15 only when every account that wrote in the issue had consented; nothing was given to them after a work was listed.
+Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information. It treated in the same way the public parts of a submission that reached Anthropic, OpenAI and xAI while it was reviewed, and the notices of rights holders that reached Anthropic, before 2026-11-30; since then, it makes no such provision to them.
 The submission form asks for each author's consent to this, after giving the information below; the confirmation is required from 2026-11-21.
 Until then, the operator lists a work by an author other than the operator only after every author has given this consent in the submission issue.
 Consent to the Internet Archive is asked in a box of its own, which may be left empty; a record without it is not saved there, and `robots.txt` asks the Internet Archive not to collect it.
@@ -140,7 +140,7 @@ The countries:
 - Germany is in the European Union, where the General Data Protection Regulation applies.
 - Japan's Personal Information Protection Commission publishes information on the systems of other countries.
 
-What each service does to protect personal data is set out in its own statement:
+What each service does to protect personal data is set out in its own statement. Anthropic, OpenAI and xAI are kept on this list for what was given to them before 2026-11-30:
 
 - GitHub: [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). GitHub says it complies with the EU-U.S. Data Privacy Framework.
 - Vercel: [Vercel Privacy Notice](https://vercel.com/legal/privacy-notice). Vercel says it complies with the EU-U.S. Data Privacy Framework.
@@ -188,28 +188,29 @@ For a person in Switzerland, the disclosure to the services in the United States
 
 ### Language models in the review
 
-Since its publication on 2026-11-15, the public parts of a submission are given to Claude, ChatGPT and Grok only when every GitHub account that wrote in the issue has consented: the submitter, every co-author, a researcher who vouches and anyone who comments, as the [Moderation Policy](./moderation.md#decisions) sets out. Otherwise no language model is used for that issue.
-The submitter consents by the box of the form; anyone else, by a comment with these words, and, from 2026-12-01, a co-author by the fixed words of the [Submission Policy](./submission.md#when-a-work-has-more-than-one-author):
+Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent.
+The submission form and the rights holder's form ask for no consent to it, and no fixed words of consent are counted.
+The operator reads every submission and every notice in person, as the [Moderation Policy](./moderation.md#decisions) sets out.
+The owner asked on 2026-11-30 that Sophaxis depend on language models as little as it can, and Claude decided this.
+
+Before 2026-11-30, the public parts of a submission were given to Claude, ChatGPT and Grok to help the review, and, from the publication of that rule on 2026-11-15, only when every GitHub account that wrote in the issue had consented: the submitter by the box of the form, anyone else by a comment with these words:
 
 ~~~~
 I consent to what I have written in this issue being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the Privacy Policy of Sophaxis sets out under "Language models in the review".
 ~~~~
 
-The information that Article 28(2) of Japan's Act on the Protection of Personal Information asks to be given before that consent is set out above in this section. A consent can be withdrawn at any time; what was given before stays as it was.
-What the three providers' own terms say about training on what they are given is quoted in the [Moderation Policy](./moderation.md#decisions); which terms govern the operator's accounts, and whether training is turned off in them, the operator has not shown.
+Those words, the submitter's box and the co-author's fixed words that carried the same consent are no longer asked for or used.
+They are still read for one purpose only: when an issue is emptied on request, `tools/removal.js` copies its lines of consent into the [records of provision](../docs/records-of-provision.md), so that the record of what was given before 2026-11-30 is kept for the period that the law requires.
+What was given before 2026-11-30 cannot be taken back from the providers; the information that Article 28(2) of Japan's Act on the Protection of Personal Information asked to be given before that consent stays above in this section.
+What the three providers' own terms said about training on what they were given is quoted in the [Moderation Policy](./moderation.md#decisions).
 
 <!-- text: APPI 28; GitHub Terms D.4; GitHub Terms J.3; Vercel Terms 3; APPI 27; APPI 25; New Zealand Privacy Act 2020 22; Swiss FADP 17 -->
 
 ### Notices from rights holders and Claude
 
-Since its publication on 2026-11-18, the operator may give the title and text of an issue opened with the [rights holder's form](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights.yml), or the same form [in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights-ja.yml), to Claude, the language model of Anthropic (United States), to help handle the notice.
-This is done only when the box of consent in the form is ticked.
-Sophaxis treats it as a provision to a third party in a foreign country under Article 28 of Japan's Act on the Protection of Personal Information.
-The system of the United States, and what Anthropic says about its measures, are set out above in this section.
-The box is optional. Without it, the operator handles the notice without giving it to Claude or to any other language model.
-Comments on the issue are not given to a language model.
-A consent can be withdrawn at any time, in the issue or by email; what was given before stays as it was.
-For an issue of that form, `tools/llm.js` tells whether its title and text may be given.
+From 2026-11-18 until 2026-11-29, the operator could give the title and text of an issue opened with the [rights holder's form](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights.yml), or the same form [in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights-ja.yml), to Claude, the language model of Anthropic (United States), when the box of consent in the form was ticked, and treated it as a provision to a third party in a foreign country under Article 28 of Japan's Act on the Protection of Personal Information.
+Since 2026-11-30, the form has no such box, and no notice is given to Claude or to any other language model, with or without consent.
+The operator handles every notice in person.
 
 ## Security
 
@@ -236,7 +237,7 @@ From 2026-12-01, the checked intake labels a submission that has not passed ever
 The checked intake never closes a request about removal, withdrawal, rights or personal data, or the withdrawal of a consent.
 It never closes or locks any other issue either, and a person reads every one.
 No decision with legal or similarly significant effects on a person is made solely by automated means.
-The language models that help the review make no decision; every decision on a submission is taken by a person, as the Moderation Policy sets out.
+No language model takes part in the review; every decision on a submission is taken by a person, as the Moderation Policy sets out.
 One step acts before the operator decides: when a removal issue reports exposure of personal data, it takes the record page (its title, authors, abstract and PDF copy) offline. It protects the person concerned, and is undone if the request is not upheld.
 From 2026-12-01, this step takes at most 3 records offline on one day, as the [Takedown Policy](./takedown.md) sets out.
 Every automatic step is listed on the page [What runs by itself](../automation.md).

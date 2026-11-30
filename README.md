@@ -274,7 +274,9 @@ The operator, Takuya Nemoto, is responsible for it. Claude is not an author.
 | Tool | Used for | Checked by |
 | --- | --- | --- |
 | Claude Code (Anthropic) | Writing the code, the pages, the policies and the checks, at the operator's request | The operator, who reads every change before merging it, and `verification/check.js`, which runs on every change |
-| Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) | Pointing out problems in the public parts of a submission while it is reviewed, given by hand, as the Moderation Policy says | The operator, who checks what a model points out before giving it as a reason, and takes every decision |
+| Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) | Until 2026-11-29 only: pointing out problems in the public parts of a submission while it was reviewed, given by hand, as the Moderation Policy then said | The operator, who checked what a model pointed out before giving it as a reason, and took every decision |
+
+Since 2026-11-30, nothing written by anyone other than the operator is given to a language model: no submission, comment or notice, even with consent. The operator reads every one in person, and the automatic steps are ordinary code. The language model that remains is Claude Code, with which the operator writes the code, the pages, the policies and the checks.
 
 ---
 
@@ -379,4 +381,6 @@ Sophaxis のコードを、Journal of Open Source Software（JOSS）に投稿す
 | 道具 | 使ったところ | 確かめた人 |
 | --- | --- | --- |
 | Claude Code（Anthropic） | 運営者の求めに応じた、コード・頁・規程・検査を書くこと | 運営者（すべての変更を、マージする前に読みます）と、変更のたびに走る `verification/check.js` |
-| Claude（Anthropic）・ChatGPT（OpenAI）・Grok（xAI） | 審査のあいだ、投稿の公開されている部分を手で渡し、問題を指摘させること（モデレーションの規程のとおり） | 運営者（モデルの指摘を、理由に挙げる前に確かめ、すべての判断を自分で行います） |
+| Claude（Anthropic）・ChatGPT（OpenAI）・Grok（xAI） | 2026-11-29 まで：審査のあいだ、投稿の公開されている部分を手で渡し、問題を指摘させること（当時のモデレーションの規程のとおり） | 運営者（モデルの指摘を、理由に挙げる前に確かめ、すべての判断を自分で行いました） |
+
+2026-11-30 から、運営者のほかの人が書いたものは、言語モデルに渡しません。投稿も、コメントも、知らせも、同意があっても渡しません。運営者がすべてを自分で読み、自動の手順は通常のコードです。残る言語モデルは Claude Code で、運営者はこれでコード・頁・規程・検査を書きます。

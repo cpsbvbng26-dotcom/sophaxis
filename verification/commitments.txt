@@ -50,7 +50,8 @@ Material that was taken offline while the request was reviewed is put back.
 A request to disclose who submitted material is handled as Japanese law provides.
 Even then, the change is announced before it takes effect.
 Sophaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
-Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive, and the public parts of a submission that reach Anthropic, OpenAI and xAI while it is reviewed, as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information.
+Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information.
+Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent.
 If personal data leaks in a way that the law requires to be reported, the operator reports it to Japan's Personal Information Protection Commission and tells the people concerned.
 Sophaxis has not appointed a representative in the European Union or the United Kingdom (Article 27).
 The operator has decided not to appoint one.
@@ -141,8 +142,8 @@ From the same day, a place is also not offered when its data protection law, fou
 The services outside Japan may not be required to protect personal data in a way that, overall, provides safeguards comparable to those of the law of the place where an author lives, such as New Zealand's Privacy Act 2020.
 Each change to the list is announced on the top page before it takes effect, as the Terms of Use set out.
 A provisionally registered work is not on the site.
-The models only assist. No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
-The operator does this by hand, in the chat of each service; no submission is sent to them automatically, and they are given nothing that is not already public.
+No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
+The operator reads every submission in person. The only help is the automatic check, which is ordinary code and uses no language model.
 The operator relies on the confirmations in good faith and does not check them. A work listed on an untrue confirmation does not mean that Sophaxis is offered where the [Submission Policy](./submission.md) says it is not.
 From 2026-12-01, the checked intake of the [Submission Policy](./submission.md#the-checked-intake) is the exception: it checks the identity of the authors, their agreement, and the place that their public records give.
 Nothing here asks a submitter for a penalty, or for damages beyond what the law provides.

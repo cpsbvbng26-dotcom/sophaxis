@@ -246,7 +246,7 @@ Source: https://sophaxis.vercel.app/policies/submission.html
 
 # Submission Policy
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [投稿の規程（日本語訳）](https://sophaxis.vercel.app/policies/submission.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -401,8 +401,9 @@ An email confirmation says the same, and the operator's reply links the Privacy 
 Saving the record to the Internet Archive needs a separate consent from every author, which the form asks and which may be left empty; without it the record is not saved there.
 Any author can withdraw a consent at any time, by a removal issue or by email.
 From 2026-12-01, under the checked intake, only the first way counts, and only for an author for whom the DOI metadata gives an ORCID iD.
-From the same day, the comment says, in place of the words above, "I agree to the listing of this work on Sophaxis, and I consent to the public parts of this submission, what I write in its issue among them, being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the Privacy Policy of Sophaxis sets out under "Services outside Japan"." and gives their ORCID iD.
-Before an author writes them, the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) gives the information that Japanese law asks to be given before such a consent: the country, the information on its system, and what each recipient says of its measures; the comment of the checked intake that asks for the confirmation links it.
+From the same day, the comment still says "I agree to the listing of this work on Sophaxis." and gives their ORCID iD.
+Until 2026-11-30, this policy said that from 2026-12-01 the words would also carry a consent to giving the submission to language models; since 2026-11-30, nothing written by anyone other than the operator is given to a language model, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#language-models-in-the-review) sets out. A comment with those longer words still counts as the confirmation, and the consent in them is not used.
+Before an author confirms, the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) gives the information that Japanese law asks to be given before the consent to the provision that the confirmation covers: the country, the information on its system, and what each recipient says of its measures; the comment of the checked intake that asks for the confirmation links it.
 An author for whom it gives none cannot confirm, and the work waits until the metadata at the repository names one.
 
 ## A researcher who vouches for a first submission
@@ -481,7 +482,7 @@ Sophaxis still charges nothing.
 
 Every author of the work agrees to its listing on Sophaxis.
 The authors have the right to share this version under its licence; if a journal has published the work, the publisher allows it.
-The submitter confirms both, and each point below, by ticking its box in the submission form, which has the same 30 boxes, in the same words and order.
+The submitter confirms both, and each point below, by ticking its box in the submission form, which has the same 29 boxes, in the same words and order.
 The automatic check in the issue refuses a submission unless every box of a group is ticked: the confirmations always, the consent and agreement from 2026-11-21, and where the authors live from 2026-11-22.
 
 ### Confirmations
@@ -503,7 +504,6 @@ The automatic check in the issue refuses a submission unless every box of a grou
 
 - I confirm that every author consents to the record being published and offered through OAI-PMH.
 - I confirm that every author consents to the record being provided to GitHub, Vercel and ORCID in the United States, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) sets out.
-- I confirm that every author consents to the public parts of this submission being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) sets out.
 - I agree to the [Terms of Use](https://sophaxis.vercel.app/policies/terms.html), in their version on the day of submission.
 - I agree to the settlement of disputes, and to the court named, under [Disputes](https://sophaxis.vercel.app/policies/terms.html#disputes) in the Terms of Use.
 - I agree that Sophaxis gives no warranty, as [No warranty](https://sophaxis.vercel.app/policies/terms.html#no-warranty) in the Terms of Use sets out.
@@ -710,7 +710,7 @@ Source: https://sophaxis.vercel.app/policies/moderation.html
 
 # Moderation Policy
 
-Last updated: 2026-11-21.
+Last updated: 2026-11-30.
 
 Japanese: [モデレーションの規程（日本語訳）](https://sophaxis.vercel.app/policies/moderation.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -762,25 +762,24 @@ Provisional registration is not acceptance. It ends when a moderator accepts or 
 
 A moderator accepts or declines a submission in its issue, and labels the issue `accepted` or `declined`.
 Every decision stays public in its issue.
-To help the review, the operator gives the public parts of a submission (the issue, the DOI metadata and the abstract) to three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), and compares what they point out.
-The operator does this by hand, in the chat of each service; no submission is sent to them automatically, and they are given nothing that is not already public.
-Since its publication on 2026-11-15, the operator does this only when every GitHub account whose writing is in what would be given has consented to it: the submitter, every co-author, a researcher who vouches and anyone who comments.
-The submitter consents by the box of the submission form on services outside Japan; anyone else consents by a comment in the issue with the fixed words that the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#language-models-in-the-review) gives.
-If one of them has not consented, no language model is used for that issue: a person reviews it, or it waits.
-Before anything is given, `tools/llm.js` reads the issue and its comments and lists every account that has written in it without consenting; the operator gives nothing while that list is not empty.
-Comments of bots and of the operator's own account are not counted.
+Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment and no notice, whoever wrote it, and even with consent.
+The operator reads every submission in person. The only help is the automatic check, which is ordinary code and uses no language model.
+The owner asked on 2026-11-30 that Sophaxis depend on language models as little as it can, and Claude decided this, because a person's writing then stays where that person put it, and no provision to a third party in a foreign country is made for the review.
 
-What the three providers' own texts say about training on what they are given, as fetched on 2026-11-15 by `tools/sources.js`:
+Before 2026-11-30, the operator gave the public parts of a submission (the issue, the DOI metadata and the abstract) to three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), by hand in the chat of each service, and compared what they pointed out.
+No submission was sent to them automatically, and they were given nothing that was not already public.
+From the publication of that rule on 2026-11-15, it was done only when every GitHub account whose writing was in what would be given had consented to it.
+The fixed words of that consent, and what was given, stay in the records, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#language-models-in-the-review) sets out.
+
+What the three providers' own texts said about training on what they were given, as fetched on 2026-11-15 by `tools/sources.js`:
 
 - Anthropic's Consumer Terms of Service: "We may use Materials to provide, maintain, and improve the Services and to develop other products and services, including training our models, unless you opt out of training through your account settings." Its Commercial Terms of Service, for business customers: "Anthropic may not train models on Customer Content from Services."
 - OpenAI's Terms of Use, read from the Internet Archive's copy of 2026-11-09, because OpenAI's own page asked for JavaScript and cookies: "If you do not want us to use your Content to train our models, you can opt out by following the instructions in this article". Its Services Agreement, for business customers, from the Internet Archive's copy of 2026-11-10: "OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use."
 - xAI's Terms of Service for consumers: "When logged into our Service, you can select whether or not you want us to use your User Content to improve our products and services and train our models." Its Terms of Service for enterprises: "SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems or to develop any new products, services, or features, subject to disclosures to Customer and Customer-controlled user settings."
 
-The operator gives the public parts by hand in the chat of each service.
-Which of these terms govern the operator's accounts, and whether training is turned off in them, the operator has not shown, and this policy states neither.
+Which of these terms governed the operator's accounts, and whether training was turned off in them, the operator has not shown, and this policy states neither.
 
-The models only assist. No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
-What a model points out is given as a reason for a decision only after the operator has checked it.
+No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.
 As a guide, a decision can come on the day of submission, but it can also take several weeks or a few months.
 Each January, the decisions of the year before are counted from the public issues and the records, with the reasons named for declining and the days to a decision, and the operator records them on the [Decisions by year](https://sophaxis.vercel.app/decisions.html) page.
 The counts of the current year can be recorded before it ends, marked with the day they were counted.
@@ -1206,8 +1205,8 @@ Copies that others have already taken are outside Sophaxis's control.
 
 ## Services outside Japan
 
-Sophaxis uses these services outside Japan: GitHub (United States) to receive submissions and keep the records, Vercel (United States) to serve the site, DataCite (Germany) and Crossref (United States) for DOI metadata, ORCID (United States) for public ORCID records, and the Internet Archive (United States) to save the pages and the PDF copies. OpenAlex (United States) is asked how it holds a listed work, by its DOI only, never about a person. Anthropic, OpenAI and xAI (all United States) receive, while a submission is reviewed, its public parts (the issue, the DOI metadata and the abstract), which the operator gives by hand to their language models, Claude, ChatGPT and Grok, to help the review, and only when every account that wrote in the issue has consented, as "Language models in the review" sets out; nothing is given to them after a work is listed.
-Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive, and the public parts of a submission that reach Anthropic, OpenAI and xAI while it is reviewed, as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information.
+Sophaxis uses these services outside Japan: GitHub (United States) to receive submissions and keep the records, Vercel (United States) to serve the site, DataCite (Germany) and Crossref (United States) for DOI metadata, ORCID (United States) for public ORCID records, and the Internet Archive (United States) to save the pages and the PDF copies. OpenAlex (United States) is asked how it holds a listed work, by its DOI only, never about a person. Since 2026-11-30, nothing written by anyone other than the operator is given to a language model, as "Language models in the review" sets out. Before then, Anthropic, OpenAI and xAI (all United States) received, while a submission was reviewed, its public parts (the issue, the DOI metadata and the abstract), which the operator gave by hand to their language models, Claude, ChatGPT and Grok, to help the review, from 2026-11-15 only when every account that wrote in the issue had consented; nothing was given to them after a work was listed.
+Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive as provided to a third party in a foreign country, under Article 28 of Japan's Act on the Protection of Personal Information. It treated in the same way the public parts of a submission that reached Anthropic, OpenAI and xAI while it was reviewed, and the notices of rights holders that reached Anthropic, before 2026-11-30; since then, it makes no such provision to them.
 The submission form asks for each author's consent to this, after giving the information below; the confirmation is required from 2026-11-21.
 Until then, the operator lists a work by an author other than the operator only after every author has given this consent in the submission issue.
 Consent to the Internet Archive is asked in a box of its own, which may be left empty; a record without it is not saved there, and `robots.txt` asks the Internet Archive not to collect it.
@@ -1221,7 +1220,7 @@ The countries:
 - Germany is in the European Union, where the General Data Protection Regulation applies.
 - Japan's Personal Information Protection Commission publishes information on the systems of other countries.
 
-What each service does to protect personal data is set out in its own statement:
+What each service does to protect personal data is set out in its own statement. Anthropic, OpenAI and xAI are kept on this list for what was given to them before 2026-11-30:
 
 - GitHub: [GitHub General Privacy Statement](https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement). GitHub says it complies with the EU-U.S. Data Privacy Framework.
 - Vercel: [Vercel Privacy Notice](https://vercel.com/legal/privacy-notice). Vercel says it complies with the EU-U.S. Data Privacy Framework.
@@ -1269,28 +1268,29 @@ For a person in Switzerland, the disclosure to the services in the United States
 
 ### Language models in the review
 
-Since its publication on 2026-11-15, the public parts of a submission are given to Claude, ChatGPT and Grok only when every GitHub account that wrote in the issue has consented: the submitter, every co-author, a researcher who vouches and anyone who comments, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions) sets out. Otherwise no language model is used for that issue.
-The submitter consents by the box of the form; anyone else, by a comment with these words, and, from 2026-12-01, a co-author by the fixed words of the [Submission Policy](https://sophaxis.vercel.app/policies/submission.html#when-a-work-has-more-than-one-author):
+Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent.
+The submission form and the rights holder's form ask for no consent to it, and no fixed words of consent are counted.
+The operator reads every submission and every notice in person, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions) sets out.
+The owner asked on 2026-11-30 that Sophaxis depend on language models as little as it can, and Claude decided this.
+
+Before 2026-11-30, the public parts of a submission were given to Claude, ChatGPT and Grok to help the review, and, from the publication of that rule on 2026-11-15, only when every GitHub account that wrote in the issue had consented: the submitter by the box of the form, anyone else by a comment with these words:
 
 ~~~~
 I consent to what I have written in this issue being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the Privacy Policy of Sophaxis sets out under "Language models in the review".
 ~~~~
 
-The information that Article 28(2) of Japan's Act on the Protection of Personal Information asks to be given before that consent is set out above in this section. A consent can be withdrawn at any time; what was given before stays as it was.
-What the three providers' own terms say about training on what they are given is quoted in the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions); which terms govern the operator's accounts, and whether training is turned off in them, the operator has not shown.
+Those words, the submitter's box and the co-author's fixed words that carried the same consent are no longer asked for or used.
+They are still read for one purpose only: when an issue is emptied on request, `tools/removal.js` copies its lines of consent into the [records of provision](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/records-of-provision.md), so that the record of what was given before 2026-11-30 is kept for the period that the law requires.
+What was given before 2026-11-30 cannot be taken back from the providers; the information that Article 28(2) of Japan's Act on the Protection of Personal Information asked to be given before that consent stays above in this section.
+What the three providers' own terms said about training on what they were given is quoted in the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions).
 
 <!-- text: APPI 28; GitHub Terms D.4; GitHub Terms J.3; Vercel Terms 3; APPI 27; APPI 25; New Zealand Privacy Act 2020 22; Swiss FADP 17 -->
 
 ### Notices from rights holders and Claude
 
-Since its publication on 2026-11-18, the operator may give the title and text of an issue opened with the [rights holder's form](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights.yml), or the same form [in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights-ja.yml), to Claude, the language model of Anthropic (United States), to help handle the notice.
-This is done only when the box of consent in the form is ticked.
-Sophaxis treats it as a provision to a third party in a foreign country under Article 28 of Japan's Act on the Protection of Personal Information.
-The system of the United States, and what Anthropic says about its measures, are set out above in this section.
-The box is optional. Without it, the operator handles the notice without giving it to Claude or to any other language model.
-Comments on the issue are not given to a language model.
-A consent can be withdrawn at any time, in the issue or by email; what was given before stays as it was.
-For an issue of that form, `tools/llm.js` tells whether its title and text may be given.
+From 2026-11-18 until 2026-11-29, the operator could give the title and text of an issue opened with the [rights holder's form](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights.yml), or the same form [in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=rights-ja.yml), to Claude, the language model of Anthropic (United States), when the box of consent in the form was ticked, and treated it as a provision to a third party in a foreign country under Article 28 of Japan's Act on the Protection of Personal Information.
+Since 2026-11-30, the form has no such box, and no notice is given to Claude or to any other language model, with or without consent.
+The operator handles every notice in person.
 
 ## Security
 
@@ -1317,7 +1317,7 @@ From 2026-12-01, the checked intake labels a submission that has not passed ever
 The checked intake never closes a request about removal, withdrawal, rights or personal data, or the withdrawal of a consent.
 It never closes or locks any other issue either, and a person reads every one.
 No decision with legal or similarly significant effects on a person is made solely by automated means.
-The language models that help the review make no decision; every decision on a submission is taken by a person, as the Moderation Policy sets out.
+No language model takes part in the review; every decision on a submission is taken by a person, as the Moderation Policy sets out.
 One step acts before the operator decides: when a removal issue reports exposure of personal data, it takes the record page (its title, authors, abstract and PDF copy) offline. It protects the person concerned, and is undone if the request is not upheld.
 From 2026-12-01, this step takes at most 3 records offline on one day, as the [Takedown Policy](https://sophaxis.vercel.app/policies/takedown.html) sets out.
 Every automatic step is listed on the page [What runs by itself](https://sophaxis.vercel.app/automation.html).
@@ -2012,7 +2012,7 @@ Source: https://sophaxis.vercel.app/mission.html
 
 # Statement of Purpose
 
-Last updated: 2026-11-14.
+Last updated: 2026-11-30.
 
 Japanese: [運営理念・声明（日本語訳）](https://sophaxis.vercel.app/mission.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2074,7 +2074,7 @@ By doing so, the operator aims to widen the opportunities to reach scholarly wor
 ## Article 9 (Generative models)
 
 1. Work made with language models or other generative models is accepted when the use is disclosed. A generative model is never made an author.
-2. At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written. Claude is not an author of Sophaxis. At present, in moderation, language models assist the review. They decide nothing ([Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html), [Transparency](https://sophaxis.vercel.app/transparency.html)).
+2. At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written. Claude is not an author of Sophaxis. At present, no language model takes part in moderation. Since 2026-11-30, nothing written by anyone other than the operator is given to one, and the operator reads every submission ([Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html), [Transparency](https://sophaxis.vercel.app/transparency.html)).
 
 ## Article 10 (Law, and the places where Sophaxis is not offered)
 
@@ -2114,7 +2114,7 @@ Source: https://sophaxis.vercel.app/faq.html
 
 # Frequently asked questions
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [よくある質問（日本語訳）](https://sophaxis.vercel.app/faq.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2186,7 +2186,7 @@ Sophaxis does not use GitHub or ORCID sign-in, asks no one for access to their a
 
 Yes. The site, its code and its policies were written with Claude Code (Anthropic) at the operator's request.
 The operator is responsible for them, and Claude is not an author.
-No language model decides on a submission.
+No language model decides on a submission, and, since 2026-11-30, nothing written by anyone other than the operator is given to a language model.
 See the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
 
 ## Can I use language models?
@@ -2397,7 +2397,7 @@ Source: https://sophaxis.vercel.app/automation.html
 
 # What runs by itself
 
-Last updated: 2026-11-19.
+Last updated: 2026-11-30.
 
 Japanese: [自動で動く手順（日本語訳）](https://sophaxis.vercel.app/automation.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2410,7 +2410,7 @@ The code of each step is public, and each section links to it.
 - One step acts before the operator decides: when a removal issue reports exposure of personal data, the record page (its title, authors, abstract and PDF copy) is taken offline at once, while GitHub Actions runs. Taking it offline means that the change is pushed to `main` at once; the live site changes when Vercel deploys that push, and the daily comparison of the live site with `main` shows whether it did. This protects the person concerned, is not a decision on the request, and is undone if the request is not upheld.
 - No step uses a language model. The steps are ordinary code.
 - No step locks an issue (2026-11-15). The operator may lock an issue by hand, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#locking-an-issue) sets out.
-- The operator gives a submission to language models by hand, and, since 2026-11-15, only after `node tools/llm.js` has found that every account that wrote in the issue has consented, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions) sets out. That script only reads the issue and its comments; it sends nothing to a language model.
+- Since 2026-11-30, the operator gives nothing written by anyone other than the operator to a language model, by hand or otherwise, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#decisions) sets out. Before then, the operator gave a submission to language models by hand, from 2026-11-15 only after a script, `tools/llm.js`, had found that every account that wrote in the issue had consented; that script was removed on 2026-11-30.
 - No step signs in to any account. The only key is the token that GitHub gives each run, with the least permissions the step needs; the IndexNow key is public by design.
 - A step that changes the records builds the site and runs every check first, and changes nothing if a check fails.
 - The [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html) says what personal data these steps handle.
@@ -2573,7 +2573,7 @@ Source: https://sophaxis.vercel.app/transparency.html
 
 # Transparency: a self-assessment
 
-Last updated: 2026-11-23.
+Last updated: 2026-11-30.
 
 Japanese: [透明性の自己評価（日本語訳）](https://sophaxis.vercel.app/transparency.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2681,7 +2681,7 @@ The statements on funding, competing interests and research ethics are asked fro
 
 Met.
 The operator, who is at present the only moderator, accepts or declines each submission in its public issue, on the reasons the Moderation Policy lists; no fee exists that could influence a decision.
-Three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), assist the review, given only public parts by hand, and decide nothing; the Moderation Policy says so.
+Since 2026-11-30, no language model assists the review: nothing written by anyone other than the operator is given to one, and the operator reads every submission; the Moderation Policy says so. Until 2026-11-29, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) assisted it, given only public parts by hand, and decided nothing.
 No submission is guaranteed acceptance, and every record page says that acceptance is moderation, not peer review.
 The [Decisions by year](https://sophaxis.vercel.app/decisions.html) page counts the decisions, with the reasons and the time to a decision.
 
@@ -3425,8 +3425,9 @@ Sophaxis はコミュニティから何も写しません。運営者がそこ�
 ## 外国にある事業者の利用
 
 Sophaxis は、外国にある次の事業者のサービスを使います。
-記録に含まれる個人データが GitHub・Vercel・ORCID・Internet Archive に渡ることと、審査のあいだ投稿の公開されている部分が Anthropic・OpenAI・xAI に渡ることを、個人情報保護法第 28 条の「外国にある第三者への提供」として扱います。
-2026-11-18 から、権利者の知らせの題と本文が、同意の印があるときだけ Claude に渡ることも同じに扱います。
+記録に含まれる個人データが GitHub・Vercel・ORCID・Internet Archive に渡ることを、個人情報保護法第 28 条の「外国にある第三者への提供」として扱います。
+2026-11-30 より前に、審査のあいだ投稿の公開されている部分が Anthropic・OpenAI・xAI に渡ったことと、2026-11-18 からの権利者の知らせの題と本文が同意の印のあるときだけ Claude に渡ったことも、同じに扱いました。
+2026-11-30（日本時間）から、運営者のほかの人が書いたものは、だれが書いたものでも、同意があっても、言語モデルに渡しません。それまでの同意の行は、[提供の記録](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/records-of-provision.md)に残します。
 投稿の様式で、この頁の情報を示したうえで、著者それぞれの同意を求めます。この確認は 2026-11-21 から必須です。
 それまでは、運営者以外の著者の作品は、すべての著者が投稿の issue でこの同意を示してから載せます。
 Internet Archive への保存の同意は、別の欄で尋ねます。空けておくこともでき、そのときは記録をそこに保存せず、`robots.txt` で Internet Archive に集めないよう求めます。
@@ -3440,7 +3441,7 @@ GitHub・Vercel・ORCID への提供の同意を撤回すると、記録を削�
 - ORCID（米国）：ORCID の公開記録を読むため
 - Internet Archive（米国）：公開した頁と PDF の写しを保存するため
 - OpenAlex（米国）：載せた作品をどう収めているかを、DOI だけで問い合わせるため。人については問い合わせません
-- Anthropic・OpenAI・xAI（いずれも米国）：審査を助けるため。運営者が、投稿の公開されている部分（issue、DOI の登録情報、要旨）を、それぞれの言語モデル Claude・ChatGPT・Grok に手で読ませます。2026-11-15 から、issue に書いた全員が同意したときだけ読ませます。掲載の後には渡しません
+- Anthropic・OpenAI・xAI（いずれも米国）：2026-11-30 より前に、審査を助けるため使っていました。投稿の公開の部分を Claude・ChatGPT・Grok に手で読ませ、2026-11-15 からは全員の同意のときだけでした
 
 米国の制度については、個人情報保護委員会が[米国の制度についての情報](https://www.ppc.go.jp/enforcement/infoprovision/laws/offshore_report_america/)を公表しており、Sophaxis はこれに拠ります。2021 年 10 月の調査に基づく情報です。
 委員会は、連邦について「包括的な法令は存在しない。」とし、個別の分野に適用される法令として、電子通信プライバシー法、金融機関についてのグラム・リーチ・ブライリー法、健康情報についての HIPAA を挙げています。
@@ -3525,7 +3526,7 @@ Vercel は、その[プライバシーの方針](https://vercel.com/legal/privac
 自動の検査は、公開されている記録を照らし合わせ、その結果を issue に書くだけです。人についての判断はしません。
 2026-12-01 からは、突き合わせの受付が、30 日のうちにすべての確かめを通らない投稿と、引いた語が記録の頁にない誤りの知らせに、ラベルと決まった文のコメントを付けます。ラベルが決めるのは、申し立てが確かめられなかったことだけです。削除・撤回・権利・個人情報の求めと同意の撤回は決して閉じず、ほかのどの issue も閉じず鍵も掛けず、人が読みます。
 人に法的な効果、またはそれに近い重大な影響を与える判断を、自動の処理だけで下すことはありません。
-審査を助ける言語モデルは、判断をしません。投稿についての判断は、モデレーションの規程のとおり、すべて人が下します。
+審査に言語モデルは関わりません。投稿についての判断は、モデレーションの規程のとおり、すべて人が下します。
 運営者の判断の前に動く手順が一つだけあります。削除依頼が個人情報の露出を報告したとき、記録の頁（題・著者・要旨・PDF の写し）を下げる手順です。
 本人を守るためのもので、依頼が認められなければ元に戻します（2026-12-01 から一日に 3 件まで）。
 自動の手順は、[自動で動く手順](https://sophaxis.vercel.app/automation.ja.html)の頁にすべて挙げています。
@@ -3891,7 +3892,7 @@ Source: https://sophaxis.vercel.app/policies/submission.ja.html
 
 # 投稿の規程（日本語訳）
 
-最終更新：2026-11-23。
+最終更新：2026-11-30。
 
 これは英語の [Submission Policy](https://sophaxis.vercel.app/policies/submission.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「日本国外の方へ」の節に定めています。
 
@@ -4046,7 +4047,9 @@ issue の自動の確認が、それぞれの確認を数えます。
 記録を Internet Archive に保存するには、著者全員の別の同意が要ります。様式がこれを尋ね、空けておくこともできます。同意がなければ、記録はそこに保存しません。
 どの著者も、いつでも、削除依頼の issue かメールで同意を撤回できます。
 2026-12-01 からは、突き合わせの受付のとおり、一つ目のやり方だけを、DOI のメタデータが ORCID iD を示している著者について数えます。
-同じ日から、決まった文は、審査への提供の同意も含むものに替わります。訳は[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html#判断)に、その前に示す情報は[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)にあります。
+同じ日からも、決まった文は「I agree to the listing of this work on Sophaxis.」のままで、自分の ORCID iD を添えます。
+2026-11-30 まで予告していた、言語モデルへの同意を含む長い文も確認として数えますが、その同意は使いません。
+確認の前に示す情報（国、その制度の情報、各提供先が述べる措置）は、[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)にあります。確認を求める突き合わせの受付のコメントが、そこへつなぎます。
 示していない著者は確かめられず、メタデータが示すまで作品は待ちます。
 
 ## 初めての投稿の紹介
@@ -4122,7 +4125,7 @@ Sophaxis は、これからも料金を取りません。
 
 作品の著者全員が、Sophaxis への掲載に同意している。
 著者は、この版をそのライセンスで共有する権利を持っている。学術誌が出版した作品なら、出版者がそれを許している。
-投稿者は、この二つと下の一つ一つを、投稿の様式のボックスに印を付けて確かめます。様式には、同じ 30 のボックスが、同じ言葉と順で並んでいます。
+投稿者は、この二つと下の一つ一つを、投稿の様式のボックスに印を付けて確かめます。様式には、同じ 29 のボックスが、同じ言葉と順で並んでいます。
 issue の自動の確認は、群ごとにすべてのボックスに印がなければ投稿を受け付けません。確認の群はいつも、同意の群は 2026-11-21 から、著者の住んでいる場所の群は 2026-11-22 からです。
 
 ### 確認
@@ -4144,7 +4147,6 @@ issue の自動の確認は、群ごとにすべてのボックスに印がな�
 
 - すべての著者が、記録が公開され、OAI-PMH で提供されることに同意していることを確かめました。
 - すべての著者が、[個人情報の取り扱い](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)のとおり、記録が米国の GitHub・Vercel・ORCID に提供されることに同意していることを確かめました。
-- すべての著者が、[個人情報の取り扱い](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)のとおり、審査の手助けのために、この投稿の公開の部分が米国の Anthropic・OpenAI・xAI に渡されることに同意していることを確かめました。
 - 投稿の日の版の[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)に同意します。
 - 利用規約の[紛争](https://sophaxis.vercel.app/policies/terms.ja.html#紛争)の節が定める紛争の解決と、そこに名を挙げた裁判所に同意します。
 - 利用規約の[保証しないこと](https://sophaxis.vercel.app/policies/terms.ja.html#保証しないこと)のとおり、Sophaxis が保証をしないことに同意します。
@@ -4351,7 +4353,7 @@ Source: https://sophaxis.vercel.app/policies/moderation.ja.html
 
 # モデレーションの規程（日本語訳）
 
-最終更新：2026-11-21。
+最終更新：2026-11-30。
 
 これは英語の [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「日本国外の方へ」の節に定めています。
 
@@ -4403,33 +4405,24 @@ Source: https://sophaxis.vercel.app/policies/moderation.ja.html
 
 モデレーターは、投稿の issue で受理か却下を決め、issue に `accepted` か `declined` のラベルを付けます。
 判断はすべて、その issue で公開されたまま残ります。
-審査を助けるため、運営者は、投稿の公開されている部分（issue、DOI の登録情報、要旨）を、三つの言語モデル、Claude（Anthropic）、ChatGPT（OpenAI）、Grok（xAI）に読ませ、それぞれの指摘を見比べます。
-運営者はこれを、各サービスのチャットで手で行います。投稿を自動で送ることはなく、公開されていないものは渡しません。
-2026-11-15 の公開から、運営者がこれを行うのは、渡すものに書いたものが含まれるすべての GitHub のアカウントが同意しているときだけです。投稿者、共著者全員、紹介する研究者、コメントした人のすべてです。
-投稿者は、投稿の様式の外国にある事業者についての確認の欄で同意します。ほかの人は、[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)が示す決まった文を、issue へのコメントに書いて同意します。
-一人でも同意していなければ、その issue には言語モデルを使いません。人が審査するか、待ちます。
-渡す前に、`tools/llm.js` が issue とそのコメントを読み、同意せずに書いたアカウントを挙げます。挙がったアカウントがある間、運営者は何も渡しません。
-ボットと運営者自身のアカウントのコメントは数えません。
-コメントで同意する文は次のとおりです。英語の文が正です。
+2026-11-30（日本時間）から、運営者のほかの人が書いたものは、言語モデルに渡しません。投稿も、コメントも、知らせも、だれが書いたものでも渡しません。同意があっても渡しません。
+運営者は、すべての投稿を自分で読みます。手助けは自動の確認だけで、これは通常のコードであり、言語モデルを使いません。
+2026-11-30 に、利用者が Sophaxis の言語モデルへの依存をできるだけ減らすよう求め、Claude が決めました。人の書いたものが、その人の置いた場所にとどまり、審査のために外国にある第三者へ提供することがなくなるためです。
 
-~~~~
-I consent to what I have written in this issue being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the Privacy Policy of Sophaxis sets out under "Language models in the review".
-~~~~
+2026-11-30 より前は、審査を助けるため、運営者が、投稿の公開されている部分（issue、DOI の登録情報、要旨）を、三つの言語モデル、Claude（Anthropic）、ChatGPT（OpenAI）、Grok（xAI）に、各サービスのチャットで手で読ませ、それぞれの指摘を見比べていました。
+投稿を自動で送ることはなく、公開されていないものは渡しませんでした。
+その決まりを公開した 2026-11-15 からは、渡すものに書いたものが含まれるすべての GitHub のアカウントが同意しているときだけ、これを行いました。
+その同意の決まった文と、渡したものは、[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html#外国にある事業者の利用)のとおり、記録に残ります。
 
-訳は「この issue に私が書いたものが、審査の手助けのために、Sophaxis の個人情報の取り扱いについての「審査での言語モデル」が定めるとおり、米国の Anthropic・OpenAI・xAI に渡されることに同意します。」です。この訳をコメントに書いても同意になります。
-2026-12-01 から共著者が書く決まった文（[投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html#著者が複数いる作品)）の訳は「この作品を Sophaxis に載せることに同意し、この投稿の公開されている部分（私がその issue に書くものを含みます）が、審査の手助けのために、米国の Anthropic・OpenAI・xAI に渡されることに同意します。」です。
-
-三つの事業者の文が、渡されたものを学習に使うことについて書いていることは、次のとおりです。2026-11-15 に `tools/sources.js` が取り寄せた文から、そのまま引きます。
+三つの事業者の文が、渡されたものを学習に使うことについて書いていたことは、次のとおりです。2026-11-15 に `tools/sources.js` が取り寄せた文から、そのまま引きます。
 
 - Anthropic の消費者向けの利用規約：「We may use Materials to provide, maintain, and improve the Services and to develop other products and services, including training our models, unless you opt out of training through your account settings.」事業者向けの利用規約：「Anthropic may not train models on Customer Content from Services.」
 - OpenAI の利用規約：「If you do not want us to use your Content to train our models, you can opt out by following the instructions in this article」。OpenAI 自身の頁が JavaScript と cookie を求めたので、2026-11-09 の Internet Archive の写しから読みました。事業者向けの Services Agreement（2026-11-10 の写し）：「OpenAI will not use Customer Content to develop or improve the Services, unless Customer explicitly agrees to such use.」
 - xAI の消費者向けの利用規約：「When logged into our Service, you can select whether or not you want us to use your User Content to improve our products and services and train our models.」事業者向けの利用規約：「SpaceXSI will not use any User Content to train any foundation models, large language models, or other artificial intelligence systems or to develop any new products, services, or features, subject to disclosures to Customer and Customer-controlled user settings.」
 
-運営者は、公開されている部分を、各サービスのチャットで手で渡します。
-運営者のアカウントにどの規約が掛かるか、学習を止める設定にしているかを、運営者は示していません。この方針は、そのどちらも述べません。
+運営者のアカウントにどの規約が掛かっていたか、学習を止める設定にしていたかを、運営者は示していません。この方針は、そのどちらも述べません。
 
-言語モデルは補助にとどまります。言語モデルが投稿を受理したり断ったりすることはなく、判断はすべて、投稿を読んだ運営者かモデレーターが下します。
-言語モデルの指摘を判断の理由にするのは、運営者がその指摘を確かめた後だけです。
+言語モデルが投稿を受理したり断ったりすることはなく、判断はすべて、投稿を読んだ運営者かモデレーターが下します。
 目安として、判断は投稿の当日に出ることもありますが、数週間から数か月かかることもあります。
 毎年 1 月に、前の年の判断を、公開の issue と記録から数えます。断るときに挙げた理由と、判断までの日数も数え、運営者が[年ごとの判断](https://sophaxis.vercel.app/decisions.html)の頁に記録します。
 その年の途中の数を、数えた日を添えて記録することもあります。
@@ -5660,7 +5653,7 @@ Source: https://sophaxis.vercel.app/faq.ja.html
 
 # よくある質問（日本語訳）
 
-最終更新：2026-11-23。
+最終更新：2026-11-30。
 
 これは英語の [Frequently asked questions](https://sophaxis.vercel.app/faq.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -5733,7 +5726,7 @@ Sophaxis は GitHub や ORCID でのサインインを使わず、誰にもア�
 
 はい。サイト、そのコード、規程は、運営者の求めにより、Claude Code（Anthropic）で書きました。
 運営者がそれらに責任を負います。Claude は著者ではありません。
-投稿について判断する言語モデルはありません。
+投稿について判断する言語モデルはありません。2026-11-30 から、運営者のほかの人が書いたものは、言語モデルに渡しません。
 [免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)を見てください。
 
 ## 言語モデルを使ってもよいですか？
@@ -5835,7 +5828,7 @@ Source: https://sophaxis.vercel.app/automation.ja.html
 
 # 自動で動く手順（日本語訳）
 
-最終更新：2026-11-19。
+最終更新：2026-11-30。
 
 これは英語の [What runs by itself](https://sophaxis.vercel.app/automation.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -5849,7 +5842,7 @@ Sophaxis には、ひとりでに動く手順がいくつかあります。
 - 運営者の判断の前に動く手順が一つだけあります。削除依頼の issue が個人情報の露出を報告したとき、GitHub Actions が動いている限り、記録の頁（題・著者・要旨・PDF の写し）をすぐに下げる手順です。下げるとは、その変更をすぐに `main` に push することです。公開中のサイトは、Vercel がその push を配ったときに変わります。変わったかどうかは、公開中のサイトと `main` を比べる毎日の確かめが示します。本人を守るためのもので、依頼についての判断ではありません。依頼が認められなければ元に戻します。
 - 言語モデルを使う手順はありません。どの手順も通常のコードです。
 - issue に鍵を掛ける手順はありません（2026-11-15）。運営者は、[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html#issue-に鍵を掛けること)のとおり、手で鍵を掛けることがあります。
-- 運営者は、投稿を手で言語モデルに渡します。2026-11-15 からは、`node tools/llm.js` が、issue に書いたすべてのアカウントが同意していると確かめた後だけです。[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html#判断)のとおりです。このスクリプトは issue とそのコメントを読むだけで、言語モデルには何も送りません。
+- 2026-11-30 から、運営者は、運営者のほかの人が書いたものを、手でもほかのやり方でも、言語モデルに渡しません。[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html#判断)のとおりです。それより前は、運営者が投稿を手で言語モデルに渡していました。2026-11-15 からは、スクリプト `tools/llm.js` が、issue に書いたすべてのアカウントが同意していると確かめた後だけでした。このスクリプトは 2026-11-30 に外しました。
 - どのアカウントにもサインインする手順はありません。鍵は、GitHub が実行ごとに渡すトークンだけで、その権限は手順に要る最小限です。IndexNow の鍵は、仕組みのうえで公開のものです。
 - 記録を変える手順は、先にサイトを組み立て、すべての検査を走らせます。検査が一つでも落ちれば、何も変えません。
 - これらの手順が扱う個人データは、[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html)に書いてあります。
@@ -6271,7 +6264,7 @@ Source: https://sophaxis.vercel.app/transparency.ja.html
 
 # 透明性の自己評価（日本語訳）
 
-最終更新：2026-11-23。
+最終更新：2026-11-30。
 
 これは英語の [Transparency: a self-assessment](https://sophaxis.vercel.app/transparency.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6387,7 +6380,7 @@ Sophaxis はファイルを手を加えずに置き、著作権の表示を足�
 満たす。
 いまは唯一のモデレーターでもある運営者が、投稿のそれぞれを、その公開の issue で受理するか断ります。理由は、モデレーションの規程が挙げるものです。
 判断に影響しうる料金は、存在しません。
-三つの言語モデル、Claude（Anthropic）、ChatGPT（OpenAI）、Grok（xAI）が審査を助けます。運営者は公開の部分だけを手で渡し、言語モデルは何も決めません。モデレーションの規程がそう述べています。
+2026-11-30 から、審査を助ける言語モデルはありません。運営者のほかの人が書いたものは言語モデルに渡さず、運営者がすべての投稿を読みます。モデレーションの規程がそう述べています。2026-11-29 までは、Claude（Anthropic）、ChatGPT（OpenAI）、Grok（xAI）が審査を助けていました。運営者は公開の部分だけを手で渡し、言語モデルは何も決めませんでした。
 どの投稿も、受理を約束されません。どの記録の頁も、受理はモデレーションであって査読ではないと述べています。
 [年ごとの判断](https://sophaxis.vercel.app/decisions.html)の頁が、判断を、理由と判断までの日数とともに数えています。
 
@@ -6872,7 +6865,7 @@ Source: https://sophaxis.vercel.app/mission.ja.html
 
 # 運営理念・声明（日本語訳）
 
-最終更新：2026-11-14。
+最終更新：2026-11-30。
 
 これは英語の [Statement of Purpose](https://sophaxis.vercel.app/mission.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6934,7 +6927,7 @@ Sophaxis は、哲学と数学、そしてその周辺の分野（論理学、�
 ## 第 9 条（生成モデル）
 
 1. 言語モデルその他の生成モデルを使った作品も、その使用の申告があれば受けます。生成モデルを著者にはしません。
-2. 運営者は、現在、Sophaxis を書く道具として Claude Code（Anthropic）を使っています。Claude は Sophaxis の著者ではありません。現在、モデレーションでは、言語モデルが審査を助けています。言語モデルは何も決めません（[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)、[透明性](https://sophaxis.vercel.app/transparency.ja.html)）。
+2. 運営者は、現在、Sophaxis を書く道具として Claude Code（Anthropic）を使っています。Claude は Sophaxis の著者ではありません。現在、モデレーションに言語モデルは関わりません。2026-11-30 から、運営者のほかの人が書いたものは言語モデルに渡さず、運営者がすべての投稿を読みます（[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)、[透明性](https://sophaxis.vercel.app/transparency.ja.html)）。
 
 ## 第 10 条（法令と、提供しない国と地域）
 

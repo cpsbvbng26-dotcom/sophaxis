@@ -227,13 +227,11 @@ body:
     id: consent
     attributes:
       label: Consent and agreement
-      description: Required from 2026-11-21. The Privacy Policy, under "Services outside Japan", gives the information on these services and their countries. These services may not be required to protect personal data in a way that, overall, provides safeguards comparable to those of the law of the place where an author lives, such as New Zealand's Privacy Act 2020. Any author can withdraw this consent at any time, by the removal form or by email; the record is then removed, and what was done before stays lawful.
+      description: Required from 2026-11-21. The Privacy Policy, under "Services outside Japan", gives the information on these services and their countries. These services may not be required to protect personal data in a way that, overall, provides safeguards comparable to those of the law of the place where an author lives, such as New Zealand's Privacy Act 2020. Any author can withdraw this consent at any time, by the removal form or by email; the record is then removed, and what was done before stays lawful. The contents of a submission are not given to any language model (Privacy Policy, "Language models in the review").
       options:
         - label: "I confirm that every author consents to the record being published and offered through OAI-PMH."
           required: false
         - label: "I confirm that every author consents to the record being provided to GitHub, Vercel and ORCID in the United States, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) sets out."
-          required: false
-        - label: "I confirm that every author consents to the public parts of this submission being given, for help with the review, to Anthropic, OpenAI and xAI in the United States, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html#services-outside-japan) sets out."
           required: false
         - label: "I agree to the [Terms of Use](https://sophaxis.vercel.app/policies/terms.html), in their version on the day of submission."
           required: false

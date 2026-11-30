@@ -113,7 +113,7 @@ Sophaxis was built with Claude Code, Anthropic's coding tool, at the author's re
 The models were Claude Opus 5 and Claude Opus 5.5, as the `Co-Authored-By` trailers of the commits name them; the history records no other model and no finer version.
 Claude Code made most of the commits, writing the code, the tests, the policies, the documentation and this paper from the author's requests.
 Its output was checked by the test suite, which runs in continuous integration on every push and pull request, by checks that break their input on purpose and must then fail, and, for this paper, by reading every cited DOI at Crossref or DataCite and comparing the answer with the entry.
-The Moderation Policy also lets the operator give the public parts of a submission to Claude, ChatGPT or Grok to point out problems; no automatic step uses a language model, and the operator takes every decision.
+Until 2026-11-29, the Moderation Policy also let the operator give the public parts of a submission to Claude, ChatGPT or Grok to point out problems; since 2026-11-30, nothing written by anyone other than the operator is given to a language model, no automatic step uses one, and the operator takes every decision.
 Claude is not an author.
 This draft was written by Claude Code.
 The affirmation that JOSS asks of the authors, that they reviewed, edited and validated all AI-assisted output and made the core design decisions, is the author's own statement, and Claude does not make it on the author's behalf.
