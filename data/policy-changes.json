@@ -1,6 +1,13 @@
 [
   {
     "date": "2026-11-30",
+    "policies": ["moderation", "privacy", "submission"],
+    "title": "No language model in the review, and no consent asked for it",
+    "text": "Since its publication on 2026-11-30, nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent. The operator reads every submission and notice in person, helped only by the automatic check, which is ordinary code. The submission form no longer has the box of consent to Anthropic, OpenAI and xAI, the rights holder's form no longer has the box of consent to Claude, and the fixed words of consent in comments are no longer counted; from 2026-12-01 a co-author still confirms with the words \"I agree to the listing of this work on Sophaxis.\". What was given before 2026-11-30, and the lines of consent to it, stay in the records of provision. This narrows what is done with personal data and narrows no right, so it is in effect since its publication on 2026-11-30.",
+    "ja": "2026-11-30 の公開から、運営者のほかの人が書いたものは、言語モデルに渡しません。投稿も、コメントも、権利者の知らせも、ほかの issue も、だれが書いたものでも渡さず、同意があっても渡しません。運営者が、すべての投稿と知らせを自分で読みます。手助けは自動の確認だけで、これは通常のコードです。投稿の様式から Anthropic・OpenAI・xAI への同意の欄を、権利者の様式から Claude への同意の欄を外し、コメントの決まった同意の文も数えません。2026-12-01 からも、共著者は「I agree to the listing of this work on Sophaxis.」の文で確認します。2026-11-30 より前に渡したものと、その同意の行は、提供の記録に残ります。個人データの扱いを狭め、どの権利も狭めないので、2026-11-30 の公開から効きます。"
+  },
+  {
+    "date": "2026-11-30",
     "policies": ["takedown"],
     "from": "2026-12-14",
     "title": "Information harmful to minors taken offline",
