@@ -8,6 +8,15 @@
   <updated>2026-11-30T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
   <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c48</id>
+    <title>No language model in the review, and no consent asked for it</title>
+    <link href="https://sophaxis.vercel.app/policies/moderation.html" title="Moderation Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/submission.html" title="Submission Policy"/>
+    <updated>2026-11-30T00:00:00Z</updated>
+    <summary>Since its publication on 2026-11-30, nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent. The operator reads every submission and notice in person, helped only by the automatic check, which is ordinary code. The submission form no longer has the box of consent to Anthropic, OpenAI and xAI, the rights holder's form no longer has the box of consent to Claude, and the fixed words of consent in comments are no longer counted; from 2026-12-01 a co-author still confirms with the words &quot;I agree to the listing of this work on Sophaxis.&quot;. What was given before 2026-11-30, and the lines of consent to it, stay in the records of provision. This narrows what is done with personal data and narrows no right, so it is in effect since its publication on 2026-11-30. Policies: Moderation Policy, Privacy Policy, Submission Policy.</summary>
+  </entry>
+  <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c47</id>
     <title>Information harmful to minors taken offline</title>
     <link href="https://sophaxis.vercel.app/policies/takedown.html" title="Takedown Policy"/>
