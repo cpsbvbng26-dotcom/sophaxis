@@ -11055,7 +11055,8 @@ console.log('\n153. No language model in the review (2026-11-30): nothing writte
     const flat = (t) => String(t || '').replace(/\s+/g, '');
     for (const y of rows) for (const m of String(y[2]).matchAll(/「([^「」]+)」/g)) if (!Object.values(TX).some((t) => flat(t).includes(flat(m[1])))) bad.push('a quotation not in the texts fetched: ' + m[1].slice(0, 20));
     if (!sec.includes('2026-11-30 に利用者が求め、Claude が決めました。') || !sec.includes('この節も、弁護士は見ていません。') || /弁護士(が|の)(確かめ|確認し)(た|まし)/.test(sec)) bad.push('who decided, or the lawyers');
-    const ch = String(x['CHANGELOG.md']).split('\n## ')[1] || '';
+    /* The entry itself, wherever later entries put it (as checks 151 and 152 find theirs). */
+    const ch = String(x['CHANGELOG.md'] || '').split('\n').find((l) => l.startsWith('- No language model in the review.')) || '';
     if (!ch.includes('A new check (153)') || !/No language model in the review\./.test(ch)) bad.push('the changelog');
     return bad;
   }
@@ -11093,6 +11094,117 @@ console.log('\n153. No language model in the review (2026-11-30): nothing writte
   if (noPast.length !== 0) missed153.push('a line without the words of before copied');
   ok('break on purpose: each of ' + (B153.length + 1) + ' ways (' + B153.map(([k]) => k).join(', ') + ', a line without the words of before copied) fails', missed153.length === 0 && !!W153.PAST_CONSENT, missed153.join(' / '));
   ok('the changelog gives the ' + (B153.length + 1) + ' break tests of this check', String(real153['CHANGELOG.md']).includes('fails in each of ' + (B153.length + 1) + ' ways it is broken on purpose.'));
+}
+
+console.log('\n154. The reading room (2026-12-01): one layer of type and order in every style served, naming only the site\'s colours and fonts, with no colour, font, image or motion of its own; the root painted once; the text in the reader\'s size; the icons the same pixels as drawn; and the construction page, the page on the design and the changelog in both languages');
+{
+  const D154 = require('../design.js');
+  const S154 = path.join(ROOT, 'site');
+  const html154 = fs.readdirSync(S154, { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  /* A PNG decoded with zlib alone (8-bit RGBA, RGB or palette, not interlaced), and the frames of an ICO. */
+  const zlib154 = require('zlib');
+  function pixels154(b) {
+    let p = 8, w, h, depth, type, inter, pal = null, trns = null; const idat = [];
+    while (p < b.length) {
+      const len = b.readUInt32BE(p), t = b.toString('latin1', p + 4, p + 8), d = b.subarray(p + 8, p + 8 + len); p += 12 + len;
+      if (t === 'IHDR') { w = d.readUInt32BE(0); h = d.readUInt32BE(4); depth = d[8]; type = d[9]; inter = d[12]; } else if (t === 'PLTE') pal = d; else if (t === 'tRNS') trns = d; else if (t === 'IDAT') idat.push(d); else if (t === 'IEND') break;
+    }
+    if (depth !== 8 || inter !== 0 || ![2, 3, 6].includes(type)) return 'unsupported';
+    const bpp = { 2: 3, 3: 1, 6: 4 }[type], stride = w * bpp, raw = zlib154.inflateSync(Buffer.concat(idat)), out = Buffer.alloc(w * h * 4);
+    let prev = Buffer.alloc(stride);
+    for (let y = 0; y < h; y++) {
+      const f = raw[y * (stride + 1)], line = Buffer.from(raw.subarray(y * (stride + 1) + 1, (y + 1) * (stride + 1)));
+      for (let i = 0; i < stride; i++) {
+        const a = i >= bpp ? line[i - bpp] : 0, u = prev[i], c = i >= bpp ? prev[i - bpp] : 0, q = a + u - c;
+        const paeth = Math.abs(q - a) <= Math.abs(q - u) && Math.abs(q - a) <= Math.abs(q - c) ? a : Math.abs(q - u) <= Math.abs(q - c) ? u : c;
+        line[i] = (line[i] + [0, a, u, (a + u) >> 1, paeth][f]) & 255;
+      }
+      for (let x = 0; x < w; x++) {
+        const o = (y * w + x) * 4;
+        if (type === 6) line.copy(out, o, x * 4, x * 4 + 4);
+        else if (type === 2) { line.copy(out, o, x * 3, x * 3 + 3); out[o + 3] = 255; } else { const k = line[x]; pal.copy(out, o, k * 3, k * 3 + 3); out[o + 3] = trns && k < trns.length ? trns[k] : 255; }
+      }
+      prev = line;
+    }
+    return w + ':' + crypto.createHash('sha256').update(out).digest('hex');
+  }
+  const frames154 = (b) => (b.readUInt16LE(0) === 0 && b.readUInt16LE(2) === 1 ? Array.from({ length: b.readUInt16LE(4) }, (_, i) => b.subarray(b.readUInt32LE(6 + 16 * i + 12), b.readUInt32LE(6 + 16 * i + 12) + b.readUInt32LE(6 + 16 * i + 8))) : [b]);
+  const real154 = {
+    room: D154.ROOM, fonts: Object.assign({}, D154.FONTS), icons: D154.ICON_PIXELS,
+    styles: [...new Set(html154.flatMap((f) => [...read(path.join(S154, f)).matchAll(/<style>([\s\S]*?)<\/style>/g)].map((m) => m[1])))],
+    files: Object.fromEntries(Object.keys(D154.ICON_PIXELS).flatMap((f) => [['assets/' + f, fs.readFileSync(path.join(ROOT, 'assets', f))], ['site/' + f, fs.readFileSync(path.join(S154, f))]])),
+    md: Object.fromEntries(['construction.md', 'construction.ja.md', 'design.md', 'design.ja.md', 'CHANGELOG.md'].map((f) => [f, read(path.join(ROOT, f))])),
+  };
+  const TOKENS154 = ['bg', 'fg', 'muted', 'rule', 'accent', 'card'];
+  const SAY154 = {
+    'construction.md': ['## The reading room', 'This part was added on 2026-12-01.', 'It adds no colour, no font file, no image and no motion.', 'The text keeps the size that the reader has set, and the fonts are the reader\'s own.',
+      'It copies the look of no other site, and draws no picture, logo or typeface of anyone else.', 'No pixel changed: the check decodes each file and compares its pixels with the record in `design.js`.'],
+    'construction.ja.md': ['## 読む部屋', 'この部分は 2026-12-01 に足しました。', '色も、書体のファイルも、画像も、動きも足していません。', '文字の大きさは、読む人の設定に従います。',
+      'ほかのサイトの見た目は写していません。ほかの人の絵も、ロゴも、書体も描いていません。', '画素は一つも変えていません。検査が各ファイルを読み解き、画素を `design.js` の記録と突き合わせます。'],
+    'design.md': ['On 2026-12-01 the three icon files were stored again more compactly, with the same pixels.'],
+    'design.ja.md': ['2026-12-01 に、アイコンのファイル三つを、画素を変えずに、より小さく保存し直しました。'],
+  };
+  function problems154(x) {
+    const bad = [];
+    const r = x.room;
+    if (!r.startsWith('/* design.js: reading room */')) bad.push('the layer lacks its mark');
+    /* No colour, font, image or motion of its own. */
+    if (/#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(r)) bad.push('a colour of its own');
+    if (/url\(|@font-face|@import|image-set\(/i.test(r)) bad.push('an image, a font or a style from elsewhere');
+    if (/(?<![-\w])transform\s*:|translate|rotate\(|scale\(|@keyframes|\b(?:animation|transition)\s*:/.test(r)) bad.push('a style that moves');
+    for (const m of r.matchAll(/var\(--([a-z0-9-]+)\)/g)) if (!TOKENS154.includes(m[1]) && !/^t\d$/.test(m[1]) && !['serif', 'sans', 'mono'].includes(m[1])) bad.push('a token not of the site: --' + m[1]);
+    /* The root painted once, the text in rem, a title in the regular weight, Japanese headings kept whole. */
+    if (!r.includes('html{background:var(--bg)}')) bad.push('the root is not painted');
+    if (/font-size:\d+(\.\d+)?px/.test(r) || !r.includes('@media screen{body{font-size:1.0625rem}')) bad.push('the text is not in the reader\'s size');
+    if (!/(^|\})h1\{font-weight:normal;/m.test(r)) bad.push('a title not in the regular weight');
+    if (!r.includes(':lang(ja) :is(h1,h2,h3){word-break:auto-phrase}') || !r.includes(':lang(ja){line-break:strict}')) bad.push('Japanese lines and headings');
+    /* Every style served carries the layer, once. */
+    const miss = x.styles.filter((s) => s.split(r).length !== 2);
+    if (!x.styles.length || miss.length) bad.push(miss.length + ' of ' + x.styles.length + ' styles without the layer once');
+    /* The fonts: system fonts only, Japanese names included, each list ending in its generic family. */
+    if (!/"Noto Serif JP"[^']*,serif$/.test(x.fonts['--serif']) || !/"Noto Sans JP"[^']*,sans-serif$/.test(x.fonts['--sans'])) bad.push('the lists of fonts');
+    /* The icons: the same pixels as drawn, in the assets and as served. */
+    for (const [f, want] of Object.entries(x.icons)) for (const at of ['assets/', 'site/']) {
+      const b = x.files[at + f];
+      let got = [];
+      try { got = b ? frames154(b).map(pixels154) : []; } catch (e) { got = ['unreadable']; }
+      if (got.join(' ') !== want.join(' ')) bad.push(at + f + ': not the pixels drawn');
+    }
+    for (const [f, says] of Object.entries(SAY154)) for (const s of says) if (!String(x.md[f]).includes(s)) bad.push(f + ' lacks: ' + s.slice(0, 40));
+    for (const f of ['construction.md', 'design.md']) if (!String(x.md[f]).includes('Last updated: 2026-12-01.') && !/Last updated: 2026-12-(0[2-9]|[1-3]\d)\./.test(String(x.md[f]))) bad.push(f + ' dated before the layer');
+    if (!/A new check \(154\)/.test(x.md['CHANGELOG.md'])) bad.push('the changelog lacks the check');
+    return bad;
+  }
+  const now154 = problems154(real154);
+  ok('the reading room: one layer of ' + real154.room.length + ' characters in each of ' + real154.styles.length + ' styles served, with no colour, font, image or motion of its own; the root painted once; the text in the reader\'s size; the ' + Object.values(real154.icons).flat().length + ' icon frames the pixels drawn, in the assets and as served; the records in both languages', now154.length === 0, now154.slice(0, 6).join(' / '));
+  const w154 = (k, v) => Object.assign({}, real154, { [k]: v });
+  const rm154 = (a, b) => w154('room', real154.room.replace(a, b));
+  const md154 = (f, a, b) => w154('md', Object.assign({}, real154.md, { [f]: real154.md[f].replace(a, b) }));
+  const px154 = (f) => { const b = Buffer.from(real154.files[f]); const i = b.indexOf('IDAT') + 4; b[i + 3] ^= 1; return w154('files', Object.assign({}, real154.files, { [f]: b })); };
+  const B154 = [
+    ['a colour of its own', rm154('::selection{background:var(--accent);color:var(--card)}', '::selection{background:#ffcc00;color:var(--card)}')],
+    ['a token not of the site', rm154('color:var(--muted)}', 'color:var(--f-c)}')],
+    ['a picture behind the page', rm154('html{background:var(--bg)}', 'html{background:var(--bg) url(paper.png)}')],
+    ['a font loaded', rm154('/* design.js: reading room */', '/* design.js: reading room */\n@font-face{font-family:x;src:local(x)}')],
+    ['a link that moves under the pointer', rm154('a:hover{text-decoration-thickness:2px}', 'a:hover{text-decoration-thickness:2px;transition:color .2s}')],
+    ['the root not painted', rm154('html{background:var(--bg)}', '')],
+    ['the text in pixels', rm154('@media screen{body{font-size:1.0625rem}', '@media screen{body{font-size:17px}')],
+    ['a title in bold', rm154('h1{font-weight:normal;', 'h1{font-weight:bold;')],
+    ['Japanese headings broken anywhere', rm154(':lang(ja) :is(h1,h2,h3){word-break:auto-phrase}', '')],
+    ['a style served without the layer', w154('styles', real154.styles.map((s, i) => (i ? s : s.replace(real154.room, ''))))],
+    ['the serif list without the Japanese names', w154('fonts', Object.assign({}, real154.fonts, { '--serif': 'Georgia,serif' }))],
+    ['an icon with one byte of its pixels changed', px154('assets/favicon-192.png')],
+    ['a served icon not the one drawn', px154('site/apple-touch-icon.png')],
+    ['a frame of the ICO changed', px154('assets/favicon.ico')],
+    ['the construction page without the section', md154('construction.md', '## The reading room', '## Reading')],
+    ['the Japanese construction page claiming a picture', md154('construction.ja.md', 'ほかの人の絵も、ロゴも、書体も描いていません。', 'ほかの人の絵を少し使いました。')],
+    ['the page on the design without the icons', md154('design.ja.md', '2026-12-01 に、アイコンのファイル三つを、画素を変えずに、より小さく保存し直しました。', '')],
+    ['the construction page dated before', md154('construction.md', 'Last updated: 2026-12-01.', 'Last updated: 2026-11-23.')],
+    ['the changelog without the check', md154('CHANGELOG.md', 'A new check (154)', 'A check')],
+  ];
+  const missed154 = B154.filter(([, b]) => problems154(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B154.length + ' ways (' + B154.map(([k]) => k).join(', ') + ') fails', missed154.length === 0, missed154.join(' / '));
+  ok('the changelog gives the ' + B154.length + ' break tests of this check', String(real154.md['CHANGELOG.md']).includes('fails in each of ' + B154.length + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
