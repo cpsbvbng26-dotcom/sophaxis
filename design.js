@@ -131,8 +131,8 @@ const r2 = (x) => (Math.floor(x * 100) / 100).toFixed(2);
 const TYPE = { '--t1': '.78rem', '--t2': '.88rem', '--t3': '1rem', '--t4': '1.18rem', '--t5': '1.75rem' };
 const SPACE = { '--s1': '.25rem', '--s2': '.5rem', '--s3': '.75rem', '--s4': '1rem', '--s5': '1.5rem', '--s6': '2rem' };
 const FONTS = {
-  '--serif': 'Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif',
-  '--sans': 'system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif',
+  '--serif': 'Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif',
+  '--sans': 'system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif',
   '--mono': 'ui-monospace,Menlo,Consolas,monospace',
 };
 
@@ -163,6 +163,43 @@ const DEPTH = {
 };
 const decl = (o) => Object.entries(o).map(([k, v]) => `${k}:${v}`).join(';');
 
+/* The reading room (2026-12-01): the type and the order of the page, set for reading a record slowly. It names only the site's
+ * tokens and fonts, adds no colour, no font file, no image and no motion, and is drawn here, not taken from any other site.
+ * - The page is painted from the root, so the light from the upper left falls once and is not repeated down a long page.
+ * - The text keeps the reader's own size (rem, not pixels) and the fonts of the three lists; kerning and common ligatures on.
+ * - Japanese breaks lines strictly and keeps the words of a heading together; paragraphs avoid a last line of one word.
+ * - Links are underlined thinly, below the descenders, and more strongly under the pointer.
+ * - The header: the name on its own line; under it the five places on the left and the other language on the right, divided
+ *   by a rule. The places are in spaced capitals of the sans list, without an underline until the pointer or the focus is on one.
+ * - A title is set in the regular weight, larger on a screen, as on a title page; on a screen each section of a page opens with a
+ *   short bar of the accent, the width of the logo's S; a third-level heading in English is set in italic. On paper the sizes and
+ *   the spacing of the site stay as they were, so that the leaflet still fits one sheet.
+ * - The abstract of a record opens with a raised initial in the accent, where the browser can raise one.
+ * - Tables head their columns in the sans list, figures line up, and the list of sections runs in two columns where it fits.
+ * - Selected text takes the accent with the card colour on it. */
+const ROOM = [
+  '/* design.js: reading room */',
+  'html{background:var(--bg)}@media screen{body{font-size:1.0625rem}h1{font-size:clamp(1.75rem,1.2rem + 1.8vw,2.3rem)}main h2{margin-top:2.75rem}main h2::before{content:"";display:block;width:2.2rem;height:3px;margin-bottom:.65rem;background:var(--accent)}.card h2::before{content:none}}body{font-family:var(--serif);font-kerning:normal;font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility}',
+  ':lang(ja){line-break:strict}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}p,li,dd{text-wrap:pretty}',
+  'a{text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}',
+  'header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.9rem 1.5rem}header.top .brand{grid-column:1/-1;justify-self:start}',
+  'header.top nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;border-top:1px solid var(--rule);padding-top:.7rem}header.top nav a{margin:0;text-decoration:none;font-size:var(--t2);letter-spacing:.09em;text-transform:uppercase}header.top nav a:is(:hover,:focus-visible){text-decoration:underline}',
+  'header.top .lang{font-family:var(--sans);font-size:var(--t2);border-top:1px solid var(--rule);padding-top:.7rem}',
+  'h1{font-weight:normal;line-height:1.22;letter-spacing:-.005em}html[lang=en] main h3{font-style:italic;font-weight:normal;font-size:1.12rem}',
+  '.abstract{padding:1.25rem 1.5rem;line-height:1.75}.abstract:lang(en)>p::first-letter{initial-letter:3;margin-right:.1em;color:var(--accent)}',
+  'th{font:600 var(--t2)/1.45 var(--sans);letter-spacing:.02em;color:var(--muted)}tr:first-child>th{border-top:0;border-bottom:2px solid var(--rule)}td,th,.meta,.id{font-variant-numeric:tabular-nums}',
+  '.toc ul{columns:2 14rem;column-gap:2rem}.toc li{break-inside:avoid}::selection{background:var(--accent);color:var(--card)}',
+].join('\n');
+
+/* The icons as pixels (2026-12-01): the SHA-256 of the RGBA pixels of each icon file, frame by frame, as they were drawn before 2026-12-01.
+ * On 2026-12-01 the three files were stored again more compactly, without changing a pixel, so that the heaviest page with what
+ * it loads stays within 100,000 bytes; the check decodes them and compares their pixels with these. */
+const ICON_PIXELS = {
+  'apple-touch-icon.png': ['180:046f60af98c28899b71733f801e7642e4504664f9e11c5811319031e8720fc39'],
+  'favicon-192.png': ['192:e26a6b3962715075212f4146715b11d76f646babcd8e9efa351f24684e56e48c'],
+  'favicon.ico': ['16:18fde93cc4b96d582dd05a319896af141881baf0c638e0b853d1d2d35f0788a6', '32:211524fe5d52c9ea6e426f091ae1e300c241f570209e82a15e2fec3db581fe50', '48:b4b5203fc824c4b4926937eefdbf69e721b6f21e2467847d9b5b5f939cafc8ef'],
+};
+
 /* The CSS of the design, added after the site's own, without spaces it does not need. The core goes on every page; the
  * shelf part (part 'shelf') only on the pages that use it, each page's CSP naming the hash of the style it carries. Field colours are variables named
  * --f-<code>, set for both schemes; an element of a field (class f-<code>) takes its colour as --f-c. --ink is the text on a
@@ -188,6 +225,7 @@ function css(fields, part = 'core') {
     '.notice,.fields a,.search button{box-shadow:var(--e1)}.fields a{background:var(--card)}.search input,.search select,.fields a[aria-current]{box-shadow:var(--in)}',
     ':is(.fields a,.search button):is(:hover,:focus-visible),.skip:focus{box-shadow:var(--e3)}h1,h2,h3{text-wrap:balance}main>:is(p,ul):not([class]){max-width:' + DEPTH.measure + 'em}',
     '@media print{.band{display:none}*{box-shadow:none!important}body,header.top{background:none}}',
+    ROOM,
   ].join('\n') + '\n';
   /* The entrance of the two top pages. It names only the site's tokens and the field colours: no colour of its own. */
   if (part === 'entrance') return [
@@ -321,4 +359,4 @@ function cardEmblem(entries) {
     + `<circle cx="${C.x + C.w / 2}" cy="${C.y + C.h - 2 * C.hole}" r="${C.hole}" fill="none" stroke="currentColor" class="hl"/></svg>`;
 }
 
-module.exports = { DEPTH, ENTRANCE, spineSize, ruleSvg, shelfEmblem, fieldsEmblem, cardEmblem, LOGO, logoSvg, logoMeasures, GLYPH, GLYPHS, GLYPH_SHAPES, GLYPH_SHAPES_JA, glyphSvg, BAND, bandSvg, CONSTRUCTION, constructionSvg, BASE, lum, ratio, fieldRatio, r2, TYPE, SPACE, FONTS, css };
+module.exports = { ROOM, ICON_PIXELS, DEPTH, ENTRANCE, spineSize, ruleSvg, shelfEmblem, fieldsEmblem, cardEmblem, LOGO, logoSvg, logoMeasures, GLYPH, GLYPHS, GLYPH_SHAPES, GLYPH_SHAPES_JA, glyphSvg, BAND, bandSvg, CONSTRUCTION, constructionSvg, BASE, lum, ratio, fieldRatio, r2, TYPE, SPACE, FONTS, css };

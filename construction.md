@@ -1,6 +1,6 @@
 # Construction of the logo
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-01.
 
 Japanese: [ロゴの作図（日本語訳）](./construction.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -41,3 +41,16 @@ The gradients run only between the background colour and the card colour, and th
 Running text keeps a line of at most 36em, which is 36 characters of Japanese.
 On paper the shadows and the gradients are dropped.
 The numbers are in `design.js`, and the check of the site reads them from there.
+
+## The reading room
+
+The type and the order of the pages are set for reading a record slowly. This part was added on 2026-12-01.
+It uses only the site's own colours and the three lists of fonts. It adds no colour, no font file, no image and no motion.
+The text keeps the size that the reader has set, and the fonts are the reader's own.
+Japanese text breaks its lines strictly, and a heading in Japanese keeps its words together.
+The header gives the name on a line of its own. Under it are the places of the site and the other language.
+A title is set in the regular weight, larger. Each section opens with a short bar in the accent colour.
+An abstract in English opens with a raised initial in the accent colour, where the browser can draw one.
+Tables head their columns in the sans-serif font, and their figures line up.
+Every part of it was written for Sophaxis in `design.js`. It copies the look of no other site, and draws no picture, logo or typeface of anyone else.
+On 2026-12-01 the three icon files were stored again more compactly. No pixel changed: the check decodes each file and compares its pixels with the record in `design.js`.
