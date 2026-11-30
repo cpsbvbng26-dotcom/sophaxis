@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-mlPMlhRKdzqFOKqmG/CKxUL6xRLZC+mXM4nHWZB1FM0='; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'sha256-toV3QnANJgtfOIHyNbJR/FY/I5p96QcD8WAAfGDqb44='; img-src 'self'; base-uri 'none'; form-action 'none'">
 <title>ロゴの作図（日本語訳） | Sophaxis</title>
 <meta name="description" content="Sophaxis の「ロゴの作図（日本語訳）」の頁。英語の頁の訳です。">
 <link rel="canonical" href="https://sophaxis.vercel.app/construction.ja.html">
@@ -85,7 +85,7 @@ td,th{border-top:1px solid var(--rule);padding:.4rem .5rem .4rem 0;text-align:le
 @media print { header.top nav, .toc, footer, .skip { display: none; } body { font-size: 11pt; } .wrap { max-width: none; padding-bottom: 0; } header.top { margin-bottom: 1rem; } }
 footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem; color: var(--muted); font-size: .85rem; }
 /* design.js */
-:root{--t1:.78rem;--t2:.88rem;--t3:1rem;--t4:1.18rem;--t5:1.75rem;--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho",serif;--sans:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--sh:#1d23303d;--hi:0 0 #0000;--e1:var(--hi),1px 2px 3px -1px var(--sh);--e2:var(--hi),1px 2px 3px -1px var(--sh),3px 6px 16px -6px var(--sh);--e3:var(--hi),2px 3px 5px -1px var(--sh),5px 10px 24px -8px var(--sh);--in:inset 1px 2px 3px -1px var(--sh);--ink:#f7f5f0}.f-phi{--f-c:#2f4a7a}.f-mat{--f-c:#1d5c52}.f-phm{--f-c:#5a3a78}.f-phs{--f-c:#6a4c10}.f-log{--f-c:#7c2b38}
+:root{--t1:.78rem;--t2:.88rem;--t3:1rem;--t4:1.18rem;--t5:1.75rem;--s1:.25rem;--s2:.5rem;--s3:.75rem;--s4:1rem;--s5:1.5rem;--s6:2rem;--serif:Georgia,"Times New Roman","Hiragino Mincho ProN","Yu Mincho","Noto Serif JP","Noto Serif CJK JP","Source Han Serif JP",serif;--sans:system-ui,-apple-system,"Segoe UI","Hiragino Sans","Yu Gothic UI",Meiryo,"Noto Sans JP","Noto Sans CJK JP",sans-serif;--mono:ui-monospace,Menlo,Consolas,monospace;--sh:#1d23303d;--hi:0 0 #0000;--e1:var(--hi),1px 2px 3px -1px var(--sh);--e2:var(--hi),1px 2px 3px -1px var(--sh),3px 6px 16px -6px var(--sh);--e3:var(--hi),2px 3px 5px -1px var(--sh),5px 10px 24px -8px var(--sh);--in:inset 1px 2px 3px -1px var(--sh);--ink:#f7f5f0}.f-phi{--f-c:#2f4a7a}.f-mat{--f-c:#1d5c52}.f-phm{--f-c:#5a3a78}.f-phs{--f-c:#6a4c10}.f-log{--f-c:#7c2b38}
 @media (prefers-color-scheme:dark){:root{--ink:#14171f}.f-phi{--f-c:#9fb6e0}.f-mat{--f-c:#8fcfc2}.f-phm{--f-c:#c6addf}.f-phs{--f-c:#dcc07a}.f-log{--f-c:#eba6b0}:root{--sh:#000a;--hi:inset 0 1px #ffffff17}}
 h1{font-size:var(--t5)}h2{font-size:var(--t4)}
 nav,.meta,.crumbs,.flag,.fields,.toc,footer,.search,.mark,.shelf,.card dt,.lang{font-family:var(--sans)}.mark .code,.sm,.no{font-family:var(--mono)}
@@ -97,6 +97,17 @@ body{background:radial-gradient(64rem 36rem at 0 0,var(--card),#0000),var(--bg)}
 .notice,.fields a,.search button{box-shadow:var(--e1)}.fields a{background:var(--card)}.search input,.search select,.fields a[aria-current]{box-shadow:var(--in)}
 :is(.fields a,.search button):is(:hover,:focus-visible),.skip:focus{box-shadow:var(--e3)}h1,h2,h3{text-wrap:balance}main>:is(p,ul):not([class]){max-width:36em}
 @media print{.band{display:none}*{box-shadow:none!important}body,header.top{background:none}}
+/* design.js: reading room */
+html{background:var(--bg)}@media screen{body{font-size:1.0625rem}h1{font-size:clamp(1.75rem,1.2rem + 1.8vw,2.3rem)}main h2{margin-top:2.75rem}main h2::before{content:"";display:block;width:2.2rem;height:3px;margin-bottom:.65rem;background:var(--accent)}.card h2::before{content:none}}body{font-family:var(--serif);font-kerning:normal;font-variant-ligatures:common-ligatures;text-rendering:optimizeLegibility}
+:lang(ja){line-break:strict}:lang(ja) :is(h1,h2,h3){word-break:auto-phrase}p,li,dd{text-wrap:pretty}
+a{text-decoration-thickness:1px;text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}
+header.top .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:baseline;gap:.9rem 1.5rem}header.top .brand{grid-column:1/-1;justify-self:start}
+header.top nav{display:flex;flex-wrap:wrap;gap:.3rem 1.4rem;border-top:1px solid var(--rule);padding-top:.7rem}header.top nav a{margin:0;text-decoration:none;font-size:var(--t2);letter-spacing:.09em;text-transform:uppercase}header.top nav a:is(:hover,:focus-visible){text-decoration:underline}
+header.top .lang{font-family:var(--sans);font-size:var(--t2);border-top:1px solid var(--rule);padding-top:.7rem}
+h1{font-weight:normal;line-height:1.22;letter-spacing:-.005em}html[lang=en] main h3{font-style:italic;font-weight:normal;font-size:1.12rem}
+.abstract{padding:1.25rem 1.5rem;line-height:1.75}.abstract:lang(en)>p::first-letter{initial-letter:3;margin-right:.1em;color:var(--accent)}
+th{font:600 var(--t2)/1.45 var(--sans);letter-spacing:.02em;color:var(--muted)}tr:first-child>th{border-top:0;border-bottom:2px solid var(--rule)}td,th,.meta,.id{font-variant-numeric:tabular-nums}
+.toc ul{columns:2 14rem;column-gap:2rem}.toc li{break-inside:avoid}::selection{background:var(--accent);color:var(--card)}
 /* design.js: shelf */
 .shelf{list-style:none;padding:0;margin:var(--s4) 0 var(--s5);display:flex;flex-wrap:wrap;align-items:flex-end}
 .shelf li{padding:var(--s2) .15rem 0;border-bottom:.45rem solid var(--muted)}
@@ -127,10 +138,10 @@ body{background:radial-gradient(64rem 36rem at 0 0,var(--card),#0000),var(--bg)}
 </div></header>
 <main class="wrap" id="main">
 <h1>ロゴの作図（日本語訳）</h1>
-<p>最終更新：2026-11-23。</p>
+<p>最終更新：2026-12-01。</p>
 <p>これは英語の <a href="./construction.html">Construction of the logo</a> の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。</p>
 <p>この頁は、Sophaxis のロゴの組み立てと、ロゴから描いた形を示します。ロゴ、分野の印、各頁の上の帯、書架は、どれもサイトのコード（<code>design.js</code>）が一組の数から描いています。サイトの検査は同じ数から描き直し、サイトが配っているものと突き合わせます。</p>
-<nav class="toc" aria-label="この頁の節"><p>この頁の節</p><ul><li><a href="#ロゴ">ロゴ</a></li><li><a href="#分野の印">分野の印</a></li><li><a href="#帯">帯</a></li><li><a href="#書体">書体</a></li><li><a href="#奥行き">奥行き</a></li></ul></nav>
+<nav class="toc" aria-label="この頁の節"><p>この頁の節</p><ul><li><a href="#ロゴ">ロゴ</a></li><li><a href="#分野の印">分野の印</a></li><li><a href="#帯">帯</a></li><li><a href="#書体">書体</a></li><li><a href="#奥行き">奥行き</a></li><li><a href="#読む部屋">読む部屋</a></li></ul></nav>
 <h2 id="ロゴ">ロゴ</h2>
 <p>ロゴは、角を丸めた 48 の正方形です。7 だけ内側に枠があり、枠の中に、太さ 4 の棒五本で S を組んであります。棒は 4 の格子に乗っています。長方形だけを使います。書体も画像も、他の人の形も使いません。ロゴのファイル <a href="./favicon.svg">favicon.svg</a> は、2026-10-30 に手で描いたものです。下の図は数から描き直したもので、二つが違えば検査が落ちます。</p>
 <svg class="construction" viewBox="0 0 368 368" width="368" height="368" role="img" aria-labelledby="construction-title"><title id="construction-title">ロゴの作図：48 の正方形、4 の格子、太さ 4 の棒五本</title><rect x="40" y="40" width="288" height="288" rx="54" fill="#14171f" class="c-ink"/><rect x="82" y="82" width="204" height="204" rx="12" fill="none" stroke="#9fb6e0" stroke-width="18"/><rect x="142" y="118" width="108" height="24" fill="#9fb6e0"/><rect x="118" y="118" width="24" height="78" fill="#9fb6e0"/><rect x="118" y="172" width="132" height="24" fill="#9fb6e0"/><rect x="226" y="172" width="24" height="78" fill="#9fb6e0"/><rect x="118" y="226" width="108" height="24" fill="#9fb6e0"/><g class="c-grid"><line x1="40" y1="40" x2="40" y2="328"/><line x1="40" y1="40" x2="328" y2="40"/><line x1="64" y1="40" x2="64" y2="328"/><line x1="40" y1="64" x2="328" y2="64"/><line x1="88" y1="40" x2="88" y2="328"/><line x1="40" y1="88" x2="328" y2="88"/><line x1="112" y1="40" x2="112" y2="328"/><line x1="40" y1="112" x2="328" y2="112"/><line x1="136" y1="40" x2="136" y2="328"/><line x1="40" y1="136" x2="328" y2="136"/><line x1="160" y1="40" x2="160" y2="328"/><line x1="40" y1="160" x2="328" y2="160"/><line x1="184" y1="40" x2="184" y2="328"/><line x1="40" y1="184" x2="328" y2="184"/><line x1="208" y1="40" x2="208" y2="328"/><line x1="40" y1="208" x2="328" y2="208"/><line x1="232" y1="40" x2="232" y2="328"/><line x1="40" y1="232" x2="328" y2="232"/><line x1="256" y1="40" x2="256" y2="328"/><line x1="40" y1="256" x2="328" y2="256"/><line x1="280" y1="40" x2="280" y2="328"/><line x1="40" y1="280" x2="328" y2="280"/><line x1="304" y1="40" x2="304" y2="328"/><line x1="40" y1="304" x2="328" y2="304"/><line x1="328" y1="40" x2="328" y2="328"/><line x1="40" y1="328" x2="328" y2="328"/></g><line x1="40" y1="24" x2="328" y2="24" class="c-dim"/><line x1="40" y1="20" x2="40" y2="28" class="c-dim"/><line x1="328" y1="20" x2="328" y2="28" class="c-dim"/><text x="184" y="18" text-anchor="middle" class="c-num">48</text><line x1="118" y1="352" x2="250" y2="352" class="c-dim"/><line x1="118" y1="348" x2="118" y2="356" class="c-dim"/><line x1="250" y1="348" x2="250" y2="356" class="c-dim"/><text x="184" y="346" text-anchor="middle" class="c-num">22</text><line x1="40" y1="352" x2="82" y2="352" class="c-dim"/><line x1="40" y1="348" x2="40" y2="356" class="c-dim"/><line x1="82" y1="348" x2="82" y2="356" class="c-dim"/><text x="61" y="346" text-anchor="middle" class="c-num">7</text><line x1="32" y1="118" x2="32" y2="250" class="c-dim"/><line x1="28" y1="118" x2="36" y2="118" class="c-dim"/><line x1="28" y1="250" x2="36" y2="250" class="c-dim"/><text x="26" y="188" text-anchor="end" class="c-num">22</text><line x1="358" y1="118" x2="358" y2="142" class="c-dim"/><line x1="354" y1="118" x2="362" y2="118" class="c-dim"/><line x1="354" y1="142" x2="362" y2="142" class="c-dim"/><text x="352" y="134" text-anchor="end" class="c-num">4</text></svg>
@@ -144,6 +155,8 @@ body{background:radial-gradient(64rem 36rem at 0 0,var(--card),#0000),var(--bg)}
 <p>サイトは書体を読み込みません。題と本文は読む人の端末の明朝体、案内と札はゴシック体、番号と書架記号は等幅の書体で出ます。</p>
 <h2 id="奥行き">奥行き</h2>
 <p>頁は層に分けて描いています。光は左上の一方向から当て、影はどれも右下に落とします。高さは四段です。地、面、浮いた面、最前面です。地の下に、くぼみが一段あります。地は頁そのものです。お知らせ、分野の札、書架の背、要旨は面です。頁の上部の欄と目録カードは浮いた面です。ポインターやフォーカスの当たったものは最前面に出ます。入力欄、いま示している分野の札、撤回した記録の背、カードの穴は、くぼみです。影の色は、表示ごとに一色です。暗い表示では影が見えにくいので、面の上の縁の細い明かりと、地より明るいカードの色で高さを示します。書架の背は、左の縁を明るく、右の縁を暗くしています。明暗は縁から 4px までで、文字の無いところに収まります。どれも動きません。ポインターやフォーカスの当たったものは影だけで浮きます。スタイルに、変形もアニメーションも遷移もありません。グラデーションは、背景の色とカードの色のあいだだけです。検査は、すべての文字の色のコントラストを、この二色の上で測っています。本文の一行は 36em までです。日本語で 36 字です。印刷では、影もグラデーションも外します。数は <code>design.js</code> にあり、サイトの検査はそこから読みます。</p>
+<h2 id="読む部屋">読む部屋</h2>
+<p>頁の文字と並びを、記録をゆっくり読むために整えています。この部分は 2026-12-01 に足しました。使う色はサイトの色だけで、書体は三つの並びだけです。色も、書体のファイルも、画像も、動きも足していません。文字の大きさは、読む人の設定に従います。書体は、読む人の端末のものです。日本語は行を厳密に折り返し、日本語の見出しは語の切れ目で折り返します。頁の上部の欄は、名前を一行に置きます。その下に、サイトの案内と、もう一つの言語を置きます。題は標準の太さで、大きく組みます。節の初めには、強調の色の短い線を引きます。英語の要旨は、ブラウザが描ける場合、強調の色の大きな頭文字で始めます。表の見出しはゴシック体で組み、表の数字は幅をそろえます。どの部分も、Sophaxis のために <code>design.js</code> に書いたものです。ほかのサイトの見た目は写していません。ほかの人の絵も、ロゴも、書体も描いていません。2026-12-01 に、アイコンのファイル三つを、より小さく保存し直しました。画素は一つも変えていません。検査が各ファイルを読み解き、画素を <code>design.js</code> の記録と突き合わせます。</p>
 </main>
 <footer><div class="wrap" lang="en">
 <p>Sophaxis is an overlay preprint server. It charges nothing, to authors or to readers. Acceptance is moderation, not peer review, and the quality of listed work is not guaranteed.</p>
