@@ -174,7 +174,7 @@ console.log('\n4. The policy keeps its promises in writing');
     'A request to disclose who submitted material is handled as Japanese law provides.',
     'Even then, the change is announced before it takes effect.',
     'Sophaxis applies Japan\'s Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.',
-    'Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive, and the public parts of a submission that reach Anthropic, OpenAI and xAI while it is reviewed, as provided to a third party in a foreign country, under Article 28 of Japan\'s Act on the Protection of Personal Information.',
+    'Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID and the Internet Archive as provided to a third party in a foreign country, under Article 28 of Japan\'s Act on the Protection of Personal Information.',
     'If personal data leaks in a way that the law requires to be reported, the operator reports it to Japan\'s Personal Information Protection Commission and tells the people concerned.',
     'Sophaxis has not appointed a representative in the European Union or the United Kingdom (Article 27).',
     'The operator has decided not to appoint one.',
@@ -2674,8 +2674,8 @@ console.log('\n59. Consent to publication and to services outside Japan, agreeme
     && (part.match(/required: false/g) || []).length === I.CONSENTS);
   const policyOf = (s) => opts.some((o) => o.includes('I agree to the [' + policyTitleOf(s) + '](' + site.baseUrl + 'policies/' + s + '.html)'));
   const policyTitleOf = (s) => read(path.join(ROOT, 'policies', s + '.md')).split('\n')[0].replace(/^# /, '');
-  ok('the boxes name the services in the United States, each of the eight policies and the version of the Terms, the court, the warranty, and the age in the words of the Terms',
-    opts.some((o) => /consents to the record being provided to GitHub, Vercel and ORCID in the United States/.test(o)) && opts.some((o) => /to Anthropic, OpenAI and xAI in the United States/.test(o)) && !/Internet Archive/.test(part)
+  ok('the boxes name the services in the United States, and, since 2026-11-30, no provider of a language model, the form saying instead that nothing is given to one; each of the eight policies and the version of the Terms, the court, the warranty, and the age in the words of the Terms',
+    opts.some((o) => /consents to the record being provided to GitHub, Vercel and ORCID in the United States/.test(o)) && !opts.some((o) => /Anthropic|OpenAI|xAI|language model/.test(o)) && form.includes('The contents of a submission are not given to any language model') && !/Internet Archive/.test(part)
     && /agree to the \[Terms of Use\]\([^)]+\), in their version on the day of submission/.test(opts.join('\n')) && ['privacy', 'submission', 'moderation', 'takedown', 'copyright', 'licences', 'withdrawal'].every(policyOf)
     && opts.some((o) => o.includes('#disputes) in the Terms of Use') && o.includes('court')) && opts.some((o) => o.includes('#no-warranty)'))
     && read(path.join(ROOT, 'policies', 'terms.md')).includes('- From 2026-11-21, a person under 13 cannot submit.') && opts.some((o) => o.startsWith('I confirm that I am 13 or older, as from 2026-11-21 a person under 13 cannot submit'))
@@ -3299,15 +3299,16 @@ console.log('\n71. Provisional registration before a decision; language models a
     me.includes('## Provisional registration') && me.includes('A provisionally registered work is not on the site.') && me.includes('Provisional registration is not acceptance.')
     && mj.includes('## 仮登録') && mj.includes('仮登録の作品は、サイトに載りません。') && mj.includes('仮登録は受理ではありません。')
     && read(path.join(ROOT, 'site', 'policies', 'moderation.html')).includes('Provisional registration'));
-  ok('it names the three language models, says the operator gives them only public parts by hand, and that a person decides',
+  ok('it says that since 2026-11-30 nothing written by others is given to a language model and the operator reads every submission, names the three models given public parts by hand before then, and that a person decides',
     ['Claude (Anthropic)', 'ChatGPT (OpenAI)', 'Grok (xAI)'].every((m) => me.includes(m)) && ['Claude（Anthropic）', 'ChatGPT（OpenAI）', 'Grok（xAI）'].every((m) => mj.includes(m))
     && me.includes('No model accepts or declines a submission; every decision is taken by the operator, or by a moderator, who reads the submission.')
     && mj.includes('言語モデルが投稿を受理したり断ったりすることはなく、判断はすべて、投稿を読んだ運営者かモデレーターが下します。')
-    && me.includes('no submission is sent to them automatically, and they are given nothing that is not already public.') && mj.includes('投稿を自動で送ることはなく、公開されていないものは渡しません。'));
-  ok('the Privacy Policy, in both languages, lists Anthropic, OpenAI and xAI among the services outside Japan, and the form asks consent to it',
-    pe.includes('Anthropic, OpenAI and xAI (all United States) receive, while a submission is reviewed, its public parts') && pj.includes('- Anthropic・OpenAI・xAI（いずれも米国）：審査を助けるため。')
-    && pj.includes('審査のあいだ投稿の公開されている部分が Anthropic・OpenAI・xAI に渡ることを') && pe.includes('The language models that help the review make no decision;')
-    && form.includes('to the public parts of this submission being given, for help with the review, to Anthropic, OpenAI and xAI in the United States'));
+    && me.includes('Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model') && mj.includes('2026-11-30（日本時間）から、運営者のほかの人が書いたものは、言語モデルに渡しません。')
+    && me.includes('No submission was sent to them automatically, and they were given nothing that was not already public.') && mj.includes('投稿を自動で送ることはなく、公開されていないものは渡しませんでした。'));
+  ok('the Privacy Policy, in both languages, keeps Anthropic, OpenAI and xAI among the services outside Japan only for what was given before 2026-11-30, says nothing is given since, and the form asks no consent to it',
+    pe.includes('Before then, Anthropic, OpenAI and xAI (all United States) received, while a submission was reviewed, its public parts') && pj.includes('- Anthropic・OpenAI・xAI（いずれも米国）：2026-11-30 より前に、審査を助けるため使っていました。')
+    && pj.includes('2026-11-30 より前に、審査のあいだ投稿の公開されている部分が Anthropic・OpenAI・xAI に渡ったこと') && pe.includes('No language model takes part in the review;')
+    && !/Anthropic|OpenAI|xAI/.test(form.split('id: consent')[1].split('  - type:')[0].split('options:')[1] || 'Anthropic'));
   ok('the comment on a verified submission says it is provisionally registered and not on the site until a moderator accepts it',
     read(path.join(ROOT, 'tools', 'intake.js')).includes('The submission is now provisionally registered: it is not on the site until a moderator accepts it.'));
 }
@@ -7153,14 +7154,14 @@ console.log('\n131. The Statement of Purpose: its count of places is the table\'
   const NOW_EN = ['At present, the operator runs this bookshelf free of charge.', 'At present, Sophaxis charges nothing, to authors or to readers.',
     'At present, there are no submission fees, no listing fees, no fees to read and no paid tiers.', 'At present, it takes no donations, sponsorship or advertising.',
     'At present, Sophaxis has no revenue.', 'At present, it is served within the free services of GitHub and Vercel.', 'At present, the operator pays personally for Claude Code,',
-    'At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written.', 'At present, in moderation, language models assist the review.',
+    'At present, the operator uses Claude Code (Anthropic) as the tool with which Sophaxis is written.', 'At present, no language model takes part in moderation.',
     'At present, Sophaxis is run from Japan.', 'At present, the table lists 43 places.', 'At present, Sophaxis is run by one individual in Japan.', 'At present, it is not run by a company,',
     'At present, Sophaxis is not a project of any university or other institution.', 'At present, it has no affiliation with any society, institution or sponsor',
     'At present, no institution sponsors or endorses it.', 'At present, Sophaxis is run by one person, and is planned so that it can stop without loss.',
     'At present, the operator has not engaged a lawyer or any other professional.', 'At present, this statement, the Terms of Use and the other policies have not been reviewed by a lawyer.'];
   const NOW_JA = ['運営者は、現在、この本棚を無償で運営しています。', 'Sophaxis は、現在、著者からも読者からも、料金を取っていません。', '現在、投稿の料金、掲載の料金、閲覧の料金、有料の段階はありません。',
     '現在、寄付・協賛・広告を受けていません。', 'Sophaxis には、現在、収入がありません。', '現在、GitHub と Vercel の無料のサービスの範囲で配信しています。', 'Claude Code の料金は、現在、運営者が個人で払っています',
-    '運営者は、現在、Sophaxis を書く道具として Claude Code（Anthropic）を使っています。', '現在、モデレーションでは、言語モデルが審査を助けています。', 'Sophaxis は、現在、日本から運営しています。',
+    '運営者は、現在、Sophaxis を書く道具として Claude Code（Anthropic）を使っています。', '現在、モデレーションに言語モデルは関わりません。', 'Sophaxis は、現在、日本から運営しています。',
     '現在、表は 43 の国と地域を挙げています。', 'Sophaxis は、現在、日本にいる一人の個人が運営しています。', '現在、会社・大学・出版者その他の法人や団体が運営しているものではありません',
     'Sophaxis は、現在、大学その他の機関の事業ではありません。', '現在、どの学会・機関・後援者とも、組織のうえのつながりを持っていません', '現在、どの機関からも、後援も推薦も受けていません。',
     'Sophaxis は、現在、一人で運営しており、失うものなく止められるように組んでいます。', '運営者は、現在、弁護士その他の専門家に依頼していません。', 'この声明と、利用規約・各規程は、現在、弁護士の確認を受けていません。'];
@@ -8090,11 +8091,11 @@ console.log('\n135. The eighteenth read-only pass (2026-11-15): the checked inta
     missed.length === 0, missed.join(' / '));
 }
 
-console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-14: no language model without the consent of everyone who wrote, the co-author\'s consent, authors from 16, lines of consent kept, automatic hiding, locking, the court, the name, the period of the logs, training, DataCite, arXiv, and the record');
+console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-14, as changed on 2026-11-30: no language model at all since 2026-11-30 (before, none without the consent of everyone who wrote), the co-author\'s words, authors from 16, lines of consent kept, automatic hiding, locking, the court, the name, the period of the logs, training, DataCite, arXiv, and the record');
 {
   /* The owner answered on 2026-11-15 the nineteen questions that the legal audit of 2026-11-14 left for Sophaxis; the answers are
    * carried out as given (docs/legal-audit-2026-11-12.md, 「2026-11-15：点検の答え」). */
-  const L = require('../tools/llm.js'), Wd = require('../tools/words.js'), I = require('../tools/intake.js'), Rm = require('../tools/removal.js'), S = require('../tools/sources.js');
+  const Wd = require('../tools/words.js'), I = require('../tools/intake.js'), Rm = require('../tools/removal.js'), S = require('../tools/sources.js');
   const B = require('../build.js');
   const kept = require('../tools/citations.js').kept;
   const R = (f) => read(path.join(ROOT, f));
@@ -8134,10 +8135,10 @@ console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-1
     ['terms', "or older where a user's own country requires it"], ['termsJa', '自国の法令がそれより上の年齢'], ['terms', 'From 2026-11-26, this agreement on the court covers only'],
     ['termsJa', '2026-11-26 から、この裁判所の合意の対象は'], ['td', 'emptied, closed and locked'], ['tdJa', '閉じ、ロックします'], ['cp', 'Sophaxis fetches from that site.'], ['rep', '(Zenodo and arXiv)']];
   const NEED = [
-    ['mod', 'only when every GitHub account whose writing is in what would be given has consented to it'], ['mod', 'If one of them has not consented, no language model is used for that issue: a person reviews it, or it waits.'],
-    ['modJa', '一人でも同意していなければ、その issue には言語モデルを使いません。人が審査するか、待ちます。'], ['pv', L.CONSENT], ['modJa', L.CONSENT], ['pv', '### Language models in the review'],
-    ['auto', 'only after `node tools/llm.js` has found that every account that wrote in the issue has consented'], ['autoJa', '`node tools/llm.js` が、issue に書いたすべてのアカウントが同意していると確かめた後だけです'],
-    ['sub', Wd.AGREE_CHECKED], ['sub', 'From 2026-12-01, a work is not accepted if any of its authors is under 16.'], ['subJa', '2026-12-01 から、16 歳未満の著者の作品は受け付けません。'],
+    ['mod', 'it was done only when every GitHub account whose writing was in what would be given had consented to it.'], ['mod', 'Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model'],
+    ['modJa', '2026-11-30（日本時間）から、運営者のほかの人が書いたものは、言語モデルに渡しません。'], ['pv', Wd.PAST_CONSENT], ['modJa', '渡すものに書いたものが含まれるすべての GitHub のアカウントが同意しているときだけ、これを行いました。'], ['pv', '### Language models in the review'],
+    ['auto', 'Since 2026-11-30, the operator gives nothing written by anyone other than the operator to a language model'], ['autoJa', '2026-11-30 から、運営者は、運営者のほかの人が書いたものを、手でもほかのやり方でも、言語モデルに渡しません。'],
+    ['sub', 'From the same day, the comment still says "I agree to the listing of this work on Sophaxis." and gives their ORCID iD.'], ['sub', 'From 2026-12-01, a work is not accepted if any of its authors is under 16.'], ['subJa', '2026-12-01 から、16 歳未満の著者の作品は受け付けません。'],
     ['terms', '- From 2026-12-01, a work is not accepted if any of its authors is under 16.'], ['termsJa', '- 2026-12-01 から、16 歳未満の著者の作品は受け付けません。'],
     ['pv', 'From 2026-12-01, Sophaxis does not accept a work if any of its authors is under 16.'], ['pvJa', '2026-12-01 から、16 歳未満の著者の作品は受け付けません。'],
     ['form', 'from 2026-12-01, that every author of this work is 16 or older'], ['formJa', '2026-12-01 からは著者全員が 16 歳以上であることを確かめました'],
@@ -8196,28 +8197,21 @@ console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-1
   const now = problems(real);
   ok('the pages, the forms, the notice, the feed and the record carry the owner\'s answers of 2026-11-15 in both languages, no old wording is left, nothing locks an issue or reads arXiv or X by script, and every quotation is kept from a text fetched on 2026-11-15',
     now.length === 0, now.slice(0, 6).join(' / '));
-  /* The language models: an issue made here, with the submitter's box, a co-author's new words, a researcher's words of consent,
-   * a bot and the operator; and the same with one more comment by someone who has not consented. */
-  const box = (L.REVIEW_BOX || [''])[0];
-  const issue = { number: 9, user: { login: 'sub', type: 'User' }, body: '### Confirmations\n\n- [X] ' + box + '\n' };
-  const cs = [{ user: { login: 'co', type: 'User' }, body: Wd.AGREE_CHECKED + ' ORCID: 0000-0002-1694-233X' }, { user: { login: 'voucher', type: 'User' }, body: I.VOUCH_CHECKED + '\n\n' + L.CONSENT },
-    { user: { login: 'ja', type: 'User' }, body: L.CONSENT_JA }, { user: { login: 'github-actions[bot]', type: 'Bot' }, body: 'x' }, { user: { login: 'cpsbvbng26-dotcom', type: 'User' }, body: 'A note.' }];
-  const yes = L.mayPass({ issue, comments: cs, owner: 'cpsbvbng26-dotcom' });
-  const one = L.mayPass({ issue, comments: cs.concat([{ user: { login: 'other', type: 'User' }, body: 'I think the proof is wrong.' }]), owner: 'cpsbvbng26-dotcom' });
-  const noBox = L.mayPass({ issue: Object.assign({}, issue, { body: '### Confirmations\n\n- [ ] ' + box + '\n' }), comments: cs, owner: 'cpsbvbng26-dotcom' });
-  ok('tools/llm.js lets an issue be given only when every account that wrote in it has consented: 4 accounts of an issue made here pass, a fifth who has not consented stops it, and a submitter without the box stops it; bots and the operator are not counted',
-    yes.ok && yes.writers === 4 && !one.ok && one.missing.join() === 'other' && !noBox.ok && noBox.missing.join() === 'sub');
-  /* The co-author: from 2026-12-01 only the new words count; the comment of the checked intake shows them and links the information. */
+  /* The co-author: from 2026-12-01 the plain words count, as do the longer words of before; the comment of the checked intake shows
+   * the plain words, links the information on the United States, and says that nothing in the issue is given to a language model. */
   const co = (w) => [{ user: { login: 'co', type: 'User' }, body: w + ' ORCID: 0000-0002-1694-233X' }];
-  ok('from 2026-12-01 a co-author confirms only with the words that carry the consent, and the comment of the checked intake shows them with a link to the information on the United States',
-    I.confirmationsIn(co(Wd.AGREE_CHECKED), 'o', true).length === 1 && I.confirmationsIn(co(I.AGREE), 'o', true).length === 0 && I.confirmationsIn(co(I.AGREE), 'o', false).length === 1
-    && I.coauthorNoteChecked().includes(Wd.AGREE_CHECKED) && I.coauthorNoteChecked().includes('policies/privacy.html#services-outside-japan'));
+  ok('from 2026-12-01 a co-author confirms with "I agree to the listing of this work on Sophaxis.", the longer words of before still count and nothing else does, and the comment of the checked intake shows the plain words, links the information on the United States and says that nothing in the issue is given to a language model',
+    I.confirmationsIn(co(I.AGREE), 'o', true).length === 1 && I.confirmationsIn(co(Wd.PAST_AGREE_CHECKED), 'o', true).length === 1 && I.confirmationsIn(co('I agree to listing.'), 'o', true).length === 0
+    && I.coauthorNoteChecked().includes(I.AGREE + ' ORCID: 0000-0000-0000-0000') && !/Anthropic|OpenAI|xAI/.test(I.coauthorNoteChecked()) && I.coauthorNoteChecked().includes('policies/privacy.html#services-outside-japan')
+    && I.coauthorNoteChecked().includes('Nothing written in this issue is given to a language model.'));
   /* The lines of consent, and the exception to the automatic hold. */
-  const sub = { number: 4, created_at: '2026-12-02T01:00:00Z', user: { login: 'sub', type: 'User' }, body: '- [X] ' + box + '\n- [X] something else\nAn address that must not be copied.' };
-  const lines = Rm.consentLines(sub, [{ created_at: '2026-12-03T00:00:00Z', user: { login: 'co', type: 'User' }, body: Wd.AGREE_CHECKED + ' and more text' }, { created_at: '2026-12-03T00:00:00Z', user: { login: 'x', type: 'User' }, body: 'no consent here' }]);
+  /* An issue of before 2026-11-30, with the submitter's old box of consent to the three providers and a co-author's longer words:
+   * its lines of consent still go into the records of provision when it is emptied. */
+  const sub = { number: 4, created_at: '2026-11-20T01:00:00Z', user: { login: 'sub', type: 'User' }, body: '- [X] ' + Wd.PAST_REVIEW_BOX[0] + '\n- [X] something else\nAn address that must not be copied.' };
+  const lines = Rm.consentLines(sub, [{ created_at: '2026-11-21T00:00:00Z', user: { login: 'co', type: 'User' }, body: Wd.PAST_AGREE_CHECKED + ' and more text' }, { created_at: '2026-11-21T00:00:00Z', user: { login: 'x', type: 'User' }, body: 'no consent here' }]);
   const added = Rm.withConsentLines(real.prov, lines, '2026-12-10');
   const rowsAdded = added.split(Rm.KEPT_HEAD)[1].split('\n## ')[0].split('\n').filter((l) => /^\| \d{4}/.test(l));
-  ok('before an issue is emptied, only its lines of consent are copied (who, which day, which fixed words, the issue), each kept until three years after it is copied, and nothing else of the issue',
+  ok('before an issue is emptied, only its lines of consent are copied (who, which day, which fixed words, the issue), each kept until three years after it is copied, and nothing else of the issue; the old box and words of consent to the three providers, of an issue before 2026-11-30, are still copied',
     lines.length === 2 && lines.map((l) => l.login).join() === 'sub,co' && rowsAdded.length === 2 && rowsAdded.every((l) => l.endsWith(' | 2026-12-10 | 2029-12-10 |'))
     && !added.includes('An address that must not be copied') && !added.includes('and more text'));
   /* 2026-11-15: the kind is read from the label the bot put (personal-data), not from the text. */
@@ -8230,9 +8224,9 @@ console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-1
   /* Break on purpose. */
   const w = (k, a, b) => Object.assign({}, real, { [k]: real[k].replace(a, b) });
   const breaks = [
-    ['the rule on language models taken out of the Moderation Policy', w('mod', 'If one of them has not consented, no language model is used for that issue: a person reviews it, or it waits.', '')],
-    ['the words of consent taken out of the Privacy Policy', w('pv', L.CONSENT, 'I consent.')],
-    ['the co-author\'s old words in the Submission Policy', w('sub', Wd.AGREE_CHECKED, I.AGREE)],
+    ['the rule on language models taken out of the Moderation Policy', w('mod', 'Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model', 'The operator may give a submission to a language model')],
+    ['the words of consent of before taken out of the Privacy Policy', w('pv', Wd.PAST_CONSENT, 'I consent.')],
+    ['the co-author\'s words changed in the Submission Policy', w('sub', 'From the same day, the comment still says "I agree to the listing of this work on Sophaxis." and gives their ORCID iD.', 'From the same day, the comment says longer words.')],
     ['13 kept as the age in Japanese', w('termsJa', '- 2026-12-01 から、16 歳未満の著者の作品は受け付けません。\n', '')],
     ['the box without 16', w('form', 'from 2026-12-01, that every author of this work is 16 or older', 'that I am old enough')],
     ['a lock back in removal.js', w('removal', "body: EMPTIED, state: 'closed', state_reason: 'not_planned' });", "body: EMPTIED, state: 'closed', state_reason: 'not_planned' });\n    await I.github('PUT', '/issues/' + n + '/lock', { lock_reason: 'resolved' });")],
@@ -8257,11 +8251,11 @@ console.log('\n136. The owner\'s answers of 2026-11-15 to the audit of 2026-11-1
   ];
   const missed = breaks.filter(([, x]) => problems(x).length === 0).map(([k]) => k);
   /* The functions broken: a commenter without consent let through, the old words counted after 2026-12-01, one groundless request enough. */
-  const loose = (o) => Object.assign({}, o, { ok: true });
-  if (loose(one).ok === one.ok) missed.push('a commenter without consent let through');
-  if (I.confirmationsIn(co(I.AGREE), 'o', true).length !== 0) missed.push('the old words counted');
+  /* A comment without fixed words is never copied as a line of consent, and other words never confirm. */
+  if (Rm.consentLines({ number: 5, created_at: '2026-11-20T01:00:00Z', user: { login: 's', type: 'User' }, body: 'none' }, [{ created_at: '2026-11-21T00:00:00Z', user: { login: 'y', type: 'User' }, body: 'I agree.' }]).length !== 0) missed.push('a comment without the fixed words copied');
+  if (I.confirmationsIn(co('I agree to listing.'), 'o', true).length !== 0) missed.push('other words counted');
   if (Rm.holdExcluded([hold(1)], notes(true), '2026-12-01')) missed.push('one groundless request enough');
-  ok('break on purpose: the rule and the words of consent taken out, the co-author\'s old words, 13 kept as the age, the box without 16, a lock back, the lines copied late, a list of accounts, a locked issue not read, the court on every dispute, the Unfair Competition Prevention Act, one hour, the GitHub age, the CC0 sentence, a quotation of training or DataCite\'s permission changed or lost, arXiv read again, a day early, and the record\'s section, count, quotation, maker and lawyers each fail (' + (breaks.length - missed.length) + ' / ' + breaks.length + ')',
+  ok('break on purpose: the rule of 2026-11-30 and the words of consent of before taken out, the co-author\'s words changed, 13 kept as the age, the box without 16, a lock back, the lines copied late, a list of accounts, a locked issue not read, the court on every dispute, the Unfair Competition Prevention Act, one hour, the GitHub age, the CC0 sentence, a quotation of training or DataCite\'s permission changed or lost, arXiv read again, a day early, and the record\'s section, count, quotation, maker and lawyers each fail (' + (breaks.length - missed.length) + ' / ' + breaks.length + ')',
     missed.length === 0, missed.join(' / '));
 }
 /* ------------------------------------------------------------ 137 */
@@ -8716,26 +8710,26 @@ console.log('\n138. The automation hardened (2026-11-15): the job of a pull requ
 }
 
 /* ------------------------------------------------------------ 139 */
-console.log('\n139. A form for rights holders (2026-11-18): the name and the site itself, in English and Japanese, an optional box for Claude with the sentence that is searched for, the private route that was already there, the sections of the contact page and the Takedown Policy, the README, and tools/llm.js');
+console.log('\n139. A form for rights holders (2026-11-18): the name and the site itself, in English and Japanese, since 2026-11-30 no box for Claude and the sentence that nothing is given to a language model, the private route that was already there, the sections of the contact page and the Takedown Policy, the README, and tools/llm.js gone');
 {
   /* The owner asked on 2026-11-18 for a contact for rights holders on the site and on GitHub; Claude wrote it. A problem in one
    * record still goes by removal.yml. The private route is the one the removal form and the contact page already give. */
   const T = (f) => { try { return read(path.join(ROOT, f)); } catch (e) { return null; } };
   const FORMS = { en: '.github/ISSUE_TEMPLATE/rights.yml', ja: '.github/ISSUE_TEMPLATE/rights-ja.yml' };
-  const PHRASE = 'I consent to the operator giving the title and text of this issue to Claude';
-  const BOX = { en: '        - label: ' + PHRASE + ' (Anthropic, United States).\n          required: false\n',
-    ja: '        - label: この issue の題と本文を、運営者が Claude（Anthropic、米国）に渡すことに同意します。 / ' + PHRASE + ' (Anthropic, United States).\n          required: false\n' };
+  /* Until 2026-11-30 the form had an optional box of consent to Claude; since then it has none, and says that nothing is given. */
+  const NONE = { en: 'The operator does not give this notice, or anything written in this issue, to any language model, with or without consent',
+    ja: '運営者は、この知らせも、この issue に書かれたものも、同意の有無にかかわらず、言語モデルに渡しません' };
   const NEED = {
     en: ['labels: ["rights"]', '      label: Which right\n', '        - A trademark, or a confusingly similar name\n        - Copyright\n        - Likeness or publicity\n        - Another right\n',
       '      label: Where it is on the site\n', '      label: What the right is\n', 'its registration number and the office that registered it', '      label: What you ask for\n',
       '      label: How you are concerned\n', '        - I hold the right\n        - I act on behalf of the holder\n', 'issues/new?template=removal.yml',
       "send it by email to the address on the operator's ORCID record (https://orcid.org/0009-0000-1406-0547) instead.", 'This issue is public. Do not include personal data.',
-      'Without it, the operator handles the notice without giving it to Claude or to any other language model.', 'Comments on this issue are not given to a language model.'],
+      NONE.en],
     ja: ['labels: ["rights"]', '      label: どの権利か\n', '        - 商標、または紛らわしい名\n        - 著作権\n        - 肖像やパブリシティ\n        - そのほかの権利\n',
       '      label: サイトのどこにあるか\n', '      label: どんな権利か\n', '登録されていればその登録番号と登録した官庁', '      label: 何を求めるか\n',
       '      label: どう関わるか\n', '        - 権利を持っている\n        - 権利者の代理をしている\n', 'issues/new?template=removal.yml',
       '公開の場で出せない知らせは、運営者の ORCID の記録（https://orcid.org/0009-0000-1406-0547）にあるアドレスへ、メールで送ります。', 'この issue は公開されます。個人情報は書きません。',
-      '印がなければ、運営者は、Claude にもほかの言語モデルにも渡さずに知らせを扱います。', 'この issue のコメントは、言語モデルに渡しません。'] };
+      NONE.ja] };
   const LINK = (f) => 'https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=' + f;
   const SECTIONS = { 'contact.md': '## For rights holders', 'contact.ja.md': '## 権利者の方へ', 'policies/takedown.md': '## For rights holders', 'policies/takedown.ja.md': '## 権利者の方へ' };
   const SAY = { 'contact.md': ["email to the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547)", 'If the right is confirmed, the operator changes the name, or stops using the material'],
@@ -8750,9 +8744,7 @@ console.log('\n139. A form for rights holders (2026-11-18): the name and the sit
     for (const [lang, f] of Object.entries(FORMS)) {
       const y = x[f];
       if (y === null || y === undefined) { bad.push(f + ' is missing'); continue; }
-      const consent = (y.split('\n  - type: ').find((s) => /^checkboxes\n    id: consent\n/.test(s)) || '') + '\n';
-      if (!consent.includes(BOX[lang])) bad.push(f + ': no optional box with the sentence');
-      if (/required: true/.test(consent)) bad.push(f + ': the box of consent is required');
+      if (/id: consent\b/.test(y) || /I consent to the operator giving|運営者が Claude（Anthropic、米国）に渡すことに同意/.test(y)) bad.push(f + ': a box of consent to a language model');
       for (const s of NEED[lang]) if (!y.includes(s)) bad.push(f + ': ' + s.trim().slice(0, 40));
       if (/@[a-z0-9-]+\.[a-z]/i.test(y)) bad.push(f + ': an email address');
     }
@@ -8766,34 +8758,24 @@ console.log('\n139. A form for rights holders (2026-11-18): the name and the sit
     for (const [f, id] of Object.entries(BUILT)) if (!String(x[f] || '').includes(' id="' + id + '"') || !String(x[f] || '').includes(LINK('rights.yml').replace('?', '?')) || !String(x[f] || '').includes(LINK('rights-ja.yml'))) bad.push(f + ': the built section or its links');
     const rd = String(x['README.md'] || ''), en = rd.split('\n## 日本語\n')[0], ja = rd.split('\n## 日本語\n')[1] || '';
     if (!sectionOf(en, '## Operator and contact').includes('](' + LINK('rights.yml') + ')') || !ja.includes('[権利者の知らせの様式](' + LINK('rights-ja.yml') + ')')) bad.push('README: the form is not linked in both parts');
-    if (!String(x['policies/privacy.md'] || '').includes('\n### Notices from rights holders and Claude\n') || !String(x['policies/privacy.md'] || '').includes('This is done only when the box of consent in the form is ticked.')
-      || !String(x['policies/privacy.ja.md'] || '').includes('2026-11-18 から、権利者の知らせの題と本文が、同意の印があるときだけ Claude に渡ることも同じに扱います。')) bad.push('the Privacy Policy does not say that a notice reaches Claude only with its box');
+    if (!String(x['policies/privacy.md'] || '').includes('\n### Notices from rights holders and Claude\n') || !String(x['policies/privacy.md'] || '').includes('Since 2026-11-30, the form has no such box, and no notice is given to Claude or to any other language model, with or without consent.')
+      || !String(x['policies/privacy.ja.md'] || '').includes('2026-11-18 からの権利者の知らせの題と本文が同意の印のあるときだけ Claude に渡ったことも、同じに扱いました。')
+      || !String(x['policies/privacy.ja.md'] || '').includes('2026-11-30（日本時間）から、運営者のほかの人が書いたものは、だれが書いたものでも、同意があっても、言語モデルに渡しません。')) bad.push('the Privacy Policy does not say that no notice is given to a language model since 2026-11-30, and what was done before');
     let ch = [];
     try { ch = JSON.parse(x['data/policy-changes.json']); } catch (e) { bad.push('policy-changes.json'); }
     if (!ch.some((c) => c.date === '2026-11-18' && c.policies.includes('takedown') && c.policies.includes('privacy') && String(c.ja || '').includes('2026-11-18 に利用者が求め、Claude が書きました。'))) bad.push('the notice of changes of 2026-11-18');
-    /* tools/llm.js, loaded from the text given, on issues made here. */
-    let L = null;
-    try { const m = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', String(x['tools/llm.js'] || '').replace(/^#!.*\n/, ''))(m, m.exports, (q) => require(q.startsWith('.') ? path.join(ROOT, 'tools', q) : q), path.join(ROOT, 'tools')); L = m.exports; } catch (e) { L = null; }
-    if (!L || !L.mayPass) bad.push('tools/llm.js does not load');
-    else {
-      const body = (tick, lang) => '### ' + (lang === 'ja' ? 'どの権利か' : 'Which right') + '\n\nCopyright\n\n### Use\n\n- [' + tick + '] ' + (lang === 'ja' ? 'この issue の題と本文を、運営者が Claude（Anthropic、米国）に渡すことに同意します。 / ' : '') + PHRASE + ' (Anthropic, United States).\n';
-      const other = [{ user: { login: 'x', type: 'User' }, body: String(L.CONSENT || '') }];
-      const yes = L.mayPass({ issue: { user: { login: 'h' }, body: body('X', 'en') }, comments: other });
-      const yesJa = L.mayPass({ issue: { user: { login: 'h' }, labels: [{ name: 'rights' }], body: body('x', 'ja') } });
-      const no = L.mayPass({ issue: { user: { login: 'h' }, body: body(' ', 'en') }, comments: [{ user: { login: 'h', type: 'User' }, body: String(L.CONSENT || '') }] });
-      const noLabel = L.mayPass({ issue: { user: { login: 'h' }, labels: ['rights'], body: 'No form.\n' + String(L.CONSENT || '') } });
-      if (!yes.ok || !yesJa.ok || no.ok || noLabel.ok || !/to Claude/.test(String(yes.only || ''))) bad.push('tools/llm.js does not pass a notice only on its own box');
-    }
+    /* tools/llm.js was removed on 2026-11-30, with the box it read. */
+    if (x['tools/llm.js'] !== null && x['tools/llm.js'] !== undefined) bad.push('tools/llm.js is back');
     return bad;
   }
   const now = problems(real);
-  ok('the rights holder\'s form, in English and in Japanese, asks which right, where, what it is, what is asked and how the person is concerned; its box for Claude carries the searched sentence and is optional; it points one record to removal.yml and private notices to the ORCID record; the contact page, the Takedown Policy (both languages, built too) and the README link it; the Privacy Policy and the notice of changes say so; and tools/llm.js passes a notice only on its own box',
+  ok('the rights holder\'s form, in English and in Japanese, asks which right, where, what it is, what is asked and how the person is concerned; since 2026-11-30 it has no box for Claude and says that nothing in it is given to a language model; it points one record to removal.yml and private notices to the ORCID record; the contact page, the Takedown Policy (both languages, built too) and the README link it; the Privacy Policy and the notice of changes say so; and tools/llm.js is gone',
     now.length === 0, now.slice(0, 6).join(' / '));
   const w = (f, a, b) => Object.assign({}, real, { [f]: String(real[f] || '').replace(a, b) });
   const breaks = [
     ['the English form taken out', Object.assign({}, real, { [FORMS.en]: null })],
-    ['the box made required', w(FORMS.en, '(Anthropic, United States).\n          required: false', '(Anthropic, United States).\n          required: true')],
-    ['the sentence changed in Japanese', w(FORMS.ja, ' / ' + PHRASE, ' / I agree to the operator giving the title and text of this issue to Claude')],
+    ['the box of consent to Claude put back in English', w(FORMS.en, '  - type: checkboxes\n    id: confirm\n', '  - type: checkboxes\n    id: consent\n    attributes:\n      label: Use of a language model (optional)\n      options:\n        - label: I consent to the operator giving the title and text of this issue to Claude (Anthropic, United States).\n          required: false\n  - type: checkboxes\n    id: confirm\n')],
+    ['the sentence changed in Japanese', w(FORMS.ja, NONE.ja, '運営者は、この知らせを、印があれば言語モデルに渡します')],
     ['a field taken out', w(FORMS.en, '      label: What the right is\n', '      label: Details\n')],
     ['the record no longer pointed to removal.yml', w(FORMS.ja, 'issues/new?template=removal.yml', 'issues/new')],
     ['a new private route', w(FORMS.en, "the address on the operator's ORCID record (https://orcid.org/0009-0000-1406-0547)", 'the address given in this issue')],
@@ -8802,13 +8784,12 @@ console.log('\n139. A form for rights holders (2026-11-18): the name and the sit
     ['a deadline promised in the section', w('policies/takedown.md', 'The operator reads every notice.', 'The operator reads every notice within 7 days.')],
     ['the built page without the section', w('site/policies/takedown.ja.html', ' id="権利者の方へ"', ' id="x"')],
     ['the README without the form', w('README.md', '[権利者の知らせの様式](' + LINK('rights-ja.yml') + ')', '権利者の知らせの様式')],
-    ['the Privacy Policy without the box', w('policies/privacy.md', 'This is done only when the box of consent in the form is ticked.', '')],
+    ['the Privacy Policy without the end of the box', w('policies/privacy.md', 'Since 2026-11-30, the form has no such box, and no notice is given to Claude or to any other language model, with or without consent.', 'The box stays optional.')],
     ['the notice of changes without who asked', w('data/policy-changes.json', '2026-11-18 に利用者が求め、Claude が書きました。', '')],
-    ['tools/llm.js passing a notice without its box', w('tools/llm.js', 'const yes = rightsConsents(issue.body);', 'const yes = true;')],
-    ['tools/llm.js counting a comment for a notice', w('tools/llm.js', '  if (rightsNotice(issue)) {', '  if (false) {')],
+    ['tools/llm.js put back', Object.assign({}, real, { 'tools/llm.js': "'use strict';\nmodule.exports = {};\n" })],
   ];
   const missed = breaks.filter(([, b]) => problems(b).length === 0).map(([k]) => k);
-  ok('break on purpose: each of ' + breaks.length + ' ways (a form gone, the box required or its sentence changed, a field gone, removal.yml or the ORCID route changed, a section gone or unlinked, a deadline, the built page, the README, the Privacy Policy, the notice of changes, and tools/llm.js passing without the box or counting a comment) fails (' + (breaks.length - missed.length) + ' / ' + breaks.length + ')',
+  ok('break on purpose: each of ' + breaks.length + ' ways (a form gone, the box of consent put back or the sentence changed, a field gone, removal.yml or the ORCID route changed, a section gone or unlinked, a deadline, the built page, the README, the Privacy Policy, the notice of changes, and tools/llm.js put back) fails (' + (breaks.length - missed.length) + ' / ' + breaks.length + ')',
     missed.length === 0, missed.join(' / '));
 }
 
@@ -10190,6 +10171,7 @@ console.log('\n147. The entrance (2026-11-23): from 2026-12-07 a new work only f
     if (papers.some((p) => p.status !== 'removed' && (p.versions || []).some((v) => B.repoName(v.doi) === 'Figshare'))) bad.push('a record shown is at Figshare');
     const RE_EN = 'The operator defines Elsevier, Cornell University and JST (the Japan Science and Technology Agency) as trusted institutions and publishers, and Sophaxis accepts SSRN, arXiv and Jxiv, the repositories that the operator connects with them';
     const RE_JA = '運営者は、エルゼビア・コーネル大学・JST（科学技術振興機構）を信頼できる機関・出版社と定め、Sophaxis は、運営者がそれらに結び付ける SSRN・arXiv・Jxiv を受け付けます。';
+    const SUBDATED = [ANNOUNCED].concat(feed.filter((c) => (c.policies || []).includes('submission')).map((c) => c.date)).sort().pop();
     const SAYS = [
       [ent, 'From ' + FROM + ', a new work whose submission issue is opened on or after that day is accepted only if it is deposited in ' + orList(now) + ', with a DOI from there.'],
       [ent, 'The other ' + NO + ' repositories, which the examples below name, are no longer accepted for a new work.'],
@@ -10205,7 +10187,8 @@ console.log('\n147. The entrance (2026-11-23): from 2026-12-07 a new work only f
       [sub, '- From ' + FROM + ', a new work whose DOI is only from ' + orList(others) + '. Depositing it also in ' + orList(now) + ' makes it eligible.'],
       [sub, 'It must not be in any of the ' + NA + ' repositories, and it must share an author with the record.'],
       [sub, 'For an issue opened before ' + FROM + ', this is, in Zenodo, the DOI of all versions, and in Figshare the DOI of the first version.'],
-      [sub, 'Last updated: ' + ANNOUNCED + '.'],
+      /* Dated by the newest entry of the feed that names the Submission Policy, never earlier than the day of the entrance (2026-11-30: a later change moved the date). */
+      [sub, 'Last updated: ' + SUBDATED + '.'],
       [entJa, FROM + ' から、その日以後に issue を開いた新しい作品は、' + now.join('・') + ' のどれかに預け、そこの DOI を得ているときに限り受け付けます。'],
       [entJa, 'ほかの ' + NO + ' の預け先（下の例が挙げます）は、新しい作品には受け付けません。'],
       [entJa, FROM + ' より前に開いた issue は、その後も、' + NA + ' の預け先の一覧で判断します。'],
@@ -10218,7 +10201,7 @@ console.log('\n147. The entrance (2026-11-23): from 2026-12-07 a new work only f
       [subJa, '- ' + FROM + ' から、DOI が ' + others.join('、') + ' のどれかのものだけである新しい作品。' + now.join('・') + ' のどれかにも預ければ、対象になります。'],
       [subJa, NA + ' の預け先のどれかにあるものであってはならず、'],
       [subJa, FROM + ' より前に開いた issue では、Zenodo ではすべての版の DOI、Figshare では最初の版の DOI がこれに当たります。'],
-      [subJa, '最終更新：' + ANNOUNCED + '。'],
+      [subJa, '最終更新：' + SUBDATED + '。'],
     ];
     SAYS.forEach(([t, s], i) => { if (!String(t).includes(s)) bad.push('the Submission Policy (' + (i + 1) + '): "' + s.slice(0, 60) + '"'); });
     if (/is at Figshare|件は Figshare に|2026\.0001/.test(ent + entJa)) bad.push('the policy still names the removed record at Figshare');
@@ -10956,6 +10939,160 @@ console.log('\n152. The law made firm on 2026-11-30: the section on information 
   const missed152 = B152.filter(([, b]) => problems152(b).length === 0).map(([k]) => k);
   ok('break on purpose: each of ' + B152.length + ' ways (' + B152.map(([k]) => k).join(', ') + ') fails', missed152.length === 0, missed152.join(' / '));
   ok('the changelog gives the ' + B152.length + ' break tests of this check', real152['CHANGELOG.md'].includes('fails in each of ' + B152.length + ' ways it is broken on purpose.'));
+}
+
+/* ------------------------------------------------------------ 153 */
+console.log('\n153. No language model in the review (2026-11-30): nothing written by others is given to one, even with consent; tools/llm.js and every box and fixed words of consent to one are gone; the words of before are read only to keep the lines of consent in the records of provision; the pages, the records, the feed, the commitments and the audit say so in both languages');
+{
+  /* The owner asked on 2026-11-30 that every site depend on large language models as little as it can, keeping or raising its legal
+   * safety and completeness. Claude decided that, since that day, nothing written by anyone other than the operator is given to a
+   * language model, with or without consent (docs/legal-audit-2026-11-12.md, 「2026-11-30：言語モデルに渡さない」). */
+  const DAY153 = '2026-11-30';
+  const T153 = (f) => { try { return read(path.join(ROOT, f)); } catch (e) { return null; } };
+  const tracked153 = require('child_process').execFileSync('git', ['ls-files', '-z'], { cwd: ROOT, encoding: 'utf8' }).split('\0').filter(Boolean);
+  const CODE153 = tracked153.filter((f) => /^(tools\/[^/]+\.js|build\.js|design\.js|\.github\/(workflows\/[^/]+\.ya?ml|checked-intake\/[^/]+\.js))$/.test(f));
+  const FILES153 = ['tools/llm.js', 'tools/words.js', 'tools/intake.js', 'tools/removal.js', 'tools/rights.js',
+    '.github/ISSUE_TEMPLATE/submission.yml', '.github/ISSUE_TEMPLATE/submission-ja.yml', '.github/ISSUE_TEMPLATE/rights.yml', '.github/ISSUE_TEMPLATE/rights-ja.yml',
+    'policies/moderation.md', 'policies/moderation.ja.md', 'policies/privacy.md', 'policies/privacy.ja.md', 'policies/submission.md', 'policies/submission.ja.md',
+    'automation.md', 'automation.ja.md', 'transparency.md', 'transparency.ja.md', 'mission.md', 'mission.ja.md', 'faq.md', 'faq.ja.md', 'README.md', 'paper/paper.md',
+    'docs/records-of-provision.md', 'docs/records-of-processing.md', 'docs/impact-assessment.md', 'docs/legal-audit-2026-11-12.md', 'data/policy-changes.json',
+    'verification/commitments.txt', 'verification/superseded.txt', 'verification/statutes-texts.json', 'CHANGELOG.md',
+    'site/policies/moderation.html', 'site/policies/moderation.ja.html', 'site/policies/privacy.html', 'site/policies/privacy.ja.html'];
+  const real153 = Object.fromEntries([...new Set(FILES153.concat(CODE153))].map((f) => [f, T153(f)]));
+  real153.__tracked = tracked153;
+  const SAY153 = {
+    'policies/moderation.md': ['Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment and no notice, whoever wrote it, and even with consent.',
+      'The operator reads every submission in person. The only help is the automatic check, which is ordinary code and uses no language model.', 'Before 2026-11-30, the operator gave the public parts of a submission'],
+    'policies/moderation.ja.md': ['2026-11-30（日本時間）から、運営者のほかの人が書いたものは、言語モデルに渡しません。投稿も、コメントも、知らせも、だれが書いたものでも渡しません。同意があっても渡しません。', '運営者は、すべての投稿を自分で読みます。'],
+    'policies/privacy.md': ['Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent.',
+      'The submission form and the rights holder\'s form ask for no consent to it, and no fixed words of consent are counted.', 'They are still read for one purpose only:', 'since then, it makes no such provision to them.'],
+    'policies/privacy.ja.md': ['2026-11-30（日本時間）から、運営者のほかの人が書いたものは、だれが書いたものでも、同意があっても、言語モデルに渡しません。', 'それまでの同意の行は、[提供の記録](../docs/records-of-provision.md)に残します。'],
+    'policies/submission.md': ['From the same day, the comment still says "I agree to the listing of this work on Sophaxis." and gives their ORCID iD.', 'A comment with those longer words still counts as the confirmation, and the consent in them is not used.'],
+    'policies/submission.ja.md': ['同じ日からも、決まった文は「I agree to the listing of this work on Sophaxis.」のままで、自分の ORCID iD を添えます。', 'その同意は使いません。'],
+    'automation.md': ['- Since 2026-11-30, the operator gives nothing written by anyone other than the operator to a language model, by hand or otherwise', 'that script was removed on 2026-11-30.'],
+    'automation.ja.md': ['- 2026-11-30 から、運営者は、運営者のほかの人が書いたものを、手でもほかのやり方でも、言語モデルに渡しません。', 'このスクリプトは 2026-11-30 に外しました。'],
+    'transparency.md': ['Since 2026-11-30, no language model assists the review'], 'transparency.ja.md': ['2026-11-30 から、審査を助ける言語モデルはありません。'],
+    'mission.md': ['At present, no language model takes part in moderation.'], 'mission.ja.md': ['現在、モデレーションに言語モデルは関わりません。'],
+    'faq.md': ['since 2026-11-30, nothing written by anyone other than the operator is given to a language model.'], 'faq.ja.md': ['2026-11-30 から、運営者のほかの人が書いたものは、言語モデルに渡しません。'],
+    'README.md': ['| Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) | Until 2026-11-29 only:', 'Since 2026-11-30, nothing written by anyone other than the operator is given to a language model', '| Claude（Anthropic）・ChatGPT（OpenAI）・Grok（xAI） | 2026-11-29 まで：', '2026-11-30 から、運営者のほかの人が書いたものは、言語モデルに渡しません。'],
+    'paper/paper.md': ['since 2026-11-30, nothing written by anyone other than the operator is given to a language model'],
+    'docs/records-of-provision.md': ['| Help with the review of a submission, until 2026-11-29 only; since 2026-11-30 nothing written by others is given to a language model | Anthropic, OpenAI and xAI |'],
+    'docs/records-of-processing.md': ['| Help the moderator review a submission (until 2026-11-29 only; since 2026-11-30 nothing written by others is given to a language model) |'],
+    'site/policies/moderation.html': ['nothing written by anyone other than the operator is given to a language model'], 'site/policies/moderation.ja.html': ['運営者のほかの人が書いたものは、言語モデルに渡しません。'],
+    'site/policies/privacy.html': ['They are still read for one purpose only:'], 'site/policies/privacy.ja.html': ['だれが書いたものでも、同意があっても、言語モデルに渡しません。'],
+    '.github/ISSUE_TEMPLATE/submission.yml': ['The contents of a submission are not given to any language model'], '.github/ISSUE_TEMPLATE/submission-ja.yml': ['投稿の中身は、言語モデルに渡しません'],
+    '.github/ISSUE_TEMPLATE/rights.yml': ['The operator does not give this notice, or anything written in this issue, to any language model, with or without consent'],
+    '.github/ISSUE_TEMPLATE/rights-ja.yml': ['運営者は、この知らせも、この issue に書かれたものも、同意の有無にかかわらず、言語モデルに渡しません'],
+  };
+  const COMMIT153 = 'Since 2026-11-30 (Japan time), nothing written by anyone other than the operator is given to a language model: no submission, no comment, no notice of a rights holder and no other issue, whoever wrote it, and even with consent.';
+  const OLD153 = 'and the public parts of a submission that reach Anthropic, OpenAI and xAI while it is reviewed, as provided to a third party in a foreign country';
+  const HEAD153 = '\n## 2026-11-30：言語モデルに渡さない\n';
+  const KINDS153 = ['誤り', '根拠不足', '漏れ', '表現', '問題なし'];
+  function load153(x, f) {
+    const m = { exports: {} };
+    new Function('module', 'exports', 'require', '__dirname', String(x[f] || '').replace(/^#!.*\n/, ''))(m, m.exports, (q) => require(q.startsWith('.') ? path.join(ROOT, 'tools', q) : q), path.join(ROOT, 'tools'));
+    return m.exports;
+  }
+  function problems153(x) {
+    const bad = [];
+    /* tools/llm.js is gone, and no code reads it or calls the API of a provider of language models. */
+    if (x['tools/llm.js'] !== null && x['tools/llm.js'] !== undefined) bad.push('tools/llm.js is back');
+    if ((x.__tracked || []).some((f) => /(^|\/)llm\.js$/.test(f))) bad.push('a file named llm.js is tracked');
+    for (const f of CODE153) {
+      const c = String(x[f] || '').replace(/\/\*[\s\S]*?\*\//g, '').replace(/^\s*\/\/.*$/gm, '').replace(/^\s*#.*$/gm, '');
+      if (/require\(\s*['"][^'"]*llm(\.js)?['"]\s*\)|tools\/llm\b/.test(c)) bad.push(f + ': reads tools/llm.js');
+      if (/api\.anthropic\.com|api\.openai\.com|api\.x\.ai|generativelanguage\.googleapis|ANTHROPIC_API_KEY|OPENAI_API_KEY|XAI_API_KEY/.test(c)) bad.push(f + ': calls a language model');
+    }
+    /* The words of consent: none active, those of before kept under PAST_ for the records of provision only. */
+    let W = {}, I = {}, Rm = {};
+    try { W = load153(x, 'tools/words.js'); } catch (e) { bad.push('tools/words.js does not load'); }
+    if (['CONSENT', 'CONSENT_JA', 'AGREE_CHECKED'].some((k) => k in W)) bad.push('tools/words.js still gives active words of consent');
+    if (!W.PAST_CONSENT || !W.PAST_CONSENT_JA || !W.PAST_AGREE_CHECKED || !Array.isArray(W.PAST_REVIEW_BOX) || W.PAST_REVIEW_BOX.length !== 2 || W.NO_MODEL_FROM !== DAY153) bad.push('tools/words.js: the words of before or the day');
+    if (/\bAGREE_CHECKED\b/.test(String(x['tools/intake.js']).replace(/PAST_AGREE_CHECKED/g, ''))) bad.push('tools/intake.js still uses AGREE_CHECKED');
+    if (/RIGHTS_BOX|RIGHTS_PHRASE/.test(String(x['tools/rights.js']))) bad.push('tools/rights.js still has the box for Claude');
+    for (const f of ['.github/ISSUE_TEMPLATE/submission.yml', '.github/ISSUE_TEMPLATE/submission-ja.yml']) {
+      const opts = (String(x[f]).split('    id: consent\n')[1] || '').split('\n  - type:')[0].split('options:')[1] || 'Anthropic';
+      if (/Anthropic|OpenAI|xAI|言語モデル|language model/.test(opts)) bad.push(f + ': a box of consent to a language model');
+    }
+    for (const f of ['.github/ISSUE_TEMPLATE/rights.yml', '.github/ISSUE_TEMPLATE/rights-ja.yml']) if (/id: consent\b|I consent to the operator giving/.test(String(x[f]))) bad.push(f + ': a box of consent to Claude');
+    /* The sentences, in every page that says it. */
+    for (const [f, ws] of Object.entries(SAY153)) for (const w of ws) if (!String(x[f] || '').includes(w)) bad.push(f + ': ' + w.slice(0, 40));
+    if (/Three language models[^.]*assist the review|三つの言語モデル、[^。]*が審査を助けます。/.test(String(x['transparency.md']) + String(x['transparency.ja.md']))) bad.push('transparency: models still said to assist');
+    if (String(x['mission.md']).includes('At present, in moderation, language models assist the review.')) bad.push('mission: models still said to assist');
+    /* What the code does: the lines of consent of before are still copied; the co-author confirms with the plain words. */
+    try {
+      Rm = require('../tools/removal.js'); I = require('../tools/intake.js');
+      const sub = { number: 7, created_at: '2026-11-20T01:00:00Z', user: { login: 's', type: 'User' }, body: '- [X] ' + W.PAST_REVIEW_BOX[1] + '\n' };
+      const cm = [{ created_at: '2026-11-21T00:00:00Z', user: { login: 'a', type: 'User' }, body: W.PAST_CONSENT }, { created_at: '2026-11-21T00:00:00Z', user: { login: 'b', type: 'User' }, body: W.PAST_CONSENT_JA }];
+      const got = Rm.consentLines(sub, cm).map((l) => l.login).join();
+      if (got !== 's,a,b') bad.push('the lines of consent of before are not all copied (' + got + ')');
+      const co = (w) => [{ user: { login: 'co', type: 'User' }, body: w + ' ORCID: 0000-0002-1694-233X' }];
+      if (I.confirmationsIn(co(I.AGREE), 'o', true).length !== 1 || I.confirmationsIn(co(W.PAST_AGREE_CHECKED), 'o', true).length !== 1) bad.push('the co-author\'s words');
+    } catch (e) { bad.push('the code: ' + e.message); }
+    /* The records: the provision of before kept, the risk at the end, the feed, the commitments. */
+    const risk = String(x['docs/impact-assessment.md']).split('\n').filter((l) => /^\| \d+ \|/.test(l));
+    if (!/given to the providers of language models before 2026-11-30, stay with them \| 1 \| 1 \| 1 \|/.test(risk[risk.length - 1] || '')) bad.push('the assessment of risks');
+    let feed = [];
+    try { feed = JSON.parse(x['data/policy-changes.json']); } catch (e) { bad.push('the feed does not parse'); }
+    const e = feed.find((c) => c.title === 'No language model in the review, and no consent asked for it');
+    if (!e || e.date !== DAY153 || e.from || ['moderation', 'privacy', 'submission'].some((k) => !e.policies.includes(k)) || !e.text.endsWith('so it is in effect since its publication on 2026-11-30.') || !String(e.ja || '').endsWith('2026-11-30 の公開から効きます。')) bad.push('the feed entry');
+    for (const k of ['moderation', 'privacy', 'submission']) {
+      const dated = feed.filter((c) => (c.policies || []).includes(k)).map((c) => c.date).sort().pop();
+      if (!String(x['policies/' + k + '.md']).includes('Last updated: ' + dated + '.') || !String(x['policies/' + k + '.ja.md']).includes('最終更新：' + dated + '。')) bad.push(k + ': not dated by the feed');
+    }
+    const com = String(x['verification/commitments.txt']).split('\n'), sup = String(x['verification/superseded.txt']).split('\n');
+    if (!com.includes(COMMIT153) || com.some((l) => l.includes(OLD153)) || !sup.some((l) => l.split('\t')[0].includes(OLD153))) bad.push('the commitments');
+    /* The audit: its section before the end, five rows, the count, the quotations in the texts fetched, who decided, and lawyers. */
+    const a = String(x['docs/legal-audit-2026-11-12.md']), i = a.indexOf(HEAD153), end = a.indexOf('\n## この記録について\n');
+    if (i < 0 || end < i) return bad.concat(['the section of the audit, before the end of the record']);
+    const sec = a.slice(i, end);
+    const rows = sec.split('\n').filter((l) => l.startsWith('| ') && !l.startsWith('| 箇所') && !l.startsWith('| ---')).map((l) => l.slice(2, -2).split(' | '));
+    if (rows.length !== 5 || !rows.every((y) => y.length === 6 && KINDS153.includes(y[4]))) bad.push('the table of the audit');
+    const tally = 'この表の判定は、' + KINDS153.filter((k) => rows.some((y) => y[4] === k)).map((k) => k + ' ' + rows.filter((y) => y[4] === k).length).join('、') + ' です。';
+    if (!sec.includes(tally)) bad.push('the count of the audit');
+    let TX = {};
+    try { TX = JSON.parse(x['verification/statutes-texts.json']); } catch (e2) { bad.push('statutes-texts.json'); }
+    const flat = (t) => String(t || '').replace(/\s+/g, '');
+    for (const y of rows) for (const m of String(y[2]).matchAll(/「([^「」]+)」/g)) if (!Object.values(TX).some((t) => flat(t).includes(flat(m[1])))) bad.push('a quotation not in the texts fetched: ' + m[1].slice(0, 20));
+    if (!sec.includes('2026-11-30 に利用者が求め、Claude が決めました。') || !sec.includes('この節も、弁護士は見ていません。') || /弁護士(が|の)(確かめ|確認し)(た|まし)/.test(sec)) bad.push('who decided, or the lawyers');
+    const ch = String(x['CHANGELOG.md']).split('\n## ')[1] || '';
+    if (!ch.includes('A new check (153)') || !/No language model in the review\./.test(ch)) bad.push('the changelog');
+    return bad;
+  }
+  const now153 = problems153(real153);
+  ok('since ' + DAY153 + ' nothing written by others is given to a language model, even with consent: tools/llm.js and every box and word of consent to one are gone, no code calls one, the words of before are read only to copy the lines of consent into the records of provision, the co-author keeps the plain words, and the forms, the policies in both languages and their built pages, the other pages, the records, the feed, the commitments and the audit say so',
+    now153.length === 0, now153.join(' / '));
+  const w153 = (f, a, b) => Object.assign({}, real153, { [f]: String(real153[f]).replace(a, b) });
+  const B153 = [
+    ['tools/llm.js put back', Object.assign({}, real153, { 'tools/llm.js': "'use strict';\nmodule.exports = {};\n" })],
+    ['the intake reading tools/llm.js', w153('tools/intake.js', "const { PAST_AGREE_CHECKED } = require('./words.js');", "const { PAST_AGREE_CHECKED } = require('./words.js');\nconst LLM = require('./llm.js');")],
+    ['a workflow calling a model', w153(CODE153.find((f) => f.startsWith('.github/workflows/')), 'runs-on:', 'env:\n      KEY: ${{ secrets.ANTHROPIC_API_KEY }}\n    runs-on:')],
+    ['the words of consent active again', w153('tools/words.js', 'module.exports = { PAST_AGREE_CHECKED,', 'const CONSENT = PAST_CONSENT;\nmodule.exports = { CONSENT, PAST_AGREE_CHECKED,')],
+    ['the box of the three providers back in the form', w153('.github/ISSUE_TEMPLATE/submission.yml', '        - label: "I agree to the [Terms of Use]', '        - label: "I confirm that every author consents to the public parts of this submission being given, for help with the review, to Anthropic, OpenAI and xAI in the United States."\n          required: false\n        - label: "I agree to the [Terms of Use]')],
+    ['the box for Claude back in the Japanese rights form', w153('.github/ISSUE_TEMPLATE/rights-ja.yml', '  - type: checkboxes\n    id: confirm\n', '  - type: checkboxes\n    id: consent\n    attributes:\n      label: 言語モデル\n      options:\n        - label: I consent to the operator giving the title and text of this issue to Claude\n  - type: checkboxes\n    id: confirm\n')],
+    ['the Moderation Policy giving with consent again', w153('policies/moderation.md', 'nothing written by anyone other than the operator is given to a language model: no submission, no comment and no notice, whoever wrote it, and even with consent.', 'a submission is given to a language model only with consent.')],
+    ['the Japanese Privacy Policy without the rule', w153('policies/privacy.ja.md', 'だれが書いたものでも、同意があっても、言語モデルに渡しません。', '同意があれば言語モデルに渡します。')],
+    ['the co-author given the longer words again', w153('policies/submission.md', 'From the same day, the comment still says "I agree to the listing of this work on Sophaxis."', 'From the same day, the comment says the longer words')],
+    ['the README table in the present', w153('README.md', '| Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) | Until 2026-11-29 only:', '| Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI) |')],
+    ['the transparency page saying the models assist', w153('transparency.md', 'Since 2026-11-30, no language model assists the review', 'Three language models, Claude (Anthropic), ChatGPT (OpenAI) and Grok (xAI), assist the review')],
+    ['the built Japanese page without the rule', w153('site/policies/privacy.ja.html', 'だれが書いたものでも、同意があっても、言語モデルに渡しません。', '同意があれば渡します。')],
+    ['the provision of before taken out of the records', w153('docs/records-of-provision.md', '| Help with the review of a submission, until 2026-11-29 only; since 2026-11-30 nothing written by others is given to a language model |', '| Help with the review of a submission |')],
+    ['the risk kept at likelihood 3', w153('docs/impact-assessment.md', 'stay with them | 1 | 1 | 1 |', 'stay with them | 3 | 1 | 3 |')],
+    ['the feed entry with a later day of effect', w153('data/policy-changes.json', '"title": "No language model in the review, and no consent asked for it",', '"from": "2026-12-14",\n    "title": "No language model in the review, and no consent asked for it",')],
+    ['the Moderation Policy dated earlier', w153('policies/moderation.ja.md', '最終更新：2026-11-30。', '最終更新：2026-11-21。')],
+    ['the commitment taken out', w153('verification/commitments.txt', COMMIT153 + '\n', '')],
+    ['the audit with a wrong count', w153('docs/legal-audit-2026-11-12.md', 'この表の判定は、漏れ 1、表現 1、問題なし 3 です。', 'この表の判定は、漏れ 2、問題なし 3 です。')],
+    ['a quotation of the audit changed by one word', w153('docs/legal-audit-2026-11-12.md', '「あらかじめ外国にある第三者への提供を認める旨の本人の同意を得なければならない。」 | 2026-11-29 まで', '「あらかじめ外国にある第三者への提供を認める旨の本人の承諾を得なければならない。」 | 2026-11-29 まで')],
+    ['the audit saying a lawyer saw it', w153('docs/legal-audit-2026-11-12.md', 'この節も、弁護士は見ていません。\n\n## この記録について', 'この節は、弁護士が確かめました。\n\n## この記録について')],
+    ['the changelog without the check', w153('CHANGELOG.md', 'A new check (153)', 'A check')],
+  ];
+  const missed153 = B153.filter(([, b]) => problems153(b).length === 0).map(([k]) => k);
+  /* The code broken: the lines of consent of before no longer copied, or the plain words not counted. */
+  const Rm153 = require('../tools/removal.js'), W153 = require('../tools/words.js');
+  const noPast = Rm153.consentLines({ number: 8, created_at: '2026-11-20T01:00:00Z', user: { login: 's', type: 'User' }, body: '- [X] Something else' }, [{ created_at: '2026-11-21T00:00:00Z', user: { login: 'a', type: 'User' }, body: 'I consent.' }]);
+  if (noPast.length !== 0) missed153.push('a line without the words of before copied');
+  ok('break on purpose: each of ' + (B153.length + 1) + ' ways (' + B153.map(([k]) => k).join(', ') + ', a line without the words of before copied) fails', missed153.length === 0 && !!W153.PAST_CONSENT, missed153.join(' / '));
+  ok('the changelog gives the ' + (B153.length + 1) + ' break tests of this check', String(real153['CHANGELOG.md']).includes('fails in each of ' + (B153.length + 1) + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
