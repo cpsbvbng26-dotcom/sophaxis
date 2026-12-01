@@ -1,6 +1,6 @@
 # A call to researchers
 
-Last updated: 2026-11-19.
+Last updated: 2026-12-01.
 
 Japanese: [研究者の方へ（日本語訳）](./call.ja.md). It is a translation; where the two differ, the English text applies.
 
