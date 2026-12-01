@@ -465,6 +465,7 @@ ${head || ''}${/^(policies\/|policy(\.ja)?\.html$)/.test(canonical) ? POLICY_FEE
 ${body}
 </main>
 <footer><div class="wrap"${en}>
+${SAME_NAME()}
 <p>${esc(SITE.name)} is an overlay preprint server. It charges nothing, to authors or to readers. Acceptance is moderation, not peer review, and the quality of listed work is not guaranteed.</p>
 <p>Operated by ${esc(SITE.operator.name)}. Written with Claude Code (Anthropic), named as a disclosure, not an endorsement; the operator is responsible for the site, and Claude is not an author. Hosted on Vercel. No cookies, no analytics and nothing loaded from other servers (<a href="${up}policies/privacy.html">Privacy</a>). Text CC BY 4.0, code MIT. <a href="${esc(SITE.repo)}">Source</a>.</p>
 <p><a href="${up}policies/terms.html">Terms of Use</a> · <a href="${up}policies/privacy.html">Privacy</a> · <a href="${up}policies/takedown.html">Takedown</a> · <a href="${up}disclaimer.html">Disclaimer</a> · <a href="${up}repositories.html">For repositories</a> · <a href="${up}automation.html">What runs by itself</a> · <a href="${up}stats.html">Statistics</a> · <a href="${up}transparency.html">Transparency</a> · <a href="${up}news.html">News</a> · <a href="${up}press.html">Press</a> · <a href="${up}history.html">History</a> · <a href="${up}accessibility.html">Accessibility</a> · <a href="${up}easy.html">In plain words</a> · <a href="${up}contact.html">Contact</a></p>
@@ -473,6 +474,13 @@ ${body}
 </html>
 `;
 }
+
+/* 2026-12-01, at the user's request. Many people share the name Takuya Nemoto; every page says which one runs this site.
+ * The footer stays in English on every page (as for the rest of the footer), so the English sentence is on every page;
+ * the Japanese sentence is in the Japanese disclaimer. Both are word for word the same on every site the operator runs
+ * (cpsbvbng26-dotcom's check_ecosystem.js compares them). The ORCID iD links to the ORCID record. */
+const SAME_NAME_ORCID = '<a href="https://orcid.org/0009-0000-1406-0547">ORCID 0009-0000-1406-0547</a>';
+const SAME_NAME = () => `<p class="same-name">The Takuya Nemoto of this site is the holder of ${SAME_NAME_ORCID}, and is unrelated to anyone else of the same name.</p>`;
 
 /* The texts that a legal page cites, quoted at the end of the section that cites them: a line <!-- text: GDPR 27; APPI 28 -->
  * names them by the law of verification/citations.json and the article. Nothing here is written by hand.
