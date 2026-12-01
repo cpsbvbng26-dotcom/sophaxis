@@ -22,7 +22,7 @@ The site serves nothing else of its look as a file: no font, no stylesheet and n
 | The logo as icons | `favicon.ico`, `favicon-192.png`, `apple-touch-icon.png` | The logo drawn in a browser at 960 pixels, then halved step by step | None named | The check reads their sizes |
 | The badge for a listed work | `badge.svg` | Written by `build.js` | None named | The check builds it again |
 | The share cards | `card/<id>.png` | Drawn in a browser by `tools/cards.js`, with the logo, the title, the authors and the fields of the record | None named | The check compares each card with its record |
-| The drawings in the pages | none | The field glyphs, the band, the shelf and the construction drawing, written into the pages by `build.js` from the numbers in `design.js` | None named for the look; its code is MIT | The check draws them again and compares them |
+| The drawings in the pages | none | The field glyphs, the band, the shelf, the construction drawing, and the flow of a submission and the anatomy of a record page (2026-12-01), written into the pages by `build.js` from the numbers in `design.js` | None named for the look; its code is MIT | The check draws them again and compares them |
 | The colours | none | The colours of `brand.md` and of the fields in `site.json` | None named for the look; its code is MIT | The check measures their contrast |
 | The fonts | none | None served. The style names the reader's own fonts | Not applicable | The check finds no font file and no `@font-face` |
 | The layout | none | The style written in `build.js` and `design.js` | None named for the look; its code is MIT | The check finds no style from elsewhere |

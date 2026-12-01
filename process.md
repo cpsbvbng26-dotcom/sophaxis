@@ -1,11 +1,15 @@
 # From submission to listing
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-01.
 
 Japanese: [投稿から掲載まで（日本語訳）](./process.ja.md). It is a translation; where the two differ, the English text applies.
 
 This page follows one submission from start to finish.
 The rules themselves are in the [Submission Policy](./policies/submission.md) and the [Moderation Policy](./policies/moderation.md); where this page differs, they apply.
+
+The whole path is drawn first, on one page. The paragraph under the drawing says the same in words.
+
+<!-- flow -->
 
 ## Before you start
 
@@ -89,6 +93,10 @@ The decision is written in the issue.
 
 If the submission is accepted, its record page is published with a Sophaxis id, such as 2026.0001, and the issue is closed.
 Where the repository allows, an unmodified copy of the PDF is added afterwards.
+
+A record page is laid out from the top in this order.
+
+<!-- anatomy -->
 
 If it is declined, the moderator gives a short reason in the issue.
 You can answer there; from 2026-12-06, within 30 days of the decision, with a reason or something new.

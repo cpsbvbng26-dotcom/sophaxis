@@ -112,6 +112,89 @@ function constructionSvg(ja = false) {
     + `${shape}<g class="c-grid">${grid.join('')}</g>${dims}</svg>`;
 }
 
+/* Two drawings on the page "From submission to listing" (2026-12-01). Both are drawn from what the site already holds, so
+ * that a picture cannot drift from the text beside it:
+ * - The flow: one box for each "Step N." heading of the page, in order, with the loop of the automatic check (step 4), the
+ *   two ways a decision goes (step 6), and one chip for each item of the section "After listing". The number of days to answer
+ *   a decision is read from the page.
+ * - The anatomy of a record page: the sections of the record pages as built, in their order. A section on every listed record
+ *   is drawn whole; a section on only some is drawn dashed, with how many records carry it.
+ * Both use the site's tokens only and add no colour. Each is a picture with a title, described by the paragraph under it. */
+const FLOW = { w: 400, top: 8, x: 44, bw: 220, bh: 46, gap: 24, disc: 13, split: 150, splitH: 78, chipH: 30 };
+const units = (c) => (/[　-鿿＀-￯]/.test(c) ? 2 : 1);
+/* Break a label into lines of at most max units (a Japanese character counts two), at a space where there is one. */
+function wrapLabel(text, max) {
+  const out = [];
+  let line = '', w = 0;
+  const words = /\s/.test(text) ? text.split(/(\s+)/) : [...text];
+  for (const t of words) {
+    const tw = [...t].reduce((n, c) => n + units(c), 0);
+    if (w + tw > max && line.trim()) { out.push(line.trim()); line = ''; w = 0; if (/^\s+$/.test(t)) continue; }
+    line += t; w += tw;
+  }
+  if (line.trim()) out.push(line.trim());
+  return out;
+}
+const xesc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const down = (x, y1, y2) => `<line class="ln" x1="${x}" y1="${y1}" x2="${x}" y2="${y2 - 6}"/><path class="hd" d="M${x - 4} ${y2 - 7}L${x + 4} ${y2 - 7}L${x} ${y2}Z"/>`;
+const lines = (xs, x, y, step, cls, anchor) => xs.map((t, i) => `<text${cls ? ` class="${cls}"` : ''} x="${x}" y="${y + i * step}"${anchor ? ` text-anchor="${anchor}"` : ''}>${xesc(t)}</text>`).join('');
+function flowSvg(m, ja = false) {
+  const F = FLOW, max = ja ? 28 : 30;
+  const out = [];
+  const yOf = (i) => F.top + i * (F.bh + F.gap);
+  m.steps.forEach((st, i) => {
+    const y = yOf(i), ls = wrapLabel(st.label, max).slice(0, 2);
+    out.push(`<g data-step="${st.n}"><rect class="bx" x="${F.x}" y="${y}" width="${F.bw}" height="${F.bh}" rx="4"/>`
+      + `<circle class="no" cx="${F.disc + 6}" cy="${y + F.bh / 2}" r="${F.disc}"/><text class="nt" x="${F.disc + 6}" y="${y + F.bh / 2 + 4}" text-anchor="middle">${st.n}</text>`
+      + lines(ls, F.x + 12, y + (ls.length > 1 ? 19 : 28), 16) + '</g>');
+    if (i < m.steps.length - 1) out.push(down(F.x + F.bw / 2, y + F.bh, yOf(i + 1)));
+  });
+  /* The loop of the automatic check: out of its box on the right and back in. */
+  const li = m.steps.findIndex((s) => s.n === m.loop);
+  if (li >= 0) {
+    const y = yOf(li), r = F.x + F.bw;
+    out.push(`<g data-loop="${m.loop}"><path class="ac" d="M${r} ${y + 12}C${r + 34} ${y + 6} ${r + 34} ${y + F.bh - 6} ${r + 6} ${y + F.bh - 12}"/><path class="ha" d="M${r + 8} ${y + F.bh - 17}L${r + 8} ${y + F.bh - 8}L${r} ${y + F.bh - 13}Z"/>`
+      + lines(ja ? ['通らないとき：', '直して編集すると', 'もう一度走る'] : ['If it fails:', 'fix, edit the issue,', 'and it runs again'], r + 34, y + 10, 14, 's') + '</g>');
+  }
+  /* The decision: accepted on the left, declined on the right. */
+  const yd = yOf(m.steps.length), last = yOf(m.steps.length - 1) + F.bh, cx = F.x + F.bw / 2;
+  const left = F.x, right = F.x + F.split + 10;
+  out.push(`<path class="ln" d="M${cx} ${last}V${yd - 12}H${left + F.split / 2}V${yd - 6}M${cx} ${yd - 12}H${right + F.split / 2}V${yd - 6}"/>`
+    + `<path class="hd" d="M${left + F.split / 2 - 4} ${yd - 7}L${left + F.split / 2 + 4} ${yd - 7}L${left + F.split / 2} ${yd}Z"/><path class="hd" d="M${right + F.split / 2 - 4} ${yd - 7}L${right + F.split / 2 + 4} ${yd - 7}L${right + F.split / 2} ${yd}Z"/>`);
+  const acc = ja ? ['受理', 'Sophaxis の番号を', '付けて記録の頁に'] : ['Accepted', 'a record page with', 'a Sophaxis id'];
+  const dec = ja ? ['断る', 'issue に理由を書く。', `${m.days} 日以内に答えると、`, 'もう一度見て最終に'] : ['Declined', 'a reason in the issue;', `an answer within ${m.days} days`, 'gets one more look'];
+  out.push(`<g data-decision="accepted"><rect class="bx ok" x="${left}" y="${yd}" width="${F.split}" height="${F.splitH}" rx="4"/>${lines(acc.slice(0, 1), left + 10, yd + 20, 0, 'h')}${lines(acc.slice(1), left + 10, yd + 40, 15, 's')}</g>`
+    + `<g data-decision="declined" data-days="${m.days}"><rect class="bx" x="${right}" y="${yd}" width="${F.split}" height="${F.splitH}" rx="4"/>${lines(dec.slice(0, 1), right + 10, yd + 20, 0, 'h')}${lines(dec.slice(1), right + 10, yd + 38, 14, 's')}</g>`);
+  /* After listing: a chip for each item, two to a row, under the accepted box. */
+  const ya = yd + F.splitH + F.gap;
+  out.push(down(left + F.split / 2, yd + F.splitH, ya));
+  out.push(`<text class="h" x="${left}" y="${ya + 14}">${xesc(m.afterTitle)}</text>`);
+  m.after.forEach((a, i) => {
+    const x = i % 2 ? right : left, y = ya + 24 + Math.floor(i / 2) * (F.chipH + 8);
+    out.push(`<g data-after="${i + 1}"><rect class="bx chip" x="${x}" y="${y}" width="${F.split}" height="${F.chipH}" rx="${F.chipH / 2}"/>${lines(wrapLabel(a, ja ? 20 : 24).slice(0, 1), x + 12, y + 20, 0, '')}</g>`);
+  });
+  const H = ya + 24 + Math.ceil(m.after.length / 2) * (F.chipH + 8) + 4;
+  const title = ja ? '投稿から掲載まで：手順、自動の確認の繰り返し、判断の二つの道、掲載のあと' : 'From submission to listing: the steps, the loop of the automatic check, the two ways a decision goes, and what comes after';
+  return `<svg class="flow" viewBox="0 0 ${F.w} ${H}" role="img" aria-label="${xesc(title)}" aria-describedby="flow-c" data-drawing="flow"><title>${xesc(title)}</title>${out.join('')}</svg>`;
+}
+const ANATOMY = { w: 400, x: 40, pw: 260, head: 84, row: 28, gap: 6 };
+function anatomySvg(a, ja = false) {
+  const A = ANATOMY, out = [];
+  const top = 8, rows = a.sections.length, H = top + A.head + rows * (A.row + A.gap) + 18;
+  out.push(`<rect class="pg" x="${A.x}" y="${top}" width="${A.pw}" height="${H - top - 6}" rx="4"/>`);
+  out.push(`<rect class="tb" x="${A.x}" y="${top}" width="${A.pw}" height="5"/>`);
+  out.push(`<rect class="hb" x="${A.x + 14}" y="${top + 20}" width="${A.pw - 60}" height="12" rx="2"/><rect class="lb" x="${A.x + 14}" y="${top + 40}" width="${A.pw - 110}" height="7" rx="2"/><rect class="lb" x="${A.x + 14}" y="${top + 53}" width="${A.pw - 140}" height="7" rx="2"/>`);
+  out.push(`<text class="s" x="${A.x + A.pw + 12}" y="${top + 30}">${xesc(ja ? '題' : 'Title')}</text><text class="s" x="${A.x + A.pw + 12}" y="${top + 52}">${xesc(ja ? '著者と ORCID' : 'Authors, ORCID')}</text>`);
+  a.sections.forEach((sec, i) => {
+    const y = top + A.head + i * (A.row + A.gap), whole = sec.on === a.total;
+    out.push(`<g data-section="${xesc(sec.label)}" data-on="${sec.on}" data-of="${a.total}"><rect class="sec${whole ? '' : ' some'}" x="${A.x + 10}" y="${y}" width="${A.pw - 20}" height="${A.row}" rx="3"/>`
+      + `<text x="${A.x + 22}" y="${y + 18}">${xesc(wrapLabel(sec.label, ja ? 30 : 34)[0] + (wrapLabel(sec.label, ja ? 30 : 34).length > 1 ? '…' : ''))}</text>`
+      + (whole ? '' : `<text class="s" x="${A.x + A.pw + 12}" y="${y + 18}">${xesc(ja ? `${a.total} 件のうち ${sec.on} 件` : `${sec.on} of ${a.total}`)}</text>`) + '</g>');
+  });
+  const title = ja ? '記録の頁のつくり：題と著者の下に、上から順に並ぶ節' : 'The anatomy of a record page: its sections, from the top';
+  return `<svg class="flow anatomy" viewBox="0 0 ${A.w} ${H}" role="img" aria-label="${xesc(title)}" aria-describedby="anatomy-c" data-drawing="anatomy"><title>${xesc(title)}</title>${out.join('')}</svg>`;
+}
+
 /* Colours. The base is the brand's own (brand.md): background, text and accent in the light and the dark scheme. Each field
  * has one pair of its own in site.json "fields"; it is used as text on the page and on cards, and as the fill of a spine
  * whose text is the page's background colour, so every pair is measured both ways in both schemes. */
@@ -263,6 +346,11 @@ function css(fields, part = 'core') {
     '.card dl{display:grid;grid-template-columns:minmax(6rem,max-content) minmax(0,1fr);gap:var(--s1) var(--s4);margin:0}.card dt{color:var(--muted);font-size:var(--t2)}.card dd{margin:0;overflow-wrap:anywhere;border-bottom:1px dotted var(--rule)}',
     '.hole{position:absolute;left:50%;bottom:var(--s2);width:.9rem;height:.9rem;margin-left:-.45rem;border:1px solid var(--rule);border-radius:50%;background:var(--bg)}',
     '.register th,.register td:not(:nth-child(4)){white-space:nowrap}',
+    /* The flow and the anatomy (2026-12-01): boxes on the colour of a card, raised by one shadow to the lower right. */
+    '.flow{display:block;width:100%;max-width:26rem;height:auto;margin:var(--s4) 0 var(--s2);filter:drop-shadow(1px 2px 1px var(--sh))}.flow text{font:13px var(--sans);fill:var(--fg)}.flow .s{font-size:11.5px;fill:var(--muted)}.flow .h{font-weight:bold}',
+    '.flow .bx,.flow .pg{fill:var(--card);stroke:var(--rule)}.flow .ok{stroke:var(--accent);stroke-width:1.5}.flow .chip{stroke:var(--muted)}.flow .no,.flow .tb,.flow .hd,.flow .ha{fill:var(--accent)}.flow .nt{fill:var(--ink);font:bold 12px var(--mono)}',
+    '.flow .ln{fill:none;stroke:var(--muted);stroke-width:1.2}.flow .ac{fill:none;stroke:var(--accent);stroke-width:1.5}.flow .hb{fill:var(--fg);opacity:.75}.flow .lb{fill:var(--muted);opacity:.6}.flow .sec{fill:var(--bg);stroke:var(--rule)}.flow .some{stroke-dasharray:4 3}',
+    '.flow+p.cap{font:var(--t1)/1.6 var(--sans);color:var(--muted);max-width:36em;margin:0 0 var(--s5)}',
     '.construction{display:block;width:100%;max-width:24rem;height:auto;margin:var(--s4) 0}.c-grid{stroke:var(--muted);stroke-width:.75;stroke-opacity:.5}.c-ink{stroke:var(--rule)}.c-dim{stroke:var(--fg)}.c-num{fill:var(--fg);font:13px var(--mono)}',
     /* Depth on the shelf: each spine is lit along its left edge and shaded along its right, within 4px of the edges, where
      * no letter stands, and rises when the pointer or the focus is on it. A withdrawn spine is a gap, sunk into the shelf. The
@@ -270,7 +358,7 @@ function css(fields, part = 'core') {
     `.shelf{filter:drop-shadow(1px 2px 2px var(--sh))}.shelf a{box-shadow:${DEPTH.bevel.light},${DEPTH.bevel.shade}}.shelf a:is(:hover,:focus-visible){box-shadow:${DEPTH.bevel.light},${DEPTH.bevel.shade},var(--e3)}`,
     '.shelf .withdrawn a{box-shadow:var(--in)}.card{box-shadow:var(--e2)}.hole{box-shadow:var(--in)}.abstract,pre,.access{box-shadow:var(--e1)}',
     '@media (max-width:40rem){.card{padding:var(--s3) var(--s4) var(--s6)}.card dl{grid-template-columns:minmax(0,1fr)}}',
-    '@media print{.shelf{display:none}.card{background:none;border:1px solid #000;border-top:3px solid #000;break-inside:avoid}}',
+    '@media print{.flow{filter:none}.shelf{display:none}.card{background:none;border:1px solid #000;border-top:3px solid #000;break-inside:avoid}}',
   ].join('\n') + '\n';
 }
 
@@ -359,4 +447,4 @@ function cardEmblem(entries) {
     + `<circle cx="${C.x + C.w / 2}" cy="${C.y + C.h - 2 * C.hole}" r="${C.hole}" fill="none" stroke="currentColor" class="hl"/></svg>`;
 }
 
-module.exports = { ROOM, ICON_PIXELS, DEPTH, ENTRANCE, spineSize, ruleSvg, shelfEmblem, fieldsEmblem, cardEmblem, LOGO, logoSvg, logoMeasures, GLYPH, GLYPHS, GLYPH_SHAPES, GLYPH_SHAPES_JA, glyphSvg, BAND, bandSvg, CONSTRUCTION, constructionSvg, BASE, lum, ratio, fieldRatio, r2, TYPE, SPACE, FONTS, css };
+module.exports = { FLOW, ANATOMY, wrapLabel, flowSvg, anatomySvg, ROOM, ICON_PIXELS, DEPTH, ENTRANCE, spineSize, ruleSvg, shelfEmblem, fieldsEmblem, cardEmblem, LOGO, logoSvg, logoMeasures, GLYPH, GLYPHS, GLYPH_SHAPES, GLYPH_SHAPES_JA, glyphSvg, BAND, bandSvg, CONSTRUCTION, constructionSvg, BASE, lum, ratio, fieldRatio, r2, TYPE, SPACE, FONTS, css };

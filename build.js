@@ -345,7 +345,7 @@ footer { border-top: 1px solid var(--rule); margin-top: 3rem; padding-top: 1rem;
 ` + D.css(SITE.fields || {});
 /* The pages with a shelf, a catalogue card, the register or the construction drawing carry the rest of the design too. */
 const CSS_SHELF = CSS + D.css(SITE.fields || {}, 'shelf');
-const SHELF_PAGE = /class="(?:shelf|card |register|construction)"?/;
+const SHELF_PAGE = /class="(?:shelf|card |register|construction|flow)"?/;
 /* The two top pages carry the entrance as well (2026-11-15). */
 const CSS_TOP = CSS_SHELF + D.css(SITE.fields || {}, 'entrance');
 const TOP_PAGE = /<div class="entrance">/;
@@ -1689,8 +1689,41 @@ function repositoriesPage() {
 
 /* One submission followed from start to finish, for people who come from the site. */
 const processSource = () => fs.readFileSync(path.join(ROOT, 'process.md'), 'utf8');
-function processPage() {
-  return page({ title: 'From submission to listing | ' + SITE.name, description: 'How a submission to ' + SITE.name + ' goes from the form through the automatic check and moderation to a record page.', rel: false, canonical: 'process.html', head: rootAlternates('process'), body: markdown(processSource()), src: 'process.md' });
+function processPage(all = []) {
+  return page({ title: 'From submission to listing | ' + SITE.name, description: 'How a submission to ' + SITE.name + ' goes from the form through the automatic check and moderation to a record page.', rel: false, canonical: 'process.html', head: rootAlternates('process'), body: processFill(markdown(processSource()), processSource(), all), src: 'process.md' });
+}
+/* The two drawings of the process page (2026-12-01), from the page itself and from the record pages as built. The flow takes
+ * the "Step N." headings in order, the step whose check runs again, the days to answer a decision and the items of "After
+ * listing"; the anatomy takes the sections (h2) of the record pages of every record not removed, in their order. */
+function processModel(src, ja = false) {
+  const steps = [...src.matchAll(ja ? /^## 手順 (\d+)\. (.+)$/gm : /^## Step (\d+)\. (.+)$/gm)].map((m) => ({ n: Number(m[1]), label: m[2] }));
+  const afterTitle = ja ? '掲載のあと' : 'After listing';
+  const after = [...(src.split('## ' + afterTitle + '\n')[1] || '').matchAll(/^- ([^：:\n]+)[：:]/gm)].map((m) => m[1]);
+  const loop = (steps.find((s) => /自動の確認|automatic check/.test(s.label)) || {}).n;
+  const days = Number((ja ? /判断から (\d+) 日以内に/ : /within (\d+) days of the decision/).exec(src)?.[1]);
+  return { steps, afterTitle, after, loop, days };
+}
+function anatomyModel(all, ja = false) {
+  const live = all.filter((p) => p.status !== 'removed');
+  const lists = live.map((p) => [...(ja ? recordJaPage(p, all) : recordPage(p, all)).matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => unesc(m[1])));
+  const order = [];
+  for (const l of lists) l.forEach((h, i) => { if (!order.includes(h)) { const after = l.slice(0, i).filter((x) => order.includes(x)).pop(); order.splice(after === undefined ? 0 : order.indexOf(after) + 1, 0, h); } });
+  return { total: live.length, sections: order.map((label) => ({ label, on: lists.filter((l) => l.includes(label)).length })) };
+}
+function processFill(html, src, all, ja = false) {
+  if (!html.includes('<p>&lt;!-- flow --&gt;</p>') || !html.includes('<p>&lt;!-- anatomy --&gt;</p>')) throw new Error('process: the places for the two drawings are missing');
+  const m = processModel(src, ja), a = anatomyModel(all, ja);
+  if (!m.steps.length || !m.after.length || !m.loop || !Number.isInteger(m.days)) throw new Error('process: the steps, the loop, the days or the items after listing cannot be read');
+  const list = (ja ? m.after : m.after.map((x) => x[0].toLowerCase() + x.slice(1))).join(ja ? '・' : ', ');
+  const some = a.sections.filter((s) => s.on < a.total).length;
+  const capF = ja
+    ? `この頁の ${m.steps.length} 個の手順を、順に並べています。手順 ${m.loop} の自動の確認は、通らなかったあとで issue を編集するたびに、もう一度走ります。判断は、記録の頁を公開するか、理由を書くかのどちらかです。断られたときに ${m.days} 日以内に答えると、もう一度見直されます。掲載のあとには、${list}の ${m.after.length} 本の道があります。`
+    : `The ${m.steps.length} steps of this page, in order. The automatic check of step ${m.loop} runs again each time the issue is edited after a fail. A decision either publishes a record page or gives a reason; an answer within ${m.days} days of a decline gets one more look. After listing, ${m.after.length} things can follow: ${list}.`;
+  const capA = ja
+    ? `記録の頁の節 ${a.sections.length} 個を、上から順に並べています。いま載っている記録 ${a.total} 件の頁から数えました。実線の節はどの記録の頁にもあり、点線の節は一部の頁にだけあります（${some} 個）。点線の節の横に、その節を持つ記録の数を書いています。`
+    : `The ${a.sections.length} sections of a record page, from the top, counted from the pages of the ${a.total} records on the site now. A section drawn whole is on every one of them; a dashed one is on only some (${some}), with how many beside it.`;
+  return html.replace('<p>&lt;!-- flow --&gt;</p>', D.flowSvg(m, ja) + `\n<p class="cap" id="flow-c">${esc(capF)}</p>`)
+    .replace('<p>&lt;!-- anatomy --&gt;</p>', D.anatomySvg(a, ja) + `\n<p class="cap" id="anatomy-c">${esc(capA)}</p>`);
 }
 
 /* Every step that runs by itself: when, what it reads and writes, and what it leaves to the operator. */
@@ -1920,7 +1953,7 @@ const hasRootJa = (slug) => JA_PAGES.includes(slug) && fs.existsSync(path.join(R
 const rootJaTitle = (slug) => rootJaSource(slug).split('\n')[0].replace(/^# /, '');
 const rootAlternates = (slug) => (hasRootJa(slug) || slug === 'index'
   ? `<link rel="alternate" hreflang="en" href="${esc(SITE.baseUrl)}${slug === 'index' ? '' : slug + '.html'}">\n<link rel="alternate" hreflang="ja" href="${esc(SITE.baseUrl)}${slug}.ja.html">\n` : '');
-function rootJaPage(slug) {
+function rootJaPage(slug, all = []) {
   const title = rootJaTitle(slug);
   return page({ title: title + ' | ' + SITE.name, description: SITE.name + ' の「' + title + '」の頁。英語の頁の訳です。', rel: false, canonical: slug + '.ja.html', lang: 'ja', head: rootAlternates(slug), body: slug === 'repositories' ? repositoriesFill(markdown(rootJaSource(slug)), true)
     : slug === 'press' ? pressFacts(markdown(rootJaSource(slug)), true)
@@ -1928,6 +1961,7 @@ function rootJaPage(slug) {
     : slug === 'first' ? repositoriesFillList(markdown(rootJaSource(slug)), true)
     : slug === 'register' ? registerFill(markdown(rootJaSource(slug)), pressRecords, true)
     : slug === 'construction' ? constructionFill(markdown(rootJaSource(slug)), true)
+    : slug === 'process' ? processFill(markdown(rootJaSource(slug)), rootJaSource(slug), all, true)
     : slug === 'brand' ? fieldsFill(markdown(rootJaSource(slug)), true)
     : slug === 'policy' ? markdown(rootJaSource(slug)).replace('<h2>Sophaxis でないもの</h2>', `<h2>規程の一覧</h2>\n<ul>${POLICIES.filter(([s]) => JA_POLICIES[s]).map(([s]) => `<li><a href="./policies/${s}.ja.html">${esc(jaTitle(s))}</a></li>`).join('')}</ul>\n<h2>Sophaxis でないもの</h2>`)
     : markdown(rootJaSource(slug)), src: slug + '.ja.md' });
@@ -2267,7 +2301,7 @@ function build(out, paperDir) {
     'policy.html': policyPage(),
     'contact.html': contactPage(),
     'faq.html': faqPage(),
-    'process.html': processPage(),
+    'process.html': processPage(all),
     'automation.html': automationPage(),
     'transparency.html': transparencyPage(),
     'advisory.html': prosePage('advisory'),
@@ -2319,7 +2353,7 @@ function build(out, paperDir) {
   Object.keys(SITE.categories).forEach((slug) => { files['list/' + slug + '.html'] = fieldPage(papers, slug); files['list/' + slug + '.xml'] = feed(papers, null, slug); });
   files['collections.html'] = collectionsPage(papers);
   files['index.ja.html'] = indexJaPage(papers, all);
-  JA_PAGES.filter(hasRootJa).forEach((slug) => { files[slug + '.ja.html'] = rootJaPage(slug); });
+  JA_PAGES.filter(hasRootJa).forEach((slug) => { files[slug + '.ja.html'] = rootJaPage(slug, all); });
   (SITE.collections || []).forEach((c) => { files['collection/' + c.slug + '.html'] = collectionPage(papers, c); files['collection/' + c.slug + '.xml'] = feed(papers, c); });
   all.forEach((p) => { files['abs/' + p.id + '.html'] = recordPage(p, all); files['abs/' + p.id + '.ja.html'] = recordJaPage(p, all); });
   /* Citation files for reference managers, one set per record that is shown. */
@@ -2351,7 +2385,7 @@ function build(out, paperDir) {
   return { problems: [], files: Object.keys(files), papers };
 }
 
-module.exports = { ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
+module.exports = { processModel, anatomyModel, processFill, ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
 
 /* Short addresses as arXiv has them: /abs/2026.0001 for the record and /pdf/2026.0001 for its latest PDF copy.
  * They redirect to the files; the record page keeps its .html address as the canonical one. */
