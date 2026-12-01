@@ -3115,7 +3115,7 @@ Source: https://sophaxis.vercel.app/call.html
 
 # A call to researchers
 
-Last updated: 2026-11-19.
+Last updated: 2026-12-01.
 
 Japanese: [研究者の方へ（日本語訳）](https://sophaxis.vercel.app/call.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -3177,7 +3177,7 @@ Source: https://sophaxis.vercel.app/findable.html
 
 # Making a listed work easy to find
 
-Last updated: 2026-11-13.
+Last updated: 2026-12-01.
 
 Japanese: [載った作品を見つけてもらうために（日本語訳）](https://sophaxis.vercel.app/findable.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -3265,7 +3265,7 @@ Source: https://sophaxis.vercel.app/compare.html
 
 # How Sophaxis differs from other places
 
-Last updated: 2026-11-13.
+Last updated: 2026-12-01.
 
 Japanese: [ほかの場との違い（日本語訳）](https://sophaxis.vercel.app/compare.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -5377,14 +5377,14 @@ Source: https://sophaxis.vercel.app/checklist.ja.html
 
 # 投稿の前に：確かめること（日本語訳）
 
-最終更新：2026-11-19。
+最終更新：2026-12-01。
 
 これは英語の [Before you submit: a checklist](https://sophaxis.vercel.app/checklist.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis へ投稿する前に確かめることの一覧です。
+この頁は、Sophaxis へ投稿する前に確かめておくことを一覧にしたものです。
 
 この一覧は、新しい決まりを足しません。[投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)と[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)が求めていることを集め、一度で欠けのない投稿になるようにしたものです。一覧と規程が食い違うときは、規程が適用されます。
-プレプリントを公開したことのない人は、先に[はじめてのプレプリント](https://sophaxis.vercel.app/first.ja.html)を読みます。
+プレプリントをまだ公開したことがなければ、先に[はじめてのプレプリント](https://sophaxis.vercel.app/first.ja.html)から読むのが近道です。
 
 ## 作品
 
@@ -5476,13 +5476,13 @@ Source: https://sophaxis.vercel.app/leaflet.ja.html
 
 # 一枚でわかる Sophaxis（日本語訳）
 
-最終更新：2026-11-12。
+最終更新：2026-12-01。
 
 これは英語の [Sophaxis on one page](https://sophaxis.vercel.app/leaflet.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis を一枚にまとめたものです。何であるか、何でないか、どう投稿するかを書いています。
+この頁は、Sophaxis が何で、何でないか、どう投稿するかを一枚にまとめたものです。
 
-この頁は、紙一枚に収まるように作っています。印刷して渡すときに使えます。
+紙一枚に収まるように作ってあるので、印刷して手渡すこともできます。
 
 ## Sophaxis とは
 
@@ -6656,11 +6656,11 @@ Source: https://sophaxis.vercel.app/call.ja.html
 
 # 研究者の方へ（日本語訳）
 
-最終更新：2026-11-19。
+最終更新：2026-12-01。
 
 これは英語の [A call to researchers](https://sophaxis.vercel.app/call.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、哲学と数学の研究者に、プレプリントを Sophaxis へ投稿するよう呼びかけるものです。
+この頁は、哲学と数学の研究者に向けて、プレプリントを Sophaxis へ寄せてほしいと呼びかけるものです。
 
 ## 誰のためか
 
@@ -6676,7 +6676,7 @@ Sophaxis は、哲学・数学・論理学・数理哲学・科学哲学の研�
 - 著者が示せる、記録へのリンク付きのバッジ。
 
 著者からも読者からも、何も取りません。
-著作権は著者が持ち続け、作品はリポジトリに、それ自身の DOI のまま残ります。
+著作権は著者の手元に残り、作品もリポジトリの中に、もとの DOI のまま置かれ続けます。
 
 ## そうでないもの
 
@@ -6705,12 +6705,12 @@ Sophaxis は作品が正しいか、重要かを判断しません。載るこ�
 - いまのモデレーターは運営者一人です。目安として、判断は投稿の日に出ることもあれば、数週間から数か月かかることもあります。
 - 2026-11-23 から、初めての投稿には、作品を紹介する研究者一人が要ります。作品の著者と運営者は紹介できません。
 - 2026-12-10 から、新しい作品にはどれも、学術誌の論文・本の章・本をそれぞれ 5 件以上持つ研究者二人の紹介が要ります。
-- 手順にわからないところがあれば、投稿の前に、次の節のとおりに尋ねられます。尋ねることは投稿ではありません。
+- 手順でわからないところがあれば、投稿する前に、次の節の方法で尋ねることができます。尋ねただけで投稿したことにはなりません。
 
 ## 投稿のしかた
 
 手順は[投稿から掲載まで](https://sophaxis.vercel.app/process.ja.html)の頁にあり、様式は[投稿](https://sophaxis.vercel.app/submit.html)の頁から開きます。
-投稿の前の質問は、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) か、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールで受けます。
+投稿する前の質問は、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) か、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールで受け付けています。
 
 ---
 
@@ -6718,11 +6718,11 @@ Source: https://sophaxis.vercel.app/findable.ja.html
 
 # 載った作品を見つけてもらうために（日本語訳）
 
-最終更新：2026-11-13。
+最終更新：2026-12-01。
 
 これは英語の [Making a listed work easy to find](https://sophaxis.vercel.app/findable.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、載った作品の著者のためのものです。読者が作品を見つけやすくする方法を書いています。
+この頁は、Sophaxis に作品が載った著者に向けて、読者に作品を見つけてもらいやすくする方法をまとめたものです。
 
 ## Sophaxis がひとりでにすること
 
@@ -6730,12 +6730,12 @@ Source: https://sophaxis.vercel.app/findable.ja.html
 - 記録は OAI-PMH を通して収集する側へ渡し、新しい頁は IndexNow とサイトマップで検索エンジンに知らせます。
 - 著者全員の同意があれば、記録の頁と PDF の写しを毎週 Internet Archive に保存します。
 
-どれも、索引が作品を拾うことを約束するものではありません。拾うかどうかは、それぞれが決めます。
+ただし、どれも索引が作品を拾うことまでは約束しません。拾うかどうかは、それぞれの索引が決めることです。
 
 ## 著者ができること
 
 - ORCID：作品の DOI を自分の ORCID の記録に足すと、ORCID を読むサービスが作品と著者を結び付けます。Sophaxis の著者の頁には、その著者の記録すべてを収めた BibTeX のファイルが一つあり、ORCID に取り込めます。
-- Google Scholar：リポジトリにある作品を自分で見つけます。多くは数週間のうちです。Google Scholar のプロフィールで、作品を足すことも、見つかったものを確かめることもできます。
+- Google Scholar：リポジトリにある作品は、Google Scholar が自分で見つけます。たいていは数週間のうちです。Google Scholar のプロフィールで、作品を足すことも、見つかったものを確かめることもできます。
 - PhilPapers：哲学では、多くの読者が PhilPapers で探します。作品の記録を PhilPapers に足すことができ、その開かれたアーカイブである PhilArchive に預けることもできます。PhilArchive の内容の方針は「All books and papers submitted should be of professional quality.」と書きます。誰が作品を確かめるかは、その頁に書かれていません。どちらも無料です。
 - researchmap：日本の研究者は、作品を自分の researchmap の記録に足せます。
 - バッジとカード：記録の頁のバッジを、そのリンクとともに示します。記録の頁のアドレスを共有すると、題と著者を載せたカードが出ます。
@@ -6806,17 +6806,17 @@ Source: https://sophaxis.vercel.app/compare.ja.html
 
 # ほかの場との違い（日本語訳）
 
-最終更新：2026-11-13。
+最終更新：2026-12-01。
 
 これは英語の [How Sophaxis differs from other places](https://sophaxis.vercel.app/compare.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis が arXiv・PhilArchive・SSRN・Zenodo とどう違うかを説明します。
+この頁は、arXiv・PhilArchive・SSRN・Zenodo と並べたとき、Sophaxis がどこで違うのかを説明します。
 
 ## 要するに
 
 Sophaxis はリポジトリの上に重ねる層であって、リポジトリの一つではありません。
 作品はまずリポジトリに預けられ、リポジトリがファイルを保ち、DOI を与えます。そのあと Sophaxis がモデレーションをして、同じ分野のほかの作品と並べて載せます。
-下に挙げる場のどれの代わりにもならず、一つの作品がいくつかの場に同時にあってかまいません。
+下に挙げるどの場の代わりにもなりません。一つの作品が、いくつもの場に同時に置かれていてかまいません。
 
 ## 並べて
 
@@ -6828,14 +6828,14 @@ Sophaxis はリポジトリの上に重ねる層であって、リポジトリ�
 | SSRN | 保つ | 与える | 案内の頁は「SSRN must determine if a paper meets the criteria of scholarly content.」と書く。誰が確かめるかは、その頁に書かれていない | 主に社会科学と人文学。哲学と数学のネットワークもある | なし |
 | Zenodo | 保つ | 与える | 中身の審査はない | すべての分野 | なし |
 
-これは 2026-11-10 の時点の短いまとめです。決めるのは、それぞれのサービスの頁です。
+表は 2026-11-10 の時点での短いまとめで、拠りどころになるのはそれぞれのサービス自身の頁です。
 PhilArchive と SSRN の欄は、二つの場の頁を引いています。2026-11-12 に、Internet Archive の写しから読みました。
 Sophaxis はどれともつながりを持ちません。名を挙げるのは、違いを示すためだけです。
 
 ## なぜ層なのか
 
-すべての分野を受けるリポジトリは、作品を引けるものにします。けれども、哲学や数学の読者は、ほかのすべてのものの中から作品を探すことになります。
-Sophaxis は、これらの分野のそうした作品を一つの場に集め、投稿者が著者であることとライセンスが開かれていることを公開の場で確かめ、一篇ごとに変わらない記録の頁を与えます。
+どの分野でも受け付けるリポジトリは、作品を引用できる形にしてくれます。ただ、哲学や数学の読者は、ほかのあらゆる分野の作品に混じった中から、目当ての作品を探すことになります。
+そこで Sophaxis は、これらの分野の作品を一つの場に集め、投稿者が著者であることとライセンスが開かれていることを公開の場で確かめ、一篇ごとに変わらない記録の頁を与えます。
 受理はモデレーションであって、査読ではありません。
 
 ---
