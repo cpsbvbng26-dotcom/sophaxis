@@ -7557,7 +7557,7 @@ console.log('\n133. The shelf (2026-11-14): field codes and colours, shelf marks
       if (/url\(|@import|@font-face|\bsrc\s*:/.test(css)) bad.push(f + ': the style loads something or declares a font');
       if (/\b(?:animation|transition)\s*:/.test(css)) bad.push(f + ': the style moves something');
       if (!css.includes(Dz.css(F))) bad.push(f + ': the style lacks the core of the design');
-      const shelfPage = /class="(?:shelf|card |register|construction)"?/.test(h);
+      const shelfPage = /class="(?:shelf|card |register|construction|flow)"?/.test(h);
       if (shelfPage !== css.includes(Dz.css(F, 'shelf'))) bad.push(f + ': the style of the shelf ' + (shelfPage ? 'is missing' : 'is carried without need'));
     }
     for (const f of x.files.concat(x.assets)) if (FONT_FILE.test(f)) bad.push('a font file: ' + f);
@@ -11205,6 +11205,86 @@ console.log('\n154. The reading room (2026-12-01): one layer of type and order i
   const missed154 = B154.filter(([, b]) => problems154(b).length === 0).map(([k]) => k);
   ok('break on purpose: each of ' + B154.length + ' ways (' + B154.map(([k]) => k).join(', ') + ') fails', missed154.length === 0, missed154.join(' / '));
   ok('the changelog gives the ' + B154.length + ' break tests of this check', String(real154.md['CHANGELOG.md']).includes('fails in each of ' + B154.length + ' ways it is broken on purpose.'));
+}
+
+console.log('\n155. The two drawings of the process page (2026-12-01): the flow from the page\'s own steps, loop, days and items after listing, and the anatomy from the sections of the record pages as built, with a title, a caption, the site\'s colours only, in both languages');
+{
+  const D155 = require('../design.js');
+  const S155 = path.join(ROOT, 'site');
+  const real155 = {
+    en: read(path.join(S155, 'process.html')), ja: read(path.join(S155, 'process.ja.html')),
+    srcEn: read(path.join(ROOT, 'process.md')), srcJa: read(path.join(ROOT, 'process.ja.md')),
+    abs: Object.fromEntries(fs.readdirSync(path.join(S155, 'abs')).filter((f) => f.endsWith('.html')).map((f) => [f, read(path.join(S155, 'abs', f))])),
+    css: D155.css(SITE_FIELDS155(), 'shelf'), changelog: read(path.join(ROOT, 'CHANGELOG.md')),
+  };
+  function SITE_FIELDS155() { return JSON.parse(read(path.join(ROOT, 'site.json'))).fields || {}; }
+  const svg155 = (html, kind) => (new RegExp('<svg class="flow' + (kind === 'anatomy' ? ' anatomy' : '') + '" [^>]*data-drawing="' + kind + '">[\\s\\S]*?</svg>').exec(html) || [''])[0];
+  function problems155(x) {
+    const bad = [];
+    for (const [lang, html, src] of [['en', x.en, x.srcEn], ['ja', x.ja, x.srcJa]]) {
+      const ja = lang === 'ja';
+      const f = svg155(html, 'flow'), a = svg155(html, 'anatomy');
+      if (!f || !a) { bad.push(lang + ': a drawing is missing'); continue; }
+      /* The flow: one box per "Step N." heading, in order, labelled with the heading. */
+      const heads = [...src.matchAll(ja ? /^## 手順 (\d+)\. (.+)$/gm : /^## Step (\d+)\. (.+)$/gm)].map((m) => m[1] + ' ' + m[2]);
+      const boxes = [...f.matchAll(/<g data-step="(\d+)">[\s\S]*?<\/g>/g)].map((m) => m[1] + ' ' + [...m[0].matchAll(/<text x="[^"]+" y="[^"]+">([^<]+)<\/text>/g)].map((t) => t[1]).join(ja ? '' : ' ').replace(/&amp;/g, '&'));
+      const norm = (t) => t.replace(/\s+/g, ja ? '' : ' ');
+      if (!heads.length || heads.map(norm).join('|') !== boxes.map(norm).join('|')) bad.push(lang + ': the boxes are not the steps of the page (' + boxes.length + ' / ' + heads.length + ')');
+      const loopStep = (heads.find((h) => /自動の確認|automatic check/.test(h)) || '').split(' ')[0];
+      if (!loopStep || !f.includes('<g data-loop="' + loopStep + '">')) bad.push(lang + ': the loop is not on the step of the automatic check');
+      const days = (ja ? /判断から (\d+) 日以内に/ : /within (\d+) days of the decision/).exec(src);
+      if (!days || !f.includes('data-days="' + days[1] + '"') || !f.includes(ja ? days[1] + ' 日以内' : 'within ' + days[1] + ' days')) bad.push(lang + ': the days to answer are not the page\'s');
+      const items = [...(src.split(ja ? '## 掲載のあと\n' : '## After listing\n')[1] || '').matchAll(/^- ([^：:\n]+)[：:]/gm)].map((m) => m[1]);
+      const chips = [...f.matchAll(/<g data-after="\d+">[\s\S]*?<text x="[^"]+" y="[^"]+">([^<]+)<\/text><\/g>/g)].map((m) => m[1]);
+      if (!items.length || items.join('|') !== chips.join('|')) bad.push(lang + ': the chips are not the items after listing');
+      /* The anatomy: the sections of the record pages of this language, in order, whole where every page has one. */
+      const pages = Object.entries(x.abs).filter(([n, h]) => (ja ? n.endsWith('.ja.html') : !n.endsWith('.ja.html')) && /<h2/.test(h)).map(([, h]) => [...h.matchAll(/<h2[^>]*>([^<]+)<\/h2>/g)].map((m) => m[1]));
+      const rows = [...a.matchAll(/<g data-section="([^"]+)" data-on="(\d+)" data-of="(\d+)"><rect class="sec( some)?"/g)].map((m) => ({ label: m[1], on: +m[2], of: +m[3], some: !!m[4] }));
+      const order = rows.map((r) => r.label);
+      const inOrder = pages.every((l) => l.every((h, i) => order.indexOf(h) >= 0 && (i === 0 || order.indexOf(h) > order.indexOf(l[i - 1]))));
+      const counts = rows.every((r) => r.of === pages.length && r.on === pages.filter((l) => l.includes(r.label)).length && r.some === (r.on < r.of));
+      if (!pages.length || !inOrder || !counts || new Set(pages.flat()).size !== rows.length) bad.push(lang + ': the anatomy is not the record pages (' + rows.length + ' rows, ' + pages.length + ' pages)');
+      /* A title, a caption joined to it, and numbers in the caption that are the drawing's. */
+      for (const [k, svg] of [['flow', f], ['anatomy', a]]) {
+        if (!new RegExp('role="img" aria-label="[^"]{20,}" aria-describedby="' + k + '-c"').test(svg) || !/<title>[^<]{20,}<\/title>/.test(svg)) bad.push(lang + ': ' + k + ' has no title');
+        if (!new RegExp('</svg>\\n<p class="cap" id="' + k + '-c">[^<]{60,}</p>').test(html)) bad.push(lang + ': ' + k + ' has no caption under it');
+      }
+      const capF = (/<p class="cap" id="flow-c">([^<]+)</.exec(html) || [])[1] || '', capA = (/<p class="cap" id="anatomy-c">([^<]+)</.exec(html) || [])[1] || '';
+      if (!capF.includes((ja ? 'この頁の ' : 'The ') + heads.length + (ja ? ' 個の手順' : ' steps')) || !capF.includes(String(items.length) + (ja ? ' 本の道' : ' things can follow'))) bad.push(lang + ': the caption of the flow miscounts');
+      if (!capA.includes((ja ? '記録の頁の節 ' : 'The ') + rows.length + (ja ? ' 個' : ' sections')) || !capA.includes((ja ? '記録 ' : 'the ') + pages.length + (ja ? ' 件' : ' records'))) bad.push(lang + ': the caption of the anatomy miscounts');
+    }
+    /* The site's colours only, and print without the shadow. */
+    const flowCss = x.css.split('\n').filter((l) => l.startsWith('.flow')).join('\n');
+    if (!flowCss || /#[0-9a-f]{3,8}\b|rgba?\(|hsla?\(/i.test(flowCss)) bad.push('the drawings carry a colour of their own');
+    for (const m of flowCss.matchAll(/var\(--([a-z0-9-]+)\)/g)) if (!['bg', 'fg', 'muted', 'rule', 'accent', 'card', 'ink', 'sh', 'sans', 'mono', 't1', 's2', 's4', 's5'].includes(m[1])) bad.push('a token not of the site: --' + m[1]);
+    if (!/@media print\{\.flow\{filter:none\}/.test(x.css)) bad.push('the shadow stays in print');
+    if (!/A new check \(155\)/.test(x.changelog)) bad.push('the changelog lacks the check');
+    return bad;
+  }
+  const now155 = problems155(real155);
+  ok('the process page in both languages draws its ' + [...real155.srcEn.matchAll(/^## Step \d+\./gm)].length + ' steps, the loop, the days and the items after listing from its own text, and the anatomy from the ' + Object.keys(real155.abs).filter((n) => !n.endsWith('.ja.html') && /<h2/.test(real155.abs[n])).length + ' record pages as built, each with a title and a caption, in the site\'s colours', now155.length === 0, now155.join(' / '));
+  const w155 = (k, a, b) => Object.assign({}, real155, { [k]: real155[k].replace(a, b) });
+  const abs155 = (n, a, b) => Object.assign({}, real155, { abs: Object.assign({}, real155.abs, { [n]: real155.abs[n].replace(a, b) }) });
+  const live155 = Object.keys(real155.abs).find((n) => !n.endsWith('.ja.html') && real155.abs[n].includes('<h2>Badge</h2>'));
+  const B155 = [
+    ['a step of the page renamed', w155('srcEn', '## Step 5. A moderator reads the submission', '## Step 5. An editor reads the submission')],
+    ['a step added to the page', w155('srcJa', '## 手順 6. 判断', '## 手順 6. 待つ\n\n## 手順 7. 判断')],
+    ['the loop moved to another step', w155('en', '<g data-loop="4">', '<g data-loop="3">')],
+    ['the days to answer changed on the page', w155('srcEn', 'within 30 days of the decision', 'within 60 days of the decision')],
+    ['an item after listing dropped from the drawing', w155('ja', /<g data-after="4">[\s\S]*?<\/g>/, '')],
+    ['a section added to a record page', abs155(live155, '<h2>Badge</h2>', '<h2>Badge</h2><h2>Reviews</h2>')],
+    ['two sections swapped on a record page', abs155(live155, /<h2([^>]*)>Cite<\/h2>([\s\S]*?)<h2([^>]*)>Versions<\/h2>/, '<h2$1>Versions</h2>$2<h2$3>Cite</h2>')],
+    ['a dashed section drawn whole', w155('en', '<rect class="sec some"', '<rect class="sec"')],
+    ['the caption of the flow miscounting', w155('ja', /この頁の \d+ 個の手順/, 'この頁の 5 個の手順')],
+    ['the anatomy without its caption', w155('en', /<p class="cap" id="anatomy-c">[^<]+<\/p>/, '')],
+    ['the flow without its title', w155('ja', /(data-drawing="flow">)<title>[^<]+<\/title>/, '$1')],
+    ['a colour of their own', w155('css', '.flow .ok{stroke:var(--accent);', '.flow .ok{stroke:#3366cc;')],
+    ['the shadow kept in print', w155('css', '@media print{.flow{filter:none}', '@media print{')],
+    ['the changelog without the check', w155('changelog', 'A new check (155)', 'A check')],
+  ];
+  const missed155 = B155.filter(([, b]) => problems155(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B155.length + ' ways (' + B155.map(([k]) => k).join(', ') + ') fails', missed155.length === 0, missed155.join(' / '));
+  ok('the changelog gives the ' + B155.length + ' break tests of this check', real155.changelog.includes('fails in each of ' + B155.length + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
