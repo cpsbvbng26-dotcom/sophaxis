@@ -1,6 +1,6 @@
 # Glossary
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-01.
 
 Japanese: [用語集（日本語訳）](./glossary.ja.md). It is a translation; where the two differ, the English text applies.
 

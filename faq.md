@@ -1,6 +1,6 @@
 # Frequently asked questions
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 Japanese: [よくある質問（日本語訳）](./faq.ja.md). It is a translation; where the two differ, the English text applies.
 

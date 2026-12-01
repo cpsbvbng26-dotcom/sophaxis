@@ -1,10 +1,10 @@
 # 紹介する人のために（日本語訳）
 
-最終更新：2026-11-26。
+最終更新：2026-12-01。
 
 これは英語の [For anyone introducing Sophaxis](./press.md) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis を紹介する人のためのものです。一文、一段落、事実、そして Sophaxis でないものを書いています。
+この頁は、Sophaxis を紹介する人のためのものです。一文と一段落の紹介、事実の一覧、そして Sophaxis でないものを用意しました。
 
 ## 一言で
 
@@ -40,7 +40,7 @@ Sophaxis そのものを、サービスまたはソフトウェアとして引�
 
 `Nemoto, T. (2026). Sophaxis: an overlay preprint server for philosophy and mathematics [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24033371`
 
-プロジェクトには OSF の頁もあり、その DOI は [10.17605/OSF.IO/MQ7ZA](https://doi.org/10.17605/OSF.IO/MQ7ZA) です。サイトで使う語は[用語集](./glossary.ja.md)で定め、Sophaxis がほかの場とどう違うかは[別の頁](./compare.ja.md)にあります。
+プロジェクトには OSF の頁もあり、その DOI は [10.17605/OSF.IO/MQ7ZA](https://doi.org/10.17605/OSF.IO/MQ7ZA) です。サイトで使う語は[用語集](./glossary.ja.md)で定めています。ほかの場との違いは、[別の頁](./compare.ja.md)にまとめました。
 
 ## 名前とロゴ
 
@@ -50,5 +50,5 @@ Sophaxis そのものを、サービスまたはソフトウェアとして引�
 
 ## 連絡先
 
-質問は、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールか、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) で受けます。
+質問は、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールか、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) で受け付けています。
 お知らせは、[お知らせ](https://sophaxis.vercel.app/news.html)の頁（英語）と、X の [@SophaxisX](https://x.com/SophaxisX) にあります。

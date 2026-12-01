@@ -158,7 +158,7 @@ th{font:600 var(--t2)/1.45 var(--sans);letter-spacing:.02em;color:var(--muted)}t
 <p>ユーザー名は、GitHub のプロフィールのアドレス <code>https://github.com/&lt;your username&gt;</code> の最後の部分です。サインインしたあとは、右上の自分の画像の下のメニューにも出ます。</p>
 <h2 id="手順-2-orcid-の記録を-github-にリンクする">手順 2. ORCID の記録を GitHub にリンクする</h2>
 <ol><li><a href="https://orcid.org">orcid.org</a> でサインインすると、ORCID の記録が開きます。ORCID iD は、名前の下にある 16 桁の番号です。</li><li>「Websites &amp; social links」の節を探し、その編集のボタン（鉛筆）を押します。</li><li>「Add link」を選びます。GitHub のような題と、アドレス <code>https://github.com/&lt;your username&gt;</code> を書きます。</li><li>公開の範囲を「Everyone」にして、保存します。</li></ol>
-<p>Sophaxis は、こうして、投稿を開いた人が作品の著者であることを確かめます。Sophaxis が ORCID の記録から読むのは、名前・リンク・業績だけです。ORCID にメールアドレスや国を問い合わせることはありません。</p>
+<p>このリンクがあるので、Sophaxis は、投稿を開いた人が作品の著者だと確かめられます。Sophaxis が ORCID の記録から読むのは、名前・リンク・業績だけです。ORCID にメールアドレスや国を問い合わせることはありません。</p>
 <h2 id="手順-3-投稿の-issue-を開く">手順 3. 投稿の issue を開く</h2>
 <ol><li><a href="https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=submission.yml">投稿の様式</a>を開きます。GitHub がサインインを求めたら、サインインします。そのあと様式が開きます。同じ様式の<a href="https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new?template=submission-ja.yml">日本語版</a>もあります。</li><li>題の「[Submission]」のあとに、作品の題のような短い言葉を足します。</li><li>DOI、ORCID iD、分野（合えば下位の分野も）、生成モデルについての申告と、2026-11-24 からは研究資金・利益相反・研究倫理についての申告を書き、確認の欄に印を付けます。平易な要約と二つ目の言語の要旨は任意です。</li><li>様式のいちばん下のボタンを押して、issue を作ります。</li></ol>
 <p>題・著者・要旨・ライセンスは、DOI のメタデータから取ります。手で打ち込むことはありません。</p>
@@ -168,8 +168,8 @@ th{font:600 var(--t2)/1.45 var(--sans);letter-spacing:.02em;color:var(--muted)}t
 <p>確認が通らなかった場合は、コメントがその理由を書きます。ORCID の記録のリンクのような原因を直してから、issue を編集します。すると、確認がもう一度走ります。issue を編集するには、最初の投稿の右上のメニュー（⋯）を開き、「Edit」を選び、要るところを変えて保存します。何も変えない編集では、確認は走りません。</p>
 <p>預け先が Sophaxis に PDF の取得を許さない場合は、預けた PDF を issue に添付するよう、コメントが求めます。Zenodo 以外のすべての預け先がこれに当たります。2026-12-07 から新しい作品を受け付ける SSRN・arXiv・Jxiv も、これに当たります。添付は任意で、ファイルは 20 MB までです。添付するには、ファイルを issue のいちばん下のコメントの欄に引き入れ、そのリンクが出るのを待ってから、コメントを投稿します。</p>
 <p>投稿が確かめられた場合、コメントは、預け先にある DOI のメタデータについての助言を添えることもあります。たとえば、要旨、ライセンス、キーワードが欠けていることです。助言は <a href="https://github.com/cpsbvbng26-dotcom/deposit-check">deposit-check</a> から来ます。掲載を決めるものではありません。検索エンジンや索引は、PDF ではなくこのメタデータを読みます。多くの預け先では、新しい版を作らずにそれを直せます。</p>
-<p>確認を通っても、受理ではありません。</p>
-<p>GitHub と ORCID のボタンの名は、変わることがあります。手順は変わりません。</p>
+<p>確認を通っただけでは、まだ受理ではありません。</p>
+<p>GitHub や ORCID のボタンの名は変わることがありますが、手順そのものは同じです。</p>
 <h2 id="手順-5-モデレーターが投稿を読む">手順 5. モデレーターが投稿を読む</h2>
 <p>モデレーターは、確かめられた投稿を、<a href="./policies/moderation.ja.html">モデレーションの規程</a>に照らして読みます。見るのは、対象の分野、学術論文の形、生成モデルについての申告、そしてスパム・嫌がらせ・第三者の個人データが無いことです。モデレーションは査読ではありません。証明・論証・データは確かめません。</p>
 <p>目安として、判断は投稿の当日に出ることもありますが、数週間から数か月かかることもあります。判断は issue に書きます。</p>

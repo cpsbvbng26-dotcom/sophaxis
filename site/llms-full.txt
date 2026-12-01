@@ -2114,7 +2114,7 @@ Source: https://sophaxis.vercel.app/faq.html
 
 # Frequently asked questions
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-01.
 
 Japanese: [よくある質問（日本語訳）](https://sophaxis.vercel.app/faq.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2924,7 +2924,7 @@ Source: https://sophaxis.vercel.app/advisory.html
 
 # Advisory board: a call
 
-Last updated: 2026-11-12.
+Last updated: 2026-12-01.
 
 Japanese: [諮問委員の募集（日本語訳）](https://sophaxis.vercel.app/advisory.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -3056,7 +3056,7 @@ Source: https://sophaxis.vercel.app/press.html
 
 # For anyone introducing Sophaxis
 
-Last updated: 2026-11-26.
+Last updated: 2026-12-01.
 
 Japanese: [紹介する人のために（日本語訳）](https://sophaxis.vercel.app/press.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -3303,7 +3303,7 @@ Source: https://sophaxis.vercel.app/glossary.html
 
 # Glossary
 
-Last updated: 2026-11-23.
+Last updated: 2026-12-01.
 
 Japanese: [用語集（日本語訳）](https://sophaxis.vercel.app/glossary.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -5254,7 +5254,7 @@ Sophaxis が新しく載せるのは、次のリポジトリのどれかに DOI 
 
 <!-- repositories -->
 
-選ぶ前に、次の点について、それぞれのリポジトリの頁を読みます。Sophaxis はそれらを比べません。それぞれの頁が決めることです。
+選ぶ前に、次の点をそれぞれのリポジトリの頁で読んでおきます。Sophaxis はリポジトリどうしを比べません。どの点も、拠りどころはそれぞれの頁です。
 
 - 著者や読者から、何か料金を取るか。
 - 公開の前に審査があるか。あるなら、どれくらいかかるか。
@@ -5265,7 +5265,7 @@ Sophaxis が新しく載せるのは、次のリポジトリのどれかに DOI 
 
 - PDF を上げ、題・ORCID iD 付きの全著者・要旨・キーワード・ライセンスを入れます。
 - 記録が出たら、名前・ライセンス・DOI を確かめます。
-- 預けたものは残り続けます。直すときは新しい版を足し、消そうとはしません。
+- 預けたものは、ずっと残ります。直したいときは、消そうとせずに新しい版を足します。
 
 ## 預けたあと
 
@@ -5281,16 +5281,16 @@ Source: https://sophaxis.vercel.app/libraries.ja.html
 
 # 図書館の方へ（日本語訳）
 
-最終更新：2026-11-11。
+最終更新：2026-12-01。
 
 これは英語の [For libraries](https://sophaxis.vercel.app/libraries.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、哲学と数学の研究者が作品を見つけ、共有するのを手伝う図書館の方のためのものです。
+この頁は、哲学と数学の研究者が作品を探したり共有したりするのを、手伝っている図書館の方に向けたものです。
 
 ## Sophaxis とは
 
 Sophaxis は、哲学・数学・論理学・数理哲学・科学哲学のための、無料のオーバーレイ型プレプリントサーバーです。
-自らは原稿を持ちません。記録の一件ごとに、開かれたリポジトリに DOI 付きで預けられ、モデレーションを経たプレプリントへつなぎ、ライセンスが許すときは、手を加えない PDF の写しを置きます。
+Sophaxis 自身は原稿を持ちません。記録はどれも、開かれたリポジトリに DOI 付きで預けられ、モデレーションを経た一篇のプレプリントにつながっています。ライセンスが許すときは、手を加えない PDF の写しも置いています。
 受理はモデレーションであり、査読ではありません。著者からも読者からも料金を取りません。
 
 ## 読者に案内する
@@ -5309,7 +5309,7 @@ Sophaxis は、哲学・数学・論理学・数理哲学・科学哲学のた�
 
 - [はじめてのプレプリント](https://sophaxis.vercel.app/first.ja.html)は、プレプリントを公開したことのない人のための頁です。
 - [確かめること](https://sophaxis.vercel.app/checklist.ja.html)は、投稿に要るものをまとめています。
-- [一枚でわかる Sophaxis](https://sophaxis.vercel.app/leaflet.ja.html)は、掲示板に貼るために印刷できます。
+- [一枚でわかる Sophaxis](https://sophaxis.vercel.app/leaflet.ja.html)は、印刷して掲示板に貼ることができます。
 
 ## Sophaxis でないもの
 
@@ -5593,7 +5593,7 @@ GitHub のアカウントが無い場合は、[github.com/signup](https://github
 3. 「Add link」を選びます。GitHub のような題と、アドレス `https://github.com/<your username>` を書きます。
 4. 公開の範囲を「Everyone」にして、保存します。
 
-Sophaxis は、こうして、投稿を開いた人が作品の著者であることを確かめます。
+このリンクがあるので、Sophaxis は、投稿を開いた人が作品の著者だと確かめられます。
 Sophaxis が ORCID の記録から読むのは、名前・リンク・業績だけです。ORCID にメールアドレスや国を問い合わせることはありません。
 
 ## 手順 3. 投稿の issue を開く
@@ -5628,9 +5628,9 @@ issue を編集するには、最初の投稿の右上のメニュー（⋯）�
 助言は [deposit-check](https://github.com/cpsbvbng26-dotcom/deposit-check) から来ます。掲載を決めるものではありません。
 検索エンジンや索引は、PDF ではなくこのメタデータを読みます。多くの預け先では、新しい版を作らずにそれを直せます。
 
-確認を通っても、受理ではありません。
+確認を通っただけでは、まだ受理ではありません。
 
-GitHub と ORCID のボタンの名は、変わることがあります。手順は変わりません。
+GitHub や ORCID のボタンの名は変わることがありますが、手順そのものは同じです。
 
 ## 手順 5. モデレーターが投稿を読む
 
@@ -5669,7 +5669,7 @@ Source: https://sophaxis.vercel.app/faq.ja.html
 
 # よくある質問（日本語訳）
 
-最終更新：2026-11-30。
+最終更新：2026-12-01。
 
 これは英語の [Frequently asked questions](https://sophaxis.vercel.app/faq.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -5727,7 +5727,7 @@ Sophaxis は個人で運営しているため、参加のハードルを極端�
 ## なぜ GitHub なのですか？
 
 投稿は GitHub の issue です。
-こうすると、すべての段階が公開されます。自動の確認も、issue を開いたアカウントが著者のものであることを確かめられます。
+issue にすれば、すべての段階が公開の場で進みます。それに、issue を開いたアカウントが著者のものかどうかを、自動の確認が確かめられます。
 Sophaxis は、自前のアカウントもパスワードも持ちません。
 
 ## Sophaxis は GitHub や ORCID とつながっていますか？
@@ -6465,24 +6465,24 @@ Source: https://sophaxis.vercel.app/advisory.ja.html
 
 # 諮問委員の募集（日本語訳）
 
-最終更新：2026-11-12。
+最終更新：2026-12-01。
 
 これは英語の [Advisory board: a call](https://sophaxis.vercel.app/advisory.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis の諮問委員の募集です。委員がすること、加われる人、加わり方を書いています。
+この頁は、Sophaxis の諮問委員を募るためのものです。委員に頼みたいこと、加われる人、加わり方の順に書いています。
 
 ## なぜ
 
 Sophaxis には、編集委員会も諮問機関もありません。[透明性の自己評価](https://sophaxis.vercel.app/transparency.ja.html)は、これを「満たさない」としています。
 2026-11-10 から、運営者は、諮問委員会を作るため研究者を募っています。
-だれかが引き受け、[運営者と連絡先](https://sophaxis.vercel.app/contact.ja.html)の頁に名が載るまでは、委員会はありません。
+引き受けてくれる人が現れ、[運営者と連絡先](https://sophaxis.vercel.app/contact.ja.html)の頁に名が載るまで、委員会はまだありません。
 
 ## 諮問委員がすること
 
 - 規程の変更の案を告知の前に読み、その公開の issue かメールで意見を述べます。
 - 運営者が求めたときに、分野の範囲や判断の難しい件について助言します。
 - どの投稿についても判断しません。モデレーターは、[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)が定めるとおり、別に招きます。
-- 自分の立場だけで話します。Sophaxis に助言することは、載っている作品の質について何も言わず、委員の所属機関が関わるものでもありません。
+- 話すのは、委員自身としてだけです。Sophaxis に助言することは、載っている作品の質について何も言わず、委員の所属機関が関わるものでもありません。
 
 決めるのは運営者で、サイトと記録の責任も運営者が負います。
 
@@ -6493,7 +6493,7 @@ Sophaxis には、編集委員会も諮問機関もありません。[透明性�
 - [投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)の表にある、Sophaxis を提供しない国と地域に住んでおらず、滞在もしていない人。
 
 諮問委員に報酬はなく、委員が払うものもありません。
-委員はいつでも、そう言えば辞められます。そのときは名が連絡先の頁から外れ、辞めた日が残ります。
+委員は、申し出ればいつでも辞められます。そのときは名が連絡先の頁から外れ、辞めた日が残ります。
 
 ## 加わり方
 
@@ -6597,11 +6597,11 @@ Source: https://sophaxis.vercel.app/press.ja.html
 
 # 紹介する人のために（日本語訳）
 
-最終更新：2026-11-26。
+最終更新：2026-12-01。
 
 これは英語の [For anyone introducing Sophaxis](https://sophaxis.vercel.app/press.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
-この頁は、Sophaxis を紹介する人のためのものです。一文、一段落、事実、そして Sophaxis でないものを書いています。
+この頁は、Sophaxis を紹介する人のためのものです。一文と一段落の紹介、事実の一覧、そして Sophaxis でないものを用意しました。
 
 ## 一言で
 
@@ -6637,7 +6637,7 @@ Sophaxis そのものを、サービスまたはソフトウェアとして引�
 
 `Nemoto, T. (2026). Sophaxis: an overlay preprint server for philosophy and mathematics [Computer software]. Zenodo. https://doi.org/10.5281/zenodo.24033371`
 
-プロジェクトには OSF の頁もあり、その DOI は [10.17605/OSF.IO/MQ7ZA](https://doi.org/10.17605/OSF.IO/MQ7ZA) です。サイトで使う語は[用語集](https://sophaxis.vercel.app/glossary.ja.html)で定め、Sophaxis がほかの場とどう違うかは[別の頁](https://sophaxis.vercel.app/compare.ja.html)にあります。
+プロジェクトには OSF の頁もあり、その DOI は [10.17605/OSF.IO/MQ7ZA](https://doi.org/10.17605/OSF.IO/MQ7ZA) です。サイトで使う語は[用語集](https://sophaxis.vercel.app/glossary.ja.html)で定めています。ほかの場との違いは、[別の頁](https://sophaxis.vercel.app/compare.ja.html)にまとめました。
 
 ## 名前とロゴ
 
@@ -6647,7 +6647,7 @@ Sophaxis そのものを、サービスまたはソフトウェアとして引�
 
 ## 連絡先
 
-質問は、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールか、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) で受けます。
+質問は、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへのメールか、[公開の issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues/new) で受け付けています。
 お知らせは、[お知らせ](https://sophaxis.vercel.app/news.html)の頁（英語）と、X の [@SophaxisX](https://x.com/SophaxisX) にあります。
 
 ---
@@ -6844,7 +6844,7 @@ Source: https://sophaxis.vercel.app/glossary.ja.html
 
 # 用語集（日本語訳）
 
-最終更新：2026-11-23。
+最終更新：2026-12-01。
 
 これは英語の [Glossary](https://sophaxis.vercel.app/glossary.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6867,7 +6867,7 @@ Source: https://sophaxis.vercel.app/glossary.ja.html
 - 版（はん）：作品をリポジトリに預けるたびの、それぞれの DOI と日付。記録に並びます。
 - PDF の写し（うつし）：預けられた PDF を手を加えずに写したもの。リポジトリが許すときに Sophaxis に置き、検索エンジンが全文を読めるようにします。
 - 分野と集め（あつめ）：分野は、作品を載せる五つの領域の一つです。集めは、モデレーターが選んだ主題ごとの記録のまとまりで、質については何も言いません。
-- 申告（しんこく）：著者が様式に書くもの。生成モデルについての申告と、2026-11-24 からは研究資金・利益相反・研究倫理についての申告です。Sophaxis は示し、確かめはしません。
+- 申告（しんこく）：著者が様式に書くもの。生成モデルについての申告と、2026-11-24 からは研究資金・利益相反・研究倫理についての申告です。Sophaxis は申告を記録に示しますが、中身は確かめません。
 - 通知：Crossref が DOI に記録する撤回・取り下げ・削除・懸念表明・訂正。記録は、その DOI の通知を示します。ここでの撤回と取り下げは学術誌の側のもので、下の「撤回」とは別です。
 - 訂正の注記（ていせいのちゅうき）：記録に誤りが見つかったときに足す、日付付きの注記。
 - 撤回（てっかい）：著者が、載っている作品をもう載せないよう求めること。引用が切れないよう、記録は注記とともに残ります。[撤回の規程](https://sophaxis.vercel.app/policies/withdrawal.ja.html)を見てください。
@@ -7026,7 +7026,7 @@ Source: https://sophaxis.vercel.app/construction.ja.html
 ## ロゴ
 
 ロゴは、角を丸めた 48 の正方形です。7 だけ内側に枠があり、枠の中に、太さ 4 の棒五本で S を組んであります。棒は 4 の格子に乗っています。
-長方形だけを使います。書体も画像も、他の人の形も使いません。
+使うのは長方形だけで、書体も画像も、ほかの人が描いた形も使っていません。
 ロゴのファイル [favicon.svg](https://sophaxis.vercel.app/favicon.svg) は、2026-10-30 に手で描いたものです。下の図は数から描き直したもので、二つが違えば検査が落ちます。
 
 <!-- construction -->
@@ -7053,7 +7053,7 @@ Source: https://sophaxis.vercel.app/construction.ja.html
 入力欄、いま示している分野の札、撤回した記録の背、カードの穴は、くぼみです。
 影の色は、表示ごとに一色です。暗い表示では影が見えにくいので、面の上の縁の細い明かりと、地より明るいカードの色で高さを示します。
 書架の背は、左の縁を明るく、右の縁を暗くしています。明暗は縁から 4px までで、文字の無いところに収まります。
-どれも動きません。ポインターやフォーカスの当たったものは影だけで浮きます。スタイルに、変形もアニメーションも遷移もありません。
+どれも動きません。ポインターやフォーカスが当たったものも、影が変わって浮き上がるだけです。スタイルには、変形もアニメーションも遷移もありません。
 グラデーションは、背景の色とカードの色のあいだだけです。検査は、すべての文字の色のコントラストを、この二色の上で測っています。
 本文の一行は 36em までです。日本語で 36 字です。
 印刷では、影もグラデーションも外します。
