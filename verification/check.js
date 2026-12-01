@@ -11207,6 +11207,31 @@ console.log('\n154. The reading room (2026-12-01): one layer of type and order i
   ok('the changelog gives the ' + B154.length + ' break tests of this check', String(real154.md['CHANGELOG.md']).includes('fails in each of ' + B154.length + ' ways it is broken on purpose.'));
 }
 
+console.log('\n155. The same name (2026-12-01): every page says in its footer, in English as the rest of the footer, that the Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547 and is unrelated to anyone else of the same name, with the iD linked to the ORCID record, once');
+{
+  const SENT155 = 'The Takuya Nemoto of this site is the holder of ORCID 0009-0000-1406-0547, and is unrelated to anyone else of the same name.';
+  const A155 = '<a href="https://orcid.org/0009-0000-1406-0547">ORCID 0009-0000-1406-0547</a>';
+  const files155 = fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).map(String).filter((f) => f.endsWith('.html'));
+  const problems155 = (pages) => Object.entries(pages).filter(([, h]) => {
+    const foot = (/<footer[\s\S]*?<\/footer>/.exec(h) || [''])[0];
+    const ps = [...foot.matchAll(/<p class="same-name">([\s\S]*?)<\/p>/g)].map((m) => m[1]);
+    return ps.length !== 1 || ps[0].replace(/<[^>]+>/g, '') !== SENT155 || !ps[0].includes(A155) || h.split('class="same-name"').length !== 2;
+  }).map(([f]) => f);
+  const pages155 = Object.fromEntries(files155.map((f) => [f, read(path.join(ROOT, 'site', f))]));
+  const bad155 = problems155(pages155);
+  ok('every page of ' + files155.length + ' says in its footer which Takuya Nemoto runs the site, with the ORCID record linked, once', files155.length > 0 && bad155.length === 0, bad155.slice(0, 5).join(', '));
+  const one155 = files155.find((f) => f === 'index.ja.html') || files155[0];
+  const brk155 = (fn) => problems155(Object.assign({}, pages155, { [one155]: fn(pages155[one155]) })).length > 0;
+  const B155 = [
+    ['the sentence dropped from a page', (h) => h.replace(/<p class="same-name">[\s\S]*?<\/p>\n/, '')],
+    ['a word changed', (h) => h.replace('unrelated to anyone else', 'unrelated to anyone')],
+    ['the iD not linked', (h) => h.replace(A155, 'ORCID 0009-0000-1406-0547')],
+    ['the sentence given twice', (h) => h.replace('</footer>', '<p class="same-name">' + SENT155 + '</p></footer>')],
+  ];
+  const missed155 = B155.filter(([, fn]) => !brk155(fn)).map(([k]) => k);
+  ok('break on purpose: each of ' + B155.length + ' ways (' + B155.map(([k]) => k).join(', ') + ') fails', missed155.length === 0, missed155.join(' / '));
+}
+
 console.log('\n' + '-'.repeat(60));
 if (fails.length) {
   console.log(pass + ' passed, ' + fails.length + ' failed.');
