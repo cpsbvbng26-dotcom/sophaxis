@@ -1,6 +1,6 @@
 # Advisory board: a call
 
-Last updated: 2026-11-12.
+Last updated: 2026-12-01.
 
 Japanese: [諮問委員の募集（日本語訳）](./advisory.ja.md). It is a translation; where the two differ, the English text applies.
 
