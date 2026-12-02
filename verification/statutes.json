@@ -847,6 +847,123 @@
       "article": "3",
       "sha256": "b33c20e112f271cc652f5e249dfc179b3aa18a8cb6fb80e84f63918be33a37fa",
       "title": "消費者契約法"
+    },
+    {
+      "law": "docs/organisation-form.md: 任意団体（権利能力のない社団）",
+      "name": "Civil Code",
+      "label": "Article 33",
+      "law_id": "129AC0000000089",
+      "article": "33",
+      "title": "民法",
+      "sha256": "c0d50d0ec15ad72626de63e0878f1a2cd2f69f44c945a67c00a8dd881a014edd"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員が加わったときに掛かる法令",
+      "name": "Code of Civil Procedure",
+      "label": "Article 29",
+      "law_id": "408AC0000000109",
+      "article": "29",
+      "title": "民事訴訟法",
+      "sha256": "006ff1f2641c38fc2f7d72ce4e4f75a52f4678b0825a5b672823e011831439ce"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員が加わったときに掛かる法令",
+      "name": "Corporation Tax Act",
+      "label": "Article 3",
+      "law_id": "340AC0000000034",
+      "article": "3",
+      "title": "法人税法",
+      "sha256": "e39cccc803ce1b261ffd5b96cd32d60a573ce9e81320cc86e77bf2aa773aa219"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員が加わったときに掛かる法令",
+      "name": "Corporation Tax Act",
+      "label": "Article 4",
+      "law_id": "340AC0000000034",
+      "article": "4",
+      "title": "法人税法",
+      "sha256": "bea025c6bf3f8d593ac37db5d5e9fa519256e0bf95f5bb5a8c9442d61880c2b6"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員が加わったときに掛かる法令",
+      "name": "Local Tax Act",
+      "label": "Article 24",
+      "law_id": "325AC0000000226",
+      "article": "24",
+      "title": "地方税法",
+      "sha256": "8e595f844f450b6308ebd285c02bbb25e972770724be95c21ab5673a942b835c"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員が加わったときに掛かる法令",
+      "name": "Local Tax Act",
+      "label": "Article 294",
+      "law_id": "325AC0000000226",
+      "article": "294",
+      "title": "地方税法",
+      "sha256": "fe8877b50b82bb70dd15376bb3f1338fe007be1283b56758f7bcb452ba7491e6"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人の名を守る法令",
+      "name": "General Incorporated Associations Act",
+      "label": "Article 6",
+      "law_id": "418AC0000000048",
+      "article": "6",
+      "title": "一般社団法人及び一般財団法人に関する法律",
+      "sha256": "3440bd1266a0fe862416661e245f78fbd96d8169a937c8308bd3754cf82722fa"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人になる道",
+      "name": "General Incorporated Associations Act",
+      "label": "Article 10",
+      "law_id": "418AC0000000048",
+      "article": "10",
+      "title": "一般社団法人及び一般財団法人に関する法律",
+      "sha256": "29654dd5c1057a85cf1f1e4d5284dbb51b1b160bc20b2b7d33e1ac87b6d8c925"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人になる道",
+      "name": "General Incorporated Associations Act",
+      "label": "Article 22",
+      "law_id": "418AC0000000048",
+      "article": "22",
+      "title": "一般社団法人及び一般財団法人に関する法律",
+      "sha256": "d9a6d8101ddbf9c94ca0d1eb1886c172d6da1864eff12cc0197b7294992cbb4a"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人の名を守る法令",
+      "name": "NPO Act",
+      "label": "Article 4",
+      "law_id": "410AC1000000007",
+      "article": "4",
+      "title": "特定非営利活動促進法",
+      "sha256": "8be750f0406dd0a430b7b7fe0a37e06294206a4a7f95048aa7f4a9132e009731"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人になる道",
+      "name": "NPO Act",
+      "label": "Article 12",
+      "law_id": "410AC1000000007",
+      "article": "12",
+      "title": "特定非営利活動促進法",
+      "sha256": "86c23738221a78f0721b87c090a526e69ca8a9a505b3dfc022376f0aafe161ce"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人の名を守る法令",
+      "name": "Public Interest Corporations Act",
+      "label": "Article 9",
+      "law_id": "418AC0000000049",
+      "article": "9",
+      "title": "公益社団法人及び公益財団法人の認定等に関する法律",
+      "sha256": "f5fd3b2ae8084d1d7ca3b89cf73512e53d91d15ec19daf2491efc49f21436ebb"
+    },
+    {
+      "law": "docs/organisation-form.md: 法人の名を守る法令",
+      "name": "Companies Act",
+      "label": "Article 7",
+      "law_id": "417AC0000000086",
+      "article": "7",
+      "title": "会社法",
+      "sha256": "790f7fb6d4c96ec768612359bca091cbcbe5d1239f2243b467b4d09595aac5b3"
     }
   ],
   "policies": [

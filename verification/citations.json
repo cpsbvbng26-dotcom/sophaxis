@@ -29,7 +29,8 @@
       "policies/withdrawal.ja.md",
       "disclaimer.ja.md",
       "contact.ja.md",
-      "docs/legal-audit-2026-11-12.md"
+      "docs/legal-audit-2026-11-12.md",
+      "docs/organisation-form.md"
     ],
     "json": [
       "verification/duties.json",
@@ -924,6 +925,60 @@
         "ガーナ"
       ],
       "source": "gh-dpa"
+    },
+    "Corporation Tax Act": {
+      "en": [
+        "Corporation Tax Act"
+      ],
+      "ja": [
+        "法人税法"
+      ],
+      "egov": "340AC0000000034"
+    },
+    "Local Tax Act": {
+      "en": [
+        "Local Tax Act"
+      ],
+      "ja": [
+        "地方税法"
+      ],
+      "egov": "325AC0000000226"
+    },
+    "General Incorporated Associations Act": {
+      "en": [
+        "Act on General Incorporated Associations and General Incorporated Foundations"
+      ],
+      "ja": [
+        "一般社団法人及び一般財団法人に関する法律"
+      ],
+      "egov": "418AC0000000048"
+    },
+    "Public Interest Corporations Act": {
+      "en": [
+        "Act on Authorization of Public Interest Incorporated Associations and Public Interest Incorporated Foundations"
+      ],
+      "ja": [
+        "公益社団法人及び公益財団法人の認定等に関する法律"
+      ],
+      "egov": "418AC0000000049"
+    },
+    "NPO Act": {
+      "en": [
+        "Act on Promotion of Specified Non-profit Activities"
+      ],
+      "ja": [
+        "特定非営利活動促進法"
+      ],
+      "egov": "410AC1000000007"
+    },
+    "Companies Act": {
+      "en": [
+        "Companies Act"
+      ],
+      "ja": [
+        "会社法"
+      ],
+      "egov": "417AC0000000086"
     }
   },
   "fetchAlso": {
