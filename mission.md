@@ -1,6 +1,6 @@
 # Statement of Purpose
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.
 
 Japanese: [運営理念・声明（日本語訳）](./mission.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -77,6 +77,8 @@ By doing so, the operator aims to widen the opportunities to reach scholarly wor
 1. At present, Sophaxis is run by one individual in Japan. At present, it is not run by a company, a university, a publisher or any other legal entity or organisation ([Operator and contact](./contact.md)).
 2. At present, Sophaxis is not a project of any university or other institution. At present, it has no affiliation with any society, institution or sponsor ([Transparency](./transparency.md)). At present, no institution sponsors or endorses it.
 3. That Sophaxis appears in an index or a directory does not mean that it is affiliated with the body that runs the index or the directory, and it is not an endorsement by that body.
+4. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations. The name does not mean that Sophaxis has members other than the operator ([what the law says, in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)).
+5. The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.
 
 ## Article 12 (Continuity and closure)
 
