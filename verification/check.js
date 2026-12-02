@@ -2830,11 +2830,11 @@ console.log('\n64. The statutes and GitHub terms the legal review relies on are 
     for (const n of nums) if (!mine.some((e) => e.article === n)) gaps.push(h + ': Article ' + n.replace('_', '-') + ' not watched');
   }
   ok('every Japanese law of docs/legal-review.md, and every article its heading names, is watched (' + S.statutes.length + ' articles)', gaps.length === 0, gaps.join(' / '));
-  // An article that no law of the review names, but a section of a policy or of the page on the design (design.md) cites, names that section as "<file>: <heading>";
+  // An article that no law of the review names, but a section of a policy or of the page on the design (design.md) or the record of the form of Sophaxis (docs/organisation-form.md, 2026-12-03) cites, names that section as "<file>: <heading>";
   // the section's line <!-- text: ... --> must quote that very article.
   const REG = JSON.parse(read(at('verification/citations.json')));
   const inSection = (e) => {
-    const m = /^(policies\/[a-z]+\.md|design\.md): (.+)$/.exec(e.law || '');
+    const m = /^(policies\/[a-z]+\.md|design\.md|docs\/organisation-form\.md): (.+)$/.exec(e.law || '');
     if (!m || !fs.existsSync(at(m[1]))) return false;
     const md = read(at(m[1]));
     const i = md.indexOf('\n## ' + m[2] + '\n');
@@ -3272,16 +3272,16 @@ console.log('\n69. The laws of other countries, read at their sources; the rule 
     read(path.join(ROOT, 'policies', 'takedown.md')).includes('The limitation of liability in 17 U.S.C. 512(c) applies only to a service provider that has designated an agent') && read(path.join(ROOT, 'policies', 'takedown.md')).includes('so it does not rely on that limitation') && read(path.join(ROOT, 'policies', 'privacy.md')).includes('Federal Data Protection and Information Commissioner'));
 }
 
-console.log('\n70. A possible domain and NGO at 1,000 listed works: a possibility only, with no money asked and nothing decided');
+console.log('\n70. A possible domain at 1,000 listed works: a possibility only, with no money asked and nothing decided');
 {
   const rd = read(path.join(ROOT, 'README.md'));
   const n = loadPapers(path.join(ROOT, 'data', 'papers')).papers.filter((p) => p.status !== 'removed').length;
-  ok('the README says, in both languages, that a domain and an international NGO may be considered at 1,000 listed works, after preparation',
-    rd.includes('If the number of listed works reaches 1,000, the operator may, after preparation, consider giving Sophaxis a domain of its own and running it through an international non-governmental organisation (NGO).')
-    && rd.includes('収録が 1,000 件に達したら、運営者は、準備を経て、Sophaxis に独自のドメインを取ることと、国際的な非政府組織（NGO）として運営することを検討する可能性があります。'));
-  ok('it says it is not a plan or a promise, that no such organisation exists, and that no money, donations or members are asked for',
-    rd.includes('This is a possibility, not a plan or a promise: nothing has been decided, no such organisation exists, and Sophaxis does not ask for or accept money, donations or members for it.')
-    && rd.includes('これは可能性であり、計画でも約束でもありません。まだ何も決まっておらず、そのための団体もありません。') && rd.includes('Sophaxis は、そのための資金・寄付・会員を求めず、受け取りません。'));
+  ok('the README says, in both languages, that a domain of its own may be considered at 1,000 listed works, after preparation',
+    rd.includes('If the number of listed works reaches 1,000, the operator may, after preparation, consider giving Sophaxis a domain of its own.')
+    && rd.includes('収録が 1,000 件に達したら、運営者は、準備を経て、Sophaxis に独自のドメインを取ることを検討する可能性があります。'));
+  ok('it says it is not a plan or a promise and that nothing has been decided, and that no money, donations or members are asked for',
+    rd.includes('This is a possibility, not a plan or a promise: nothing has been decided.') && rd.includes('It does not ask for or accept money, donations or members.')
+    && rd.includes('これは可能性であり、計画でも約束でもありません。まだ何も決まっていません。') && rd.includes('Sophaxis は、資金・寄付・会員を求めず、受け取りません。'));
   ok('any step is taken only within the law and announced before it takes effect', rd.includes('Any such step would be taken only within the law and announced on the top page before it takes effect.')
     && rd.includes('こうした変更は法令の範囲でだけ行い、効力が始まる前にトップの頁で告知します。'));
   ok('the number of listed works (' + n + ') is below 1,000, so the statement is still a condition, not a fact', n < 1000);
@@ -11310,6 +11310,74 @@ console.log('\n156. The two drawings of the process page (2026-12-01): the flow 
   const missed156 = B156.filter(([, b]) => problems156(b).length === 0).map(([k]) => k);
   ok('break on purpose: each of ' + B156.length + ' ways (' + B156.map(([k]) => k).join(', ') + ') fails', missed156.length === 0, missed156.join(' / '));
   ok('the changelog gives the ' + B156.length + ' break tests of this check', real156.changelog.includes('fails in each of ' + B156.length + ' ways it is broken on purpose.'));
+}
+
+console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04): an international NGO (an unincorporated association) run by one person, with no legal personality and no consultative status with the United Nations; the name is never given without these facts, nothing says it is registered with or recognised by the United Nations, the Representative is named in Article 11, and docs/organisation-form.md records what the law says');
+{
+  const { FORM_NOTE } = require('../build.js');
+  const walk157 = (d) => fs.readdirSync(path.join(ROOT, d), { withFileTypes: true }).flatMap((e) => (e.isDirectory() ? walk157(path.join(d, e.name)) : [path.join(d, e.name)]));
+  const served157 = walk157('site').filter((f) => /\.(html|xml|txt)$/.test(f));
+  const real157 = {
+    indexEn: read(path.join(ROOT, 'site', 'index.html')), indexJa: read(path.join(ROOT, 'site', 'index.ja.html')),
+    missionEn: read(path.join(ROOT, 'mission.md')), missionJa: read(path.join(ROOT, 'mission.ja.md')),
+    readme: read(path.join(ROOT, 'README.md')), news: read(path.join(ROOT, 'data', 'news.json')),
+    doc: read(path.join(ROOT, 'docs', 'organisation-form.md')), changelog: read(path.join(ROOT, 'CHANGELOG.md')),
+    served: Object.fromEntries(served157.map((f) => [f, read(path.join(ROOT, f))])),
+  };
+  const ART11_EN = 'The name does not mean that Sophaxis has members other than the operator';
+  const ART11_JA = 'この名乗りは、運営者のほかに構成員がいることを意味しません';
+  const REP_EN = 'The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.';
+  const REP_JA = '運営者は、Sophaxis の代表（Founder and Representative）です。この役職名は、学位でも資格でも、ほかの団体の地位でもありません。';
+  const DOC_JA = ['2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）です。', '法人格はありません。', '国際連合の協議資格は持っていません。',
+    '一方で、判例と国税庁の通達が定める「権利能力のない社団」の要件を、運営者一人の Sophaxis は満たしません。', '国際連合に登録された、または認められたとは書きません。'];
+  // Words that would claim a standing Sophaxis does not have.
+  const CLAIM = /(?<!no )consultative status|registered with the United Nations|recogni[sz]ed by the United Nations|UN[- ]registered|UN[- ]accredited|国連(?:に)?登録|国連認定|国際連合に登録|国際連合が認め|協議資格を持って(?:い|お)/;
+  const plain157 = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
+  const article = (t, head) => { const i = t.indexOf(head); if (i < 0) return ''; const j = t.indexOf('\n## ', i + head.length); return t.slice(i, j < 0 ? undefined : j); };
+  function problems157(x) {
+    const bad = [];
+    if (!plain157(x.indexEn).includes(FORM_NOTE[0])) bad.push('the English top page lacks the form');
+    if (!plain157(x.indexJa).includes(FORM_NOTE[1])) bad.push('the Japanese top page lacks the form');
+    const a11e = article(x.missionEn, '## Article 11 (Who runs Sophaxis)'), a11j = article(x.missionJa, '## 第 11 条（運営主体）');
+    if (!a11e.includes(FORM_NOTE[0]) || !a11e.includes(ART11_EN) || !a11e.includes(REP_EN)) bad.push('Article 11 (English) lacks the form, the members or the Representative');
+    if (!a11j.includes(FORM_NOTE[1]) || !a11j.includes(ART11_JA) || !a11j.includes(REP_JA)) bad.push('第 11 条 lacks the form, the members or the Representative');
+    if (!x.readme.includes(FORM_NOTE[0]) || !x.readme.includes(FORM_NOTE[1]) || !x.readme.includes('[docs/organisation-form.md](docs/organisation-form.md)')) bad.push('the README lacks the form or the record');
+    let news = [];
+    try { news = JSON.parse(x.news); } catch (e) { bad.push('data/news.json'); }
+    if (!news.some((n) => n.date === '2026-12-03' && (n.text || '').includes(FORM_NOTE[0]))) bad.push('the news does not announce the form on 2026-12-03, before 2026-12-04');
+    for (const s of DOC_JA) if (!x.doc.includes(s)) bad.push('the record lacks: ' + s.slice(0, 24));
+    // Every page served, and the README: the name only with its facts, nearby; and no claim of a standing with the United Nations.
+    const texts = Object.entries(x.served).map(([f, h]) => [f, plain157(h)]).concat([['README.md', x.readme]]);
+    for (const [f, t] of texts) {
+      for (const m of t.matchAll(/\bNGO\b/g)) {
+        const near = t.slice(Math.max(0, m.index - 300), m.index + 300);
+        if (!/one person|運営者一人/.test(near) || !/no legal personality|法人格はありません/.test(near)) { bad.push(f + ': the name without its facts'); break; }
+      }
+      if (CLAIM.test(t)) bad.push(f + ': a claim of a standing with the United Nations');
+    }
+    if (!/A new check \(157\)/.test(x.changelog)) bad.push('the changelog lacks the check');
+    return bad;
+  }
+  const now157 = problems157(real157);
+  ok('the top pages, Article 11 with the Representative, the README, the news of 2026-12-03 and the record in docs/organisation-form.md give the form; every page served (' + served157.length + ') gives the name only with its facts and claims no standing with the United Nations', now157.length === 0, now157.join(' / '));
+  const w157 = (k, a, b) => Object.assign({}, real157, { [k]: real157[k].replace(a, b) });
+  const page157 = (f, a, b) => Object.assign({}, real157, { served: Object.assign({}, real157.served, { [f]: real157.served[f].replace(a, b) }) });
+  const B157 = [
+    ['the English top page without "run by one person"', w157('indexEn', 'run by one person', 'run by its members')],
+    ['the Japanese top page without 法人格はありません', w157('indexJa', '法人格はありません。', '')],
+    ['Article 11 without the form', w157('missionEn', '4. ' + FORM_NOTE[0], '4. Sophaxis is an international NGO.')],
+    ['第 11 条 without the Representative', w157('missionJa', REP_JA, '')],
+    ['the README in Japanese without the form', w157('readme', FORM_NOTE[1], '')],
+    ['the news announcing on the day it takes effect', w157('news', '"date": "2026-12-03"', '"date": "2026-12-04"')],
+    ['the record saying the requirements are met', w157('doc', '運営者一人の Sophaxis は満たしません。', '運営者一人の Sophaxis も満たします。')],
+    ['a page naming the NGO without its facts', page157('site/faq.html', '</main>', '<p>Sophaxis is an NGO.</p></main>')],
+    ['a page claiming consultative status', w157('indexEn', 'no consultative status', 'consultative status')],
+    ['a page saying 国連登録', page157('site/index.ja.html', '</main>', '<p>国連登録の NGO（運営者一人が運営、法人格はありません）。</p></main>')],
+    ['the changelog without the check', w157('changelog', 'A new check (157)', 'A check')],
+  ];
+  const missed157 = B157.filter(([, b]) => problems157(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B157.length + ' ways (' + B157.map(([k]) => k).join(', ') + ') fails', missed157.length === 0, missed157.join(' / '));
+  ok('the changelog gives the ' + B157.length + ' break tests of this check', real157.changelog.includes('fails in each of ' + B157.length + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
