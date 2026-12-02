@@ -1435,6 +1435,11 @@ ${pausedNotice()}<div class="emblems">
 /* The note on the barriers to participation, in English and Japanese (the owner decided it on 2026-11-19): it stands on both top
  * pages, in the card, and in the Submission Policy, the forms and the pages that list what a submission needs (check 143). */
 const BARRIERS_NOTE = ['Sophaxis is run by one individual, so its barriers to participation are deliberately set extremely high.', 'Sophaxis は個人で運営しているため、参加のハードルを極端に高くしています。'];
+/* The form of Sophaxis (2026-12-03, in effect from 2026-12-04): the name is never given without the facts that go with it.
+ * docs/organisation-form.md records what the law says; check 157 keeps these words on the top pages, in Article 11 of the
+ * Statement of Purpose, in the README and in the news, and keeps the name from appearing anywhere without them. */
+const FORM_NOTE = ['From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations.',
+  '2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。国際連合の協議資格は持っていません。'];
 /* The card: what Sophaxis is and is not, in the sentences the top page has carried, and the two notices that follow. */
 function aboutCard(ja = false) {
   const L = SITE.notOffered || [], n = SITE.termsNotice;
@@ -1445,6 +1450,7 @@ function aboutCard(ja = false) {
   const body = ja
     ? row('であるもの', `<p>${esc(SITE.name)} は、哲学・数学・論理学・数理哲学・科学哲学のプレプリントを載せるオーバーレイ型のプレプリントサーバーです。著者が作品を公開のリポジトリに預け、${esc(SITE.name)} がその投稿をモデレーションし、作品ごとに安定した記録の頁を作ります。</p>`)
       + row('でないもの', `<p>掲載はモデレーションであり、査読ではありません。載っている作品の質は保証しません。</p><p>${esc(metaphorLine(true))}</p>`)
+      + row('形', `<p>${esc(FORM_NOTE[1])}<a href="./mission.ja.html#第-11-条運営主体">運営理念・声明</a>の第 11 条にもあります。</p>`)
       + row('参加', `<p>${esc(BARRIERS_NOTE[1])}条件は<a href="./policies/submission.ja.html#高いハードル">投稿の規程</a>にあります。</p>`)
       + row('生成モデル', '<p>言語モデルなどの生成モデルを使った作品も、その使用を申告していれば受け付けます。</p>')
       + row('料金', `<p>${esc(SITE.name)} は、著者からも読者からも料金を取りません。</p>`)
@@ -1452,6 +1458,7 @@ function aboutCard(ja = false) {
       + (notes ? row('告知', notes, 'notes') : '')
     : row('Is', `<p>${esc(SITE.name)} lists preprints in philosophy, mathematics, logic, the philosophy of mathematics and the philosophy of science. Authors deposit their work in an open repository; ${esc(SITE.name)} moderates the submission and gives it a stable record page.</p>`)
       + row('Is not', `<p>Acceptance is moderation, not peer review. The quality of listed work is not guaranteed.</p><p>${esc(metaphorLine(false))}</p>`)
+      + row('Form', `<p>${esc(FORM_NOTE[0])} Article 11 of the <a href="./mission.html#article-11-who-runs-sophaxis">Statement of Purpose</a> says the same.</p>`)
       + row('Barriers', `<p>${esc(BARRIERS_NOTE[0])} The conditions are in the <a href="./policies/submission.html#higher-barriers">Submission Policy</a>.</p>`)
       + row('Models', '<p>Work made with language models or other generative models is accepted when the use is disclosed.</p>')
       + row('Fees', `<p>${esc(SITE.name)} charges nothing, to authors or to readers.</p>`)
@@ -2385,7 +2392,7 @@ function build(out, paperDir) {
   return { problems: [], files: Object.keys(files), papers };
 }
 
-module.exports = { processModel, anatomyModel, processFill, ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
+module.exports = { processModel, anatomyModel, processFill, ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, FORM_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
 
 /* Short addresses as arXiv has them: /abs/2026.0001 for the record and /pdf/2026.0001 for its latest PDF copy.
  * They redirect to the files; the record page keeps its .html address as the canonical one. */
