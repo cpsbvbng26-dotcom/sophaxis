@@ -1115,6 +1115,7 @@ Personal data is used only for these purposes:
 - to tell search engines which addresses are new, changed or removed;
 - to answer requests to withdraw, correct or remove a record, and requests about personal data;
 - to serve the site, and to find and fix faults from Vercel's request logs;
+- from 2026-12-04, under [Members: a call](https://sophaxis.vercel.app/members.html), to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting; Sophaxis publishes only the number of members;
 - to answer questions, complaints, disputes and security reports.
 
 The purposes of 2026-12-01 apply only to submissions whose issue is opened on or after that day, and the purpose of the higher barriers of 2026-12-10 only to submissions whose issue is opened on or after 2026-12-10. The purpose of removal of 2026-12-10 applies to every listed record, whenever it was listed.
@@ -2818,7 +2819,7 @@ Source: https://sophaxis.vercel.app/contact.html
 
 # Operator and contact
 
-Last updated: 2026-11-26.
+Last updated: 2026-12-03.
 
 Japanese: [運営者と連絡先（日本語訳）](https://sophaxis.vercel.app/contact.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2846,6 +2847,7 @@ The site and its code were built with Claude Code (Anthropic) at the operator's 
 The authors bear full responsibility for their works, as the [Terms of Use](https://sophaxis.vercel.app/policies/terms.html) set out.
 Submissions by the operator are moderated under the same rules and are marked as the operator's own.
 There is no advisory board yet; the call for one is on [Advisory board: a call](https://sophaxis.vercel.app/advisory.html). Advisers will be named here, with an ORCID iD, once they agree.
+Sophaxis has no members other than the operator; from 2026-12-04, the call for members is on [Members: a call](https://sophaxis.vercel.app/members.html). The list of members is not published, and only their number is.
 Introducing Sophaxis: [the page for anyone introducing it](https://sophaxis.vercel.app/press.html), and [the name, logo and badge](https://sophaxis.vercel.app/brand.html).
 
 ## Contact
@@ -2977,6 +2979,96 @@ Before being named, an adviser declares the following, and the contact page show
 - Anything else that a reader might reasonably see as a conflict, or that there is none.
 
 The declaration is updated whenever it changes. An adviser who declares nothing is not named.
+
+---
+
+Source: https://sophaxis.vercel.app/members.html
+
+# Members: a call
+
+Last updated: 2026-12-03.
+
+Japanese: [構成員の募集（日本語訳）](https://sophaxis.vercel.app/members.ja.html). It is a translation; where the two differ, the English text applies.
+
+This page is the call for members of Sophaxis: why it is open, what a member does, who can join, what a member pays and receives, how to join, and the draft rules that the members will adopt.
+
+## Why
+
+From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations.
+As the case law of Japan reads it, an unincorporated association needs an organisation of members, decisions by majority, a life that goes on when its members change, and rules on its representation, its general meeting and its property ([what the law says, in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)).
+Sophaxis has none of these yet, because the operator is its only person.
+From 2026-12-04, the operator invites members.
+Until a member joins and the rules below are adopted, Sophaxis stays run by one person, and every page says so.
+
+## What a member does
+
+- Takes part in the general meeting, by email or online. Each member has one vote.
+- Does no work for Sophaxis unless they choose to.
+- Speaks for themselves only. Being a member says nothing about the quality of any listed work, and does not involve the member's employer or institution.
+
+Moderators and advisers are invited separately, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html) and [Advisory board: a call](https://sophaxis.vercel.app/advisory.html) set out.
+An adviser is not a member by being an adviser.
+The operator, as the Representative, runs the site day to day, and stays responsible for the site and its records.
+
+## Who can join
+
+- A person aged 18 or over. An organisation cannot join.
+- Who agrees with the [Statement of Purpose](https://sophaxis.vercel.app/mission.html) and with the rules below.
+- Who does not live in, or stay in, a place where Sophaxis is not offered, as the [Submission Policy](https://sophaxis.vercel.app/policies/submission.html) lists them.
+- Who holds any permission that their employment or office requires for joining an association that is unpaid and not for profit.
+- Who is not a member of an organised crime group, and does not act with one.
+
+The decision does not take into account the nationality, race, ethnic origin, religion or belief, sex or gender, sexual orientation or disability of the person who applies.
+
+## What a member pays and receives
+
+A member pays nothing. There is no fee, and Sophaxis does not ask for or accept money or donations.
+A member is paid nothing.
+Sophaxis owns no property and takes on no debt.
+The services that serve the site are used by the operator as an individual.
+
+## How to join
+
+Write to the operator by email, at the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547), with:
+
+- your name;
+- that you are aged 18 or over;
+- the country where you live;
+- a sentence on why you would like to join.
+
+What is written is used only to decide on the application, to keep the list of members, and to send the notices of the general meeting, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html) sets out.
+No application, and nothing else that a person writes, is given to a language model, even with consent.
+The list of members is not published. Sophaxis publishes only the number of members.
+
+The operator decides whom to accept.
+The operator aims to answer every message within 7 days; during a pause under "Continuity" in the [Terms of Use](https://sophaxis.vercel.app/policies/terms.html), the answer waits until the pause ends.
+A member can leave at any time by saying so. The list keeps the day each member joined and left.
+
+## Conflicts of interest
+
+A member who submits a work goes through the same moderation as anyone else, with no priority.
+Membership gives no say in the decision on any submission.
+
+## The rules (draft)
+
+These rules take effect when the first member joins and the first general meeting adopts them.
+Until then they are a draft, and any change to them is made on this page and kept in the public repository.
+
+1. Name. The association is named 国際NGO ソファクシス（Sophaxis）; in English, Sophaxis (an international NGO). It has no legal personality. Until these rules take effect, it is run by one person.
+2. Purpose. Its purpose is the one set out in the Statement of Purpose.
+3. Office. Its office is at the address of the Representative. The address is not published; it is given on request, as the Privacy Policy says.
+4. Members. A person who meets the conditions above becomes a member when the Representative accepts them. A member stops being one on leaving, on death, or when the general meeting removes them for breaking these rules or for no longer meeting the conditions. A member is heard before being removed.
+5. General meeting. The general meeting is made up of all the members, the Representative among them. It meets by email or online at least once a year, and whenever the Representative or a third of the members ask. It can decide when more than half of all the members take part. It decides by a majority of the members who take part; when the votes are equal, the Representative decides. It decides on the choice of the Representative and on the removal of a member.
+6. Representative. The Representative represents the association and runs it day to day. The first Representative is the operator, Takuya Nemoto. The general meeting chooses the Representative after that.
+7. Property. The association owns no property, takes on no debt, and does not ask for or accept money. A change to this is a change to these rules.
+8. Records. The Representative keeps the list of members and the minutes of the general meeting. The list is not published; the number of members is.
+9. Changes. These rules change only by a decision of the general meeting taken by two thirds of all the members. A change is announced on the top page before it takes effect.
+10. Dissolution. The association is dissolved only by a decision of the general meeting taken by two thirds of all the members. The site and its records are then handled as "Continuity" in the Terms of Use sets out.
+
+## When the first member joins
+
+The top page, Article 11 of the Statement of Purpose, the README and the record of the form will say how many members Sophaxis has, and the change will be announced on the top page.
+Until then, they say that Sophaxis is run by one person.
 
 ---
 
@@ -3416,6 +3508,7 @@ Sophaxis は、Vercel のアクセス解析を有効にしていません。
 - 新しく載った頁、変わった頁、削除した頁の場所を、検索エンジンに知らせるため
 - 撤回・訂正・削除の求めと、個人情報についての求めに応えるため
 - サイトを配信し、Vercel の閲覧の要求の記録から不具合を見つけて直すため
+- 2026-12-04 から、[構成員の募集](https://sophaxis.vercel.app/members.ja.html)のもとで、構成員になる申し込みを判断し、構成員の名簿を持ち、総会の知らせを送るため。名簿は公開せず、Sophaxis が公開するのは構成員の数だけです
 - 問い合わせ・苦情・紛争・安全についての報告に応えるため
 
 ほかの目的には使いません。
@@ -6027,7 +6120,7 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 
 # 運営者と連絡先（日本語訳）
 
-最終更新：2026-11-26。
+最終更新：2026-12-03。
 
 これは英語の [Operator and contact](https://sophaxis.vercel.app/contact.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6058,6 +6151,7 @@ Sophaxis がなぜあるのか、それが記録にとって何を意味する�
 [利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)が定めるとおり、著者は自分の作品にすべての責任を負います。
 運営者の投稿も同じ決まりでモデレーションを受け、運営者自身のものである印を付けます。
 諮問委員会はまだありません。募集は[諮問委員の募集](https://sophaxis.vercel.app/advisory.ja.html)にあります。委員は、本人が同意したあと、ORCID iD とともにここに名を載せます。
+Sophaxis には、運営者のほかに構成員はいません。2026-12-04 から、募集は[構成員の募集](https://sophaxis.vercel.app/members.ja.html)にあります。構成員の名簿は公開せず、構成員の数だけを公開します。
 Sophaxis を紹介する人のために、[紹介する人のために](https://sophaxis.vercel.app/press.ja.html)と[名前・ロゴ・バッジ](https://sophaxis.vercel.app/brand.ja.html)の頁があります。
 
 ## 連絡先
@@ -7188,4 +7282,94 @@ Sophaxis の運営者が障害者差別解消法第2条の事業者に当たる�
 
 見た目の部品を変えるときは、同じプルリクエストで、この頁とその検査も変えます。
 画像を足したり外したりして表が追いつかないとき、書体のファイルや `@font-face` が現れたとき、スタイルが動くとき、引いた条が週に一度の見張りの確かめる文でなくなったときに、この頁の検査は落ちます。
+
+---
+
+Source: https://sophaxis.vercel.app/members.ja.html
+
+# 構成員の募集（日本語訳）
+
+最終更新：2026-12-03。
+
+これは英語の [Members: a call](https://sophaxis.vercel.app/members.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
+
+この頁は、Sophaxis の構成員を募るためのものです。募る理由、構成員がすること、加われる人、払うものと受け取るもの、加わり方、構成員が定める規約の案の順に書いています。
+
+## なぜ
+
+2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。国際連合の協議資格は持っていません。
+日本の判例は、任意団体に、構成員による団体としての組織、多数決、構成員が変わっても続くこと、代表・総会・財産についての定めを求めます（[法令の読み](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)）。
+運営者のほかに人がいないので、Sophaxis には、まだそのどれもありません。
+2026-12-04 から、運営者は構成員を募ります。
+構成員が加わり、下の規約が定まるまで、Sophaxis は運営者一人が運営し、どの頁もそう書きます。
+
+## 構成員がすること
+
+- 総会に、メールかオンラインで加わります。構成員は一人一票を持ちます。
+- 自分で選ばない限り、Sophaxis のための仕事はしません。
+- 話すのは、構成員自身としてだけです。構成員であることは、載っている作品の質について何も言わず、構成員の勤め先や所属機関が関わるものでもありません。
+
+モデレーターと諮問委員は、[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)と[諮問委員の募集](https://sophaxis.vercel.app/advisory.ja.html)が定めるとおり、別に招きます。
+諮問委員であることで、構成員になるわけではありません。
+運営者は、代表として日々の運営を行い、サイトと記録の責任を負い続けます。
+
+## 加われる人
+
+- 18 歳以上の個人。団体は加われません。
+- [運営理念・声明](https://sophaxis.vercel.app/mission.ja.html)と下の規約に同意する人。
+- [投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)の表にある、Sophaxis を提供しない国と地域に住んでおらず、滞在もしていない人。
+- 無報酬で営利を目的としない団体に加わるために、勤め先や職が求める許可があれば、それを得ている人。
+- 暴力団の構成員でなく、暴力団と共に行動しない人。
+
+判断は、申し込んだ人の国籍、人種、民族的出身、宗教や信条、性別、性的指向、障害を入れません。
+
+## 払うものと受け取るもの
+
+構成員は何も払いません。会費はなく、Sophaxis は資金も寄付も求めず、受け取りません。
+構成員は報酬を受け取りません。
+Sophaxis は財産を持たず、債務を負いません。
+サイトを配るサービスは、運営者が個人として使っています。
+
+## 加わり方
+
+運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるアドレスへ、次のことを書いてメールを送ります。
+
+- 名前。
+- 18 歳以上であること。
+- 住んでいる国。
+- 加わりたい理由を一文。
+
+書かれたことは、申し込みを判断すること、構成員の名簿を持つこと、総会の知らせを送ることにだけ使います。[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html)が定めるとおりです。
+申し込みも、人が書いたほかのものも、言語モデルに渡しません。同意があっても渡しません。
+構成員の名簿は公開しません。Sophaxis が公開するのは、構成員の数だけです。
+
+だれを迎えるかは運営者が決めます。
+運営者は、すべてのメールに 7 日以内に返事をすることを目指します。[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「続けるための備え」の休止のあいだは、返事は休止が終わるまで待ちます。
+構成員は、申し出ればいつでも辞められます。名簿には、構成員が加わった日と辞めた日が残ります。
+
+## 利益相反
+
+構成員が作品を投稿したときも、ほかの人と同じモデレーションを受け、優先はされません。
+構成員であることで、どの投稿の判断にも加わることはありません。
+
+## 規約（案）
+
+この規約は、最初の構成員が加わり、最初の総会が定めたときに効力を持ちます。
+それまでは案です。案を変えるときは、この頁で変え、公開のリポジトリに残します。
+
+1. 名称。団体の名称は「国際NGO ソファクシス（Sophaxis）」、英語では Sophaxis (an international NGO) とします。法人格はありません。この規約が効力を持つまでは、運営者一人が運営します。
+2. 目的。団体の目的は、運営理念・声明が定めるとおりとします。
+3. 事務所。事務所は代表の住所に置きます。住所は公開せず、個人情報の取り扱いについてが定めるとおり、求めがあれば知らせます。
+4. 構成員。上の条件を満たす人は、代表が迎えたときに構成員になります。構成員は、辞めたとき、亡くなったとき、または規約に反したか条件を満たさなくなったことにより総会が除いたときに、構成員でなくなります。除く前に、その構成員の言い分を聞きます。
+5. 総会。総会は、代表を含むすべての構成員で作ります。総会は、メールかオンラインで、少なくとも年に一度、また代表か構成員の三分の一が求めたときに開きます。総会は、すべての構成員の半数を超える人が加わったときに決めることができます。総会は、加わった構成員の過半数で決め、可否が同数のときは代表が決めます。総会は、代表を選ぶことと、構成員を除くことを決めます。
+6. 代表。代表は団体を代表し、日々の運営を行います。最初の代表は、運営者の根本卓哉です。その後の代表は総会が選びます。
+7. 財産。団体は財産を持たず、債務を負わず、資金を求めず、受け取りません。これを変えることは、この規約を変えることです。
+8. 記録。代表は、構成員の名簿と総会の議事録を持ちます。名簿は公開せず、構成員の数を公開します。
+9. 変更。この規約は、すべての構成員の三分の二以上による総会の決定によってだけ変わります。変更は、効力が始まる前にトップの頁で告知します。
+10. 解散。団体は、すべての構成員の三分の二以上による総会の決定によってだけ解散します。サイトと記録は、そのとき、利用規約の「続けるための備え」が定めるとおりに扱います。
+
+## 最初の構成員が加わったとき
+
+トップの頁、運営理念・声明の第 11 条、README、団体の形の記録は、Sophaxis の構成員の数を書き、その変更をトップの頁で告知します。
+それまでは、Sophaxis は運営者一人が運営すると書きます。
 
