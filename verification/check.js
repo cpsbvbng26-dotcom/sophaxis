@@ -3279,9 +3279,10 @@ console.log('\n70. A possible domain at 1,000 listed works: a possibility only, 
   ok('the README says, in both languages, that a domain of its own may be considered at 1,000 listed works, after preparation',
     rd.includes('If the number of listed works reaches 1,000, the operator may, after preparation, consider giving Sophaxis a domain of its own.')
     && rd.includes('収録が 1,000 件に達したら、運営者は、準備を経て、Sophaxis に独自のドメインを取ることを検討する可能性があります。'));
-  ok('it says it is not a plan or a promise and that nothing has been decided, and that no money, donations or members are asked for',
-    rd.includes('This is a possibility, not a plan or a promise: nothing has been decided.') && rd.includes('It does not ask for or accept money, donations or members.')
-    && rd.includes('これは可能性であり、計画でも約束でもありません。まだ何も決まっていません。') && rd.includes('Sophaxis は、資金・寄付・会員を求めず、受け取りません。'));
+  /* From 2026-12-04 the operator invites members (2026-12-03, check 158): no money and no donations are asked for, and a member pays nothing and is paid nothing. */
+  ok('it says it is not a plan or a promise and that nothing has been decided, that no money or donations are asked for, and that the members invited from 2026-12-04 pay nothing and are paid nothing',
+    rd.includes('This is a possibility, not a plan or a promise: nothing has been decided.') && rd.includes('It does not ask for or accept money or donations. From 2026-12-04, the operator invites members, who pay nothing and are paid nothing')
+    && rd.includes('これは可能性であり、計画でも約束でもありません。まだ何も決まっていません。') && rd.includes('Sophaxis は、資金も寄付も求めず、受け取りません。2026-12-04 から、運営者は構成員を募ります。構成員は何も払わず、報酬も受け取りません'));
   ok('any step is taken only within the law and announced before it takes effect', rd.includes('Any such step would be taken only within the law and announced on the top page before it takes effect.')
     && rd.includes('こうした変更は法令の範囲でだけ行い、効力が始まる前にトップの頁で告知します。'));
   ok('the number of listed works (' + n + ') is below 1,000, so the statement is still a condition, not a fact', n < 1000);
@@ -6789,8 +6790,9 @@ console.log('\n127. The public pages state positions: no page that the site serv
     /* The section counts the pages it read. The Statement of Purpose (mission.md, mission.ja.md) came later the same day; it is read
      * here like every other page, and its own section of the record says so (check 131). The accession register and the
      * construction of the logo came on 2026-11-14, with the shelf; they are read here too, and their section says so (check 133).
-     * The page on the legal handling of the design came on 2026-11-23; it is read here too, and check 146 holds it. */
-    const LATER = ['mission.md', 'mission.ja.md', 'register.md', 'register.ja.md', 'construction.md', 'construction.ja.md', 'design.md', 'design.ja.md'];
+     * The page on the legal handling of the design came on 2026-11-23; it is read here too, and check 146 holds it.
+     * The call for members came on 2026-12-03; it is read here too, and check 158 holds it. */
+    const LATER = ['mission.md', 'mission.ja.md', 'register.md', 'register.ja.md', 'construction.md', 'construction.ja.md', 'design.md', 'design.ja.md', 'members.md', 'members.ja.md'];
     if (nPages !== md.filter((f) => f.startsWith('policies/')).length || nOther !== md.filter((f) => !f.startsWith('policies/') && !LATER.includes(f)).length) bad.push('the number of pages read');
     if ((sec.match(/2026-11-13 に Claude が決めました。/g) || []).length < 2 || !sec.includes('見つけたことと直したことを記録が示し、頁が立場を示せば、頁は確かさを言い過ぎず、理由は記録で確かめられるためです。')
       || !sec.includes('注は、提供しない国と地域を決めた根拠の所在を示すもので、続けている行いの疑いを並べるものではないためです。')) bad.push('who decided, and why');
@@ -7070,7 +7072,9 @@ console.log('\n130. The top pages show the later of the day the records last cha
     /* Built on 2026-11-14 with the shelf, after this section was written; they are dated and compared like the others (check 121). */
     'site/register.html', 'site/register.ja.html', 'site/construction.html', 'site/construction.ja.html',
     /* Built on 2026-11-23, the page on the legal handling of the design; dated and compared like the others (check 121), and held by check 146. */
-    'site/design.html', 'site/design.ja.html'].includes(f)).length,
+    'site/design.html', 'site/design.ja.html',
+    /* Built on 2026-12-03, the call for members; dated and compared like the others (check 121), and held by check 158. */
+    'site/members.html', 'site/members.ja.html'].includes(f)).length,
     first: Object.fromEntries(effectDays(JSON.parse(real['site.json'])).map((d) => [d, lines(['log', '--first-parent', '--reverse', '--format=%cd', '--date=format-local:%Y-%m-%d', '-S', 'From ' + d, '--', 'site.json'])[0] || today])) };
   function problems(c, h) {
     const bad = [];
@@ -11377,7 +11381,7 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
     ['Article 11 without the form', w157('missionEn', '4. ' + FORM_NOTE[0], '4. Sophaxis is an international NGO.')],
     ['第 11 条 without the Representative', w157('missionJa', REP_JA, '')],
     ['the README in Japanese without the form', w157('readme', FORM_NOTE[1], '')],
-    ['the news announcing on the day it takes effect', w157('news', '"date": "2026-12-03"', '"date": "2026-12-04"')],
+    ['the news announcing on the day it takes effect', w157('news', '"date": "2026-12-03",\n    "title": "From 2026-12-04: an international NGO', '"date": "2026-12-04",\n    "title": "From 2026-12-04: an international NGO')],
     ['the record saying the requirements are met', w157('doc', '運営者一人の Sophaxis は満たしません。', '運営者一人の Sophaxis も満たします。')],
     ['a page naming the NGO without its facts', page157('site/faq.html', '</main>', '<p>Sophaxis is an NGO.</p></main>')],
     ['a page claiming consultative status', w157('indexEn', 'no consultative status', 'consultative status')],
@@ -11392,6 +11396,75 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
   const missed157 = B157.filter(([, b]) => problems157(b).length === 0).map(([k]) => k);
   ok('break on purpose: each of ' + B157.length + ' ways (' + B157.map(([k]) => k).join(', ') + ') fails', missed157.length === 0, missed157.join(' / '));
   ok('the changelog gives the ' + B157.length + ' break tests of this check', real157.changelog.includes('fails in each of ' + B157.length + ' ways it is broken on purpose.'));
+}
+
+console.log('\n158. The call for members (2026-12-03, open from 2026-12-04): who can join, that a member pays nothing and is paid nothing, that the list of members is not published and no application goes to a language model, the purpose stated before the data is sent (Article 21(2) of the Act on the Protection of Personal Information), the ten draft rules, the purpose in the Privacy Policy, the notice the day before, and the record of the law');
+{
+  const real158 = {
+    en: read(path.join(ROOT, 'members.md')), ja: read(path.join(ROOT, 'members.ja.md')),
+    privacy: read(path.join(ROOT, 'policies', 'privacy.md')), privacyJa: read(path.join(ROOT, 'policies', 'privacy.ja.md')),
+    changes: read(path.join(ROOT, 'data', 'policy-changes.json')), news: read(path.join(ROOT, 'data', 'news.json')),
+    doc: read(path.join(ROOT, 'docs', 'organisation-form.md')), changelog: read(path.join(ROOT, 'CHANGELOG.md')),
+    built: ['site/members.html', 'site/members.ja.html'].every((f) => fs.existsSync(path.join(ROOT, f))),
+    sitemap: read(path.join(ROOT, 'site', 'sitemap.xml')), llms: read(path.join(ROOT, 'site', 'llms.txt')),
+  };
+  const EN158 = ['- A person aged 18 or over. An organisation cannot join.', 'A member pays nothing. There is no fee, and Sophaxis does not ask for or accept money or donations.',
+    'A member is paid nothing.', 'Sophaxis owns no property and takes on no debt.',
+    'What is written is used only to decide on the application, to keep the list of members, and to send the notices of the general meeting',
+    'No application, and nothing else that a person writes, is given to a language model, even with consent.',
+    'The list of members is not published. Sophaxis publishes only the number of members.', 'A member can leave at any time by saying so.'];
+  const JA158 = ['- 18 歳以上の個人。団体は加われません。', '構成員は何も払いません。会費はなく、Sophaxis は資金も寄付も求めず、受け取りません。', '構成員は報酬を受け取りません。',
+    'Sophaxis は財産を持たず、債務を負いません。', '書かれたことは、申し込みを判断すること、構成員の名簿を持つこと、総会の知らせを送ることにだけ使います。',
+    '申し込みも、人が書いたほかのものも、言語モデルに渡しません。同意があっても渡しません。', '構成員の名簿は公開しません。Sophaxis が公開するのは、構成員の数だけです。', '構成員は、申し出ればいつでも辞められます。'];
+  const RULES_EN = ['Name', 'Purpose', 'Office', 'Members', 'General meeting', 'Representative', 'Property', 'Records', 'Changes', 'Dissolution'];
+  const RULES_JA = ['名称', '目的', '事務所', '構成員', '総会', '代表', '財産', '記録', '変更', '解散'];
+  const section = (t, head) => { const i = t.indexOf(head); if (i < 0) return ''; const j = t.indexOf('\n## ', i + head.length); return t.slice(i, j < 0 ? undefined : j); };
+  function problems158(x) {
+    const bad = [];
+    for (const w of EN158) if (!x.en.includes(w)) bad.push('members.md lacks: ' + w.slice(0, 40));
+    for (const w of JA158) if (!x.ja.includes(w)) bad.push('members.ja.md lacks: ' + w.slice(0, 20));
+    for (const [t, f] of [[x.en, 'members.md'], [x.ja, 'members.ja.md']]) if (!/^(?:Last updated: |最終更新：)(\d{4}-\d{2}-\d{2})/m.test(t) || ((/^(?:Last updated: |最終更新：)(\d{4}-\d{2}-\d{2})/m.exec(t) || [])[1] || '') < '2026-12-03') bad.push(f + ': the day');
+    // Article 21(2): the purpose is stated in the section on how to join, before anything is sent.
+    const howEn = section(x.en, '\n## How to join\n'), howJa = section(x.ja, '\n## 加わり方\n');
+    if (!howEn.includes(EN158[4]) || howEn.indexOf('ORCID record') > howEn.indexOf(EN158[4])) bad.push('the purpose is not stated in "How to join"');
+    if (!howJa.includes(JA158[4]) || howJa.indexOf('ORCID の記録') > howJa.indexOf(JA158[4])) bad.push('利用目的が「加わり方」にない');
+    const rEn = section(x.en, '\n## The rules (draft)\n'), rJa = section(x.ja, '\n## 規約（案）\n');
+    RULES_EN.forEach((r, i) => { if (!rEn.includes('\n' + (i + 1) + '. ' + r + '. ')) bad.push('the draft rules lack ' + (i + 1) + '. ' + r); });
+    RULES_JA.forEach((r, i) => { if (!rJa.includes('\n' + (i + 1) + '. ' + r + '。')) bad.push('規約の案に ' + (i + 1) + '. ' + r + ' がない'); });
+    if (!x.privacy.includes('- from 2026-12-04, under [Members: a call](../members.md), to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting;')) bad.push('the Privacy Policy lacks the purpose');
+    if (!x.privacyJa.includes('- 2026-12-04 から、[構成員の募集](../members.ja.md)のもとで、構成員になる申し込みを判断し、構成員の名簿を持ち、総会の知らせを送るため。')) bad.push('個人情報の取り扱いに目的がない');
+    let ch = [], nw = [];
+    try { ch = JSON.parse(x.changes); nw = JSON.parse(x.news); } catch (e) { bad.push('data'); }
+    if (!ch.some((c) => (c.policies || []).includes('privacy') && c.from === '2026-12-04' && c.date < c.from && /members/.test(c.text || ''))) bad.push('the list of changes does not give the purpose before 2026-12-04');
+    if (!nw.some((n) => n.date < '2026-12-04' && n.url === 'members.html')) bad.push('the news does not announce the call before 2026-12-04');
+    if (!x.built || !x.sitemap.includes('members.html') || !x.sitemap.includes('members.ja.html') || !x.llms.includes('members.html')) bad.push('the pages are not built, or not in the sitemap or llms.txt');
+    const sec = section(x.doc, '\n## 構成員の募集の条件\n');
+    if (!sec.includes('| 申し込みの利用目的 | 個人情報保護法 第 21 条第 2 項 |') || !sec.includes('| 18 歳以上の個人 | 民法 第 4 条、民法 第 5 条 |') || !sec.includes('| 名簿を公開しない | 個人情報保護法 第 27 条第 1 項 |')
+      || !sec.includes('規約の案は、上の「任意団体の実体がそろう条件」の 2 が挙げる九つを、すべて持ちます。')) bad.push('the record lacks the law of the conditions');
+    if (!/A new check \(158\)/.test(x.changelog)) bad.push('the changelog lacks the check');
+    return bad;
+  }
+  const now158 = problems158(real158);
+  ok('the call for members, in both languages, with the conditions, the purpose stated where the data is asked for, the ten draft rules, the Privacy Policy, the notice the day before, the built pages and the record', now158.length === 0, now158.slice(0, 6).join(' / '));
+  const w158 = (k, a, b) => Object.assign({}, real158, { [k]: real158[k].replace(a, b) });
+  const B158 = [
+    ['the age taken out', w158('en', 'A person aged 18 or over.', 'A person.')],
+    ['a fee in Japanese', w158('ja', '構成員は何も払いません。会費はなく、', '構成員は会費を払います。')],
+    ['the list of members published', w158('en', 'The list of members is not published.', 'The list of members is published.')],
+    ['an application given to a language model', w158('ja', '申し込みも、人が書いたほかのものも、言語モデルに渡しません。', '申し込みは、言語モデルで読みます。')],
+    ['the purpose moved out of "How to join"', Object.assign({}, real158, { en: real158.en.replace('\n' + EN158[4], '').replace('\n## Conflicts of interest\n', '\n## Conflicts of interest\n\n' + EN158[4] + ', as before.\n') })],
+    ['a draft rule taken out', w158('en', '\n9. Changes. ', '\n9. ')],
+    ['規約の案の解散がない', w158('ja', '\n10. 解散。', '\n10. 終わり。')],
+    ['the Privacy Policy without the purpose', w158('privacy', 'under [Members: a call](../members.md), to decide', 'to decide')],
+    ['the Japanese Privacy Policy without the purpose', w158('privacyJa', '総会の知らせを送るため。', '総会の知らせを送るため、ほか。')],
+    ['the change announced on the day it takes effect', w158('changes', '"from": "2026-12-04",\n    "title": "A purpose for applications', '"from": "2026-12-03",\n    "title": "A purpose for applications')],
+    ['the news without the call', w158('news', '"url": "members.html"', '"url": "mission.html"')],
+    ['the record without the row on Article 21', w158('doc', '| 申し込みの利用目的 | 個人情報保護法 第 21 条第 2 項 |', '| 申し込みの利用目的 | なし |')],
+    ['the changelog without the check', w158('changelog', 'A new check (158)', 'A check')],
+  ];
+  const missed158 = B158.filter(([, b]) => problems158(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B158.length + ' ways (' + B158.map(([k]) => k).join(', ') + ') fails', missed158.length === 0, missed158.join(' / '));
+  ok('the changelog gives the ' + B158.length + ' break tests of this check', real158.changelog.includes('fails in each of ' + B158.length + ' ways it is broken on purpose.'));
 }
 
 console.log('\n' + '-'.repeat(60));
