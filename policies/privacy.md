@@ -34,6 +34,7 @@ Personal data is used only for these purposes:
 - to tell search engines which addresses are new, changed or removed;
 - to answer requests to withdraw, correct or remove a record, and requests about personal data;
 - to serve the site, and to find and fix faults from Vercel's request logs;
+- from 2026-12-04, under [Members: a call](../members.md), to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting; Sophaxis publishes only the number of members;
 - to answer questions, complaints, disputes and security reports.
 
 The purposes of 2026-12-01 apply only to submissions whose issue is opened on or after that day, and the purpose of the higher barriers of 2026-12-10 only to submissions whose issue is opened on or after 2026-12-10. The purpose of removal of 2026-12-10 applies to every listed record, whenever it was listed.

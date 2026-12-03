@@ -1,6 +1,14 @@
 [
   {
     "date": "2026-12-03",
+    "policies": ["privacy"],
+    "from": "2026-12-04",
+    "title": "A purpose for applications to become a member",
+    "text": "From 2026-12-04, the operator invites members of Sophaxis, as Members: a call sets out. The Privacy Policy adds one purpose: to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting. Sophaxis publishes only the number of members, and gives no application to a language model. It adds a purpose for data that only a person who applies sends, and narrows no right, so it is announced on the top page on 2026-12-03, the day before it takes effect. The owner asked on 2026-12-03 for the call and its conditions to be set out on a page of their own, and Claude decided the details.",
+    "ja": "2026-12-04 から、運営者は、構成員の募集の頁のとおり、Sophaxis の構成員を募ります。個人情報の取り扱いについてに、目的を一つ足します。構成員になる申し込みを判断し、構成員の名簿を持ち、総会の知らせを送るためです。名簿は公開しません。Sophaxis が公開するのは構成員の数だけで、申し込みは言語モデルに渡しません。申し込む人だけが送るデータに目的を足すもので、どの権利も狭めないので、効力の前日の 2026-12-03 にトップの頁で告知します。構成員の募集と条件を独自の頁にまとめるよう、2026-12-03 に利用者が求め、細かいところは Claude が決めました。"
+  },
+  {
+    "date": "2026-12-03",
     "policies": ["terms", "privacy"],
     "title": "The international NGO does not change the other party or who handles personal data",
     "text": "From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality. The Terms of Use now say that their other party is the operator, Takuya Nemoto, as an individual, that the name does not change the other party, and that a change of the other party would be announced on the top page before it takes effect. The Privacy Policy says that the name does not change who handles personal data. Nothing else changes."
