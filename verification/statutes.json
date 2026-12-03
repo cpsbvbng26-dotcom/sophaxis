@@ -964,6 +964,24 @@
       "article": "7",
       "title": "会社法",
       "sha256": "790f7fb6d4c96ec768612359bca091cbcbe5d1239f2243b467b4d09595aac5b3"
+    },
+    {
+      "law": "docs/organisation-form.md: 名乗りに伴う法務の点検",
+      "name": "Minor Offenses Act",
+      "label": "Article 1",
+      "law_id": "323AC0000000039",
+      "article": "1",
+      "title": "軽犯罪法",
+      "sha256": "5bbc56e8be12f1de1e3286c2b0a39abc11fe070e53ea0f1b3937d38ceaa1d116"
+    },
+    {
+      "law": "docs/organisation-form.md: 名乗りに伴う法務の点検",
+      "name": "Local Public Service Act",
+      "label": "Article 38",
+      "law_id": "325AC0000000261",
+      "article": "38",
+      "title": "地方公務員法",
+      "sha256": "9f8b9ce1e31734c76effdb4094d814b4a68e07e67e07daa5d1be4d1ed853a88b"
     }
   ],
   "policies": [

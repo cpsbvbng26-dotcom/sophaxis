@@ -979,6 +979,24 @@
         "会社法"
       ],
       "egov": "417AC0000000086"
+    },
+    "Minor Offenses Act": {
+      "en": [
+        "Minor Offenses Act"
+      ],
+      "ja": [
+        "軽犯罪法"
+      ],
+      "egov": "323AC0000000039"
+    },
+    "Local Public Service Act": {
+      "en": [
+        "Local Public Service Act"
+      ],
+      "ja": [
+        "地方公務員法"
+      ],
+      "egov": "325AC0000000261"
     }
   },
   "fetchAlso": {
