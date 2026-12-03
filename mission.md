@@ -78,7 +78,7 @@ By doing so, the operator aims to widen the opportunities to reach scholarly wor
 2. At present, Sophaxis is not a project of any university or other institution. At present, it has no affiliation with any society, institution or sponsor ([Transparency](./transparency.md)). At present, no institution sponsors or endorses it.
 3. That Sophaxis appears in an index or a directory does not mean that it is affiliated with the body that runs the index or the directory, and it is not an endorsement by that body.
 4. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations. The name does not mean that Sophaxis has members other than the operator ([what the law says, in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)).
-5. The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.
+5. The formal name of Sophaxis is Sophaxis (an international NGO); in Japanese, 国際NGO ソファクシス（Sophaxis）. As item 4 says, it is run by one person and has no legal personality. The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.
 
 ## Article 12 (Continuity and closure)
 
