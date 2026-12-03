@@ -6530,7 +6530,7 @@ console.log('\n124. What a ninth, read-only pass found: the OAI-PMH interface gi
     const NEW = 'The OAI-PMH interface gives the same email address as the operator\'s ORCID record, because the protocol requires one.';
     if (!(c.changes || []).some((e) => e.date === '2026-11-13' && !e.from && ['privacy', 'takedown'].every((p) => e.policies.includes(p)) && /correction of an untrue statement, effective on publication, 2026-11-13/.test(e.text) && /no right is narrowed/.test(e.text))) bad.push('the feed');
     if (c.com.includes(OLD) || !c.com.includes(NEW) || !c.sup.split('\n').includes(OLD + '\t' + NEW)) bad.push('the commitment');
-    for (const f of ['policies/privacy.md', 'policies/privacy.ja.md', 'policies/takedown.md', 'policies/takedown.ja.md', 'contact.md', 'contact.ja.md']) if (!/^(?:Last updated: |最終更新：)2026-11-1[3-9]|^(?:Last updated: |最終更新：)2026-1[12]-[23]\d/m.test(String(c.texts[f] || ''))) bad.push(f + ': the last update');
+    for (const f of ['policies/privacy.md', 'policies/privacy.ja.md', 'policies/takedown.md', 'policies/takedown.ja.md', 'contact.md', 'contact.ja.md']) if (!(((/^(?:Last updated: |最終更新：)(\d{4}-\d{2}-\d{2})/m.exec(String(c.texts[f] || '')) || [])[1] || '') >= '2026-11-13')) bad.push(f + ': the last update');
     return bad;
   }
   const real = { texts, aud: AUD, site: J('site.json'), changes: J('data/policy-changes.json'), com: read(path.join(__dirname, 'commitments.txt')), sup: read(path.join(__dirname, 'superseded.txt')) };
@@ -10869,8 +10869,9 @@ console.log('\n152. The law made firm on 2026-11-30: the section on information 
       const html = String(x[f] || '');
       if (!html.includes('>' + h + '</h2>') || !html.includes('https://laws.e-gov.go.jp/api/1/lawdata/420AC1000000079') || /not yet among the texts the weekly watch confirms|まだ週に一度の見張りには入っていません/.test(html)) bad.push(f + ': the section and its quotations');
     }
-    for (const f of ['policies/takedown.md', 'policies/terms.md', 'disclaimer.md']) if (!String(x[f]).includes('Last updated: ' + DAY + '.')) bad.push(f + ': not dated ' + DAY);
-    for (const f of ['policies/takedown.ja.md', 'policies/terms.ja.md', 'disclaimer.ja.md']) if (!String(x[f]).includes('最終更新：' + DAY + '。')) bad.push(f + ': not dated ' + DAY);
+    /* Dated on or after that day: a later update of the page carries the change of that day too (2026-12-03). */
+    const on152 = (t) => ((/^(?:Last updated: |最終更新：)(\d{4}-\d{2}-\d{2})/m.exec(String(t || '')) || [])[1] || '') >= DAY;
+    for (const f of ['policies/takedown.md', 'policies/terms.md', 'disclaimer.md', 'policies/takedown.ja.md', 'policies/terms.ja.md', 'disclaimer.ja.md']) if (!on152(x[f])) bad.push(f + ': not dated ' + DAY + ' or later');
     /* The Terms: Article 3(1) of the Consumer Contract Act, and its quotation. */
     if (!String(x['policies/terms.md']).includes(TERMS_EN) || !String(x['policies/terms.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.md: Article 3(1)');
     if (!String(x['policies/terms.ja.md']).includes(TERMS_JA) || !String(x['policies/terms.ja.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.ja.md: Article 3(1)');
@@ -10933,7 +10934,7 @@ console.log('\n152. The law made firm on 2026-11-30: the section on information 
     ['the audit with a wrong count', w152('docs/legal-audit-2026-11-12.md', 'この表の判定は、漏れ 3、問題なし 2 です。', 'この表の判定は、漏れ 2、問題なし 3 です。')],
     ['the review claims the designation was read', w152('docs/legal-review.md', 'general consumers find hard to tell was not read', 'general consumers find hard to tell was read')],
     ['a task left to the owner', w152('policies/takedown.md', 'Sophaxis does not put out such information itself.', 'Sophaxis does not put out such information itself. The owner has to check every page.')],
-    ['the Terms dated earlier', w152('policies/terms.ja.md', '最終更新：' + DAY + '。', '最終更新：2026-11-23。')],
+    ['the Terms dated earlier', w152('policies/terms.ja.md', /最終更新：\d{4}-\d{2}-\d{2}。/, '最終更新：2026-11-23。')],
     ['the changelog without the check', w152('CHANGELOG.md', 'A new check (152)', 'A check')],
   ];
   const missed152 = B152.filter(([, b]) => problems152(b).length === 0).map(([k]) => k);
@@ -11322,6 +11323,7 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
     missionEn: read(path.join(ROOT, 'mission.md')), missionJa: read(path.join(ROOT, 'mission.ja.md')),
     readme: read(path.join(ROOT, 'README.md')), news: read(path.join(ROOT, 'data', 'news.json')),
     doc: read(path.join(ROOT, 'docs', 'organisation-form.md')), changelog: read(path.join(ROOT, 'CHANGELOG.md')),
+    pol: Object.fromEntries(['policies/terms.md', 'policies/terms.ja.md', 'policies/privacy.md', 'policies/privacy.ja.md'].map((f) => [f, read(path.join(ROOT, f))])),
     served: Object.fromEntries(served157.map((f) => [f, read(path.join(ROOT, f))])),
   };
   const ART11_EN = 'The name does not mean that Sophaxis has members other than the operator';
@@ -11358,6 +11360,10 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
       }
       if (CLAIM.test(t)) bad.push(f + ': a claim of a standing with the United Nations');
     }
+    // The other party and the handler of personal data stay the operator as an individual (2026-12-03).
+    const POL157 = { 'policies/terms.md': 'The other party to these Terms is the operator, Takuya Nemoto, as an individual. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality, and that name does not change the other party.', 'policies/terms.ja.md': 'この規約の相手方は、運営者の根本卓哉個人です。2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、法人格はありません。この名乗りは、相手方を変えません。', 'policies/privacy.md': 'that name does not change who handles personal data.', 'policies/privacy.ja.md': 'この名乗りは、取り扱う者を変えません。' };
+    for (const [f, w] of Object.entries(POL157)) if (!String((x.pol || {})[f] || '').includes(w)) bad.push(f + ': the other party or the handler');
+    if (!x.doc.includes('\n## 名乗りに伴う法務の点検\n') || !x.doc.includes('| 称号の詐称 | 軽犯罪法 第 1 条第十五号 |') || !x.doc.includes('| 構成員が地方公務員のとき | 地方公務員法 第 38 条第 1 項 |')) bad.push('the record lacks the legal check of the name');
     if (!/A new check \(157\)/.test(x.changelog)) bad.push('the changelog lacks the check');
     return bad;
   }
@@ -11378,6 +11384,9 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
     ['a page saying 国連登録', page157('site/index.ja.html', '</main>', '<p>国連登録の NGO（運営者一人が運営、法人格はありません）。</p></main>')],
     ['第 11 条 without the formal name', w157('missionJa', NAME_JA, '')],
     ['the record without the row on membership', w157('doc', '| 満たしません。運営者一人です |', '| 満たします |')],
+    ['the Japanese Terms without the other party', Object.assign({}, real157, { pol: Object.assign({}, real157.pol, { 'policies/terms.ja.md': real157.pol['policies/terms.ja.md'].replace('この名乗りは、相手方を変えません。', '') }) })],
+    ['the Privacy Policy without the handler', Object.assign({}, real157, { pol: Object.assign({}, real157.pol, { 'policies/privacy.md': real157.pol['policies/privacy.md'].replace('that name does not change who handles personal data.', '') }) })],
+    ['the record without the row on titles', w157('doc', '| 称号の詐称 |', '| 名乗り |')],
     ['the changelog without the check', w157('changelog', 'A new check (157)', 'A check')],
   ];
   const missed157 = B157.filter(([, b]) => problems157(b).length === 0).map(([k]) => k);

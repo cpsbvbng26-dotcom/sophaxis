@@ -1,5 +1,11 @@
 [
   {
+    "date": "2026-12-03",
+    "policies": ["terms", "privacy"],
+    "title": "The international NGO does not change the other party or who handles personal data",
+    "text": "From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality. The Terms of Use now say that their other party is the operator, Takuya Nemoto, as an individual, that the name does not change the other party, and that a change of the other party would be announced on the top page before it takes effect. The Privacy Policy says that the name does not change who handles personal data. Nothing else changes."
+  },
+  {
     "date": "2026-11-30",
     "policies": ["moderation", "privacy", "submission"],
     "title": "No language model in the review, and no consent asked for it",

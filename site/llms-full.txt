@@ -8,7 +8,7 @@ Source: https://sophaxis.vercel.app/policies/terms.html
 
 # Terms of Use
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.
 
 Japanese: [利用規約（日本語訳）](https://sophaxis.vercel.app/policies/terms.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -239,6 +239,7 @@ The operator and every way to reach the operator are on the [Operator and contac
 Questions go to the [issues of the repository](https://github.com/cpsbvbng26-dotcom/sophaxis/issues).
 Anything that should not be public goes by email to the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547).
 Requests to remove material follow the [Takedown Policy](https://sophaxis.vercel.app/policies/takedown.html).
+The other party to these Terms is the operator, Takuya Nemoto, as an individual. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality, and that name does not change the other party. If the other party is ever to change, the change will be announced on the top page before it takes effect.
 
 ---
 
@@ -1080,7 +1081,7 @@ Source: https://sophaxis.vercel.app/policies/privacy.html
 
 # Privacy Policy
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.
 
 Japanese: [個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html), which follows the headings of Japan's Act on the Protection of Personal Information.
 
@@ -1095,6 +1096,7 @@ A citation whose source could not be fetched is named there as not quoted, with 
 The operator of Sophaxis, Takuya Nemoto, handles it.
 The operator's address is not published; it is given on request, without delay.
 Sophaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
+From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality; that name does not change who handles personal data.
 
 ## Purposes
 
@@ -3342,7 +3344,7 @@ Source: https://sophaxis.vercel.app/policies/privacy.ja.html
 
 # 個人情報の取り扱いについて
 
-最終更新：2026-11-30。
+最終更新：2026-12-03。
 
 Sophaxis の個人情報の取り扱いを書いた、英語の [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html) の訳です。項目は日本の個人情報保護法に沿って並べ替えてあります。英語と違うところは、英語が優先します。
 
@@ -3354,6 +3356,7 @@ Sophaxis の個人情報の取り扱いを書いた、英語の [Privacy Policy]
 
 Sophaxis の運営者、根本卓哉です。住所は公開していません。求めがあれば、遅滞なく知らせます。
 運営者が個人情報保護法の「個人情報取扱事業者」に当たるものとして、同法の定めをすべて守ります。
+2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、法人格はありません。この名乗りは、取り扱う者を変えません。
 
 ## 取り扱う個人情報
 
@@ -3664,7 +3667,7 @@ Source: https://sophaxis.vercel.app/policies/terms.ja.html
 
 # 利用規約（日本語訳）
 
-最終更新：2026-11-30。
+最終更新：2026-12-03。
 
 これは英語の [Terms of Use](https://sophaxis.vercel.app/policies/terms.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、下の「日本国外の方へ」の節に定めています。
 
@@ -3895,6 +3898,7 @@ Sophaxis を使う人に関わる定めは、次のとおりです。
 質問は[リポジトリの issue](https://github.com/cpsbvbng26-dotcom/sophaxis/issues) へどうぞ。
 公開すべきでない事柄は、運営者の [ORCID の記録](https://orcid.org/0009-0000-1406-0547)にあるメールアドレスへメールで送ります。
 素材の削除の求めは、[削除の規程](https://sophaxis.vercel.app/policies/takedown.ja.html)に沿って行います。
+この規約の相手方は、運営者の根本卓哉個人です。2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、法人格はありません。この名乗りは、相手方を変えません。相手方が変わるときは、効力が始まる前にトップの頁で告知します。
 
 ---
 
