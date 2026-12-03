@@ -2090,7 +2090,7 @@ By doing so, the operator aims to widen the opportunities to reach scholarly wor
 2. At present, Sophaxis is not a project of any university or other institution. At present, it has no affiliation with any society, institution or sponsor ([Transparency](https://sophaxis.vercel.app/transparency.html)). At present, no institution sponsors or endorses it.
 3. That Sophaxis appears in an index or a directory does not mean that it is affiliated with the body that runs the index or the directory, and it is not an endorsement by that body.
 4. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations. The name does not mean that Sophaxis has members other than the operator ([what the law says, in Japanese](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)).
-5. The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.
+5. The formal name of Sophaxis is Sophaxis (an international NGO); in Japanese, 国際NGO ソファクシス（Sophaxis）. As item 4 says, it is run by one person and has no legal personality. The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.
 
 ## Article 12 (Continuity and closure)
 
@@ -6961,7 +6961,7 @@ Sophaxis は、哲学と数学、そしてその周辺の分野（論理学、�
 2. Sophaxis は、現在、大学その他の機関の事業ではありません。現在、どの学会・機関・後援者とも、組織のうえのつながりを持っていません（[透明性](https://sophaxis.vercel.app/transparency.ja.html)）。現在、どの機関からも、後援も推薦も受けていません。
 3. 索引や名簿に Sophaxis が載っていても、その索引や名簿を営む団体と、組織のうえでつながっていることにはなりません。その団体による推薦でもありません。
 4. 2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。国際連合の協議資格は持っていません。この名乗りは、運営者のほかに構成員がいることを意味しません（[法令の読み](https://github.com/cpsbvbng26-dotcom/sophaxis/blob/main/docs/organisation-form.md)）。
-5. 運営者は、Sophaxis の代表（Founder and Representative）です。この役職名は、学位でも資格でも、ほかの団体の地位でもありません。
+5. Sophaxis の正式名称は「国際NGO ソファクシス（Sophaxis）」です。前の項のとおり、運営者一人が運営し、法人格はありません。運営者は、Sophaxis の代表（Founder and Representative）です。この役職名は、学位でも資格でも、ほかの団体の地位でもありません。
 
 ## 第 12 条（継続と終了）
 
