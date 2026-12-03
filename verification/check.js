@@ -11326,10 +11326,13 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
   };
   const ART11_EN = 'The name does not mean that Sophaxis has members other than the operator';
   const ART11_JA = 'この名乗りは、運営者のほかに構成員がいることを意味しません';
+  const NAME_EN = 'The formal name of Sophaxis is Sophaxis (an international NGO); in Japanese, 国際NGO ソファクシス（Sophaxis）.';
+  const NAME_JA = 'Sophaxis の正式名称は「国際NGO ソファクシス（Sophaxis）」です。';
   const REP_EN = 'The operator is the Founder and Representative of Sophaxis (in Japanese, 代表). The title is not a degree, a qualification, or a position in any other body.';
   const REP_JA = '運営者は、Sophaxis の代表（Founder and Representative）です。この役職名は、学位でも資格でも、ほかの団体の地位でもありません。';
   const DOC_JA = ['2026-12-04 から、Sophaxis は、運営者一人が運営する国際 NGO（任意団体）です。', '法人格はありません。', '国際連合の協議資格は持っていません。',
-    '一方で、判例と国税庁の通達が定める「権利能力のない社団」の要件を、運営者一人の Sophaxis は満たしません。', '国際連合に登録された、または認められたとは書きません。'];
+    '一方で、判例と国税庁の通達が定める「権利能力のない社団」の要件を、運営者一人の Sophaxis は満たしません。', '国際連合に登録された、または認められたとは書きません。',
+    '| 組織性（構成員・規約・民主的な意思決定） | 国連の決議 1996/31・外務省「市民団体」 | 満たしません。運営者一人です |', '正式名称は「国際NGO ソファクシス（Sophaxis）」です。'];
   // Words that would claim a standing Sophaxis does not have.
   const CLAIM = /(?<!no )consultative status|registered with the United Nations|recogni[sz]ed by the United Nations|UN[- ]registered|UN[- ]accredited|国連(?:に)?登録|国連認定|国際連合に登録|国際連合が認め|協議資格を持って(?:い|お)/;
   const plain157 = (h) => h.replace(/<[^>]+>/g, ' ').replace(/&amp;/g, '&').replace(/&#39;|&apos;/g, "'").replace(/&quot;/g, '"').replace(/\s+/g, ' ');
@@ -11339,8 +11342,8 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
     if (!plain157(x.indexEn).includes(FORM_NOTE[0])) bad.push('the English top page lacks the form');
     if (!plain157(x.indexJa).includes(FORM_NOTE[1])) bad.push('the Japanese top page lacks the form');
     const a11e = article(x.missionEn, '## Article 11 (Who runs Sophaxis)'), a11j = article(x.missionJa, '## 第 11 条（運営主体）');
-    if (!a11e.includes(FORM_NOTE[0]) || !a11e.includes(ART11_EN) || !a11e.includes(REP_EN)) bad.push('Article 11 (English) lacks the form, the members or the Representative');
-    if (!a11j.includes(FORM_NOTE[1]) || !a11j.includes(ART11_JA) || !a11j.includes(REP_JA)) bad.push('第 11 条 lacks the form, the members or the Representative');
+    if (!a11e.includes(FORM_NOTE[0]) || !a11e.includes(ART11_EN) || !a11e.includes(REP_EN) || !a11e.includes(NAME_EN)) bad.push('Article 11 (English) lacks the form, the members, the formal name or the Representative');
+    if (!a11j.includes(FORM_NOTE[1]) || !a11j.includes(ART11_JA) || !a11j.includes(REP_JA) || !a11j.includes(NAME_JA)) bad.push('第 11 条 lacks the form, the members, the formal name or the Representative');
     if (!x.readme.includes(FORM_NOTE[0]) || !x.readme.includes(FORM_NOTE[1]) || !x.readme.includes('[docs/organisation-form.md](docs/organisation-form.md)')) bad.push('the README lacks the form or the record');
     let news = [];
     try { news = JSON.parse(x.news); } catch (e) { bad.push('data/news.json'); }
@@ -11373,6 +11376,8 @@ console.log('\n157. The form of Sophaxis (2026-12-03, in effect from 2026-12-04)
     ['a page naming the NGO without its facts', page157('site/faq.html', '</main>', '<p>Sophaxis is an NGO.</p></main>')],
     ['a page claiming consultative status', w157('indexEn', 'no consultative status', 'consultative status')],
     ['a page saying 国連登録', page157('site/index.ja.html', '</main>', '<p>国連登録の NGO（運営者一人が運営、法人格はありません）。</p></main>')],
+    ['第 11 条 without the formal name', w157('missionJa', NAME_JA, '')],
+    ['the record without the row on membership', w157('doc', '| 満たしません。運営者一人です |', '| 満たします |')],
     ['the changelog without the check', w157('changelog', 'A new check (157)', 'A check')],
   ];
   const missed157 = B157.filter(([, b]) => problems157(b).length === 0).map(([k]) => k);
