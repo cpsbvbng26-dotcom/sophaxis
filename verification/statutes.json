@@ -982,6 +982,15 @@
       "article": "38",
       "title": "地方公務員法",
       "sha256": "9f8b9ce1e31734c76effdb4094d814b4a68e07e67e07daa5d1be4d1ed853a88b"
+    },
+    {
+      "law": "docs/organisation-form.md: 構成員の募集の条件",
+      "name": "Civil Code",
+      "label": "Article 4",
+      "law_id": "129AC0000000089",
+      "article": "4",
+      "title": "民法",
+      "sha256": "c7f84c4a803d00dcde3f1fb75e65abbe7d3f59bc483ae69bb8cd1c32f65e1fd2"
     }
   ],
   "policies": [
