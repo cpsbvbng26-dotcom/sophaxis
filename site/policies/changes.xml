@@ -5,8 +5,16 @@
   <id>https://sophaxis.vercel.app/policies/changes.xml</id>
   <link rel="self" href="https://sophaxis.vercel.app/policies/changes.xml"/>
   <link href="https://sophaxis.vercel.app/policy.html"/>
-  <updated>2026-11-30T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c49</id>
+    <title>The international NGO does not change the other party or who handles personal data</title>
+    <link href="https://sophaxis.vercel.app/policies/terms.html" title="Terms of Use"/>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality. The Terms of Use now say that their other party is the operator, Takuya Nemoto, as an individual, that the name does not change the other party, and that a change of the other party would be announced on the top page before it takes effect. The Privacy Policy says that the name does not change who handles personal data. Nothing else changes. Policies: Terms of Use, Privacy Policy.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c48</id>
     <title>No language model in the review, and no consent asked for it</title>
