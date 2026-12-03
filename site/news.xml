@@ -4,8 +4,15 @@
   <id>https://sophaxis.vercel.app/news.html</id>
   <link rel="self" href="https://sophaxis.vercel.app/news.xml"/>
   <link href="https://sophaxis.vercel.app/news.html"/>
-  <updated>2026-11-26T00:00:00Z</updated>
+  <updated>2026-12-03T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/news.html#n19</id>
+    <title>From 2026-12-04: an international NGO run by one person, with no legal personality</title>
+    <link href="https://sophaxis.vercel.app/mission.html"/>
+    <updated>2026-12-03T00:00:00Z</updated>
+    <summary>From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person. It has no legal personality and no consultative status with the United Nations. It does not ask for or accept money, donations or members. Wherever Sophaxis gives the name, it gives these facts with it. Article 11 of the Statement of Purpose says the same.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/news.html#n18</id>
     <title>Records taken in by CORE, as a data provider</title>
