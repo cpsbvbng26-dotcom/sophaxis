@@ -1748,6 +1748,7 @@ const PROSE = { checklist: 'Before submitting to ' + SITE.name + ': what the pol
   rules: 'Every policy of ' + SITE.name + ' in brief, with a link to each; the policies themselves govern.',
   easy: SITE.name + ' in plain words: what it is and how to send a paper, in short sentences.',
   advisory: 'The call for an advisory board of ' + SITE.name + ': what an adviser does, who can join and how.',
+  members: 'The call for members of ' + SITE.name + ': what a member does, who can join, what a member pays and receives, how to join, and the draft rules.',
   brand: 'The name, the logo, the colours of ' + SITE.name + ', and the badge for listed works.',
   press: 'For anyone introducing ' + SITE.name + ': a sentence, a paragraph, the facts, and what it is not.',
   call: 'A call to researchers in philosophy and mathematics to submit to ' + SITE.name + ': what a listed work gets, what it is not, and what a submission needs.',
@@ -1954,7 +1955,7 @@ function contactPage() {
  * The site is in English; each Japanese page is reached from its English page, not from every footer.
  * The two point at each other so that search engines show each to readers of its language. */
 /* Japanese versions of the prose pages at the root: <slug>.md has <slug>.ja.md, built as <slug>.ja.html. */
-const JA_PAGES = ['first', 'libraries', 'rules', 'checklist', 'history', 'leaflet', 'easy', 'process', 'faq', 'automation', 'contact', 'repositories', 'policy', 'transparency', 'advisory', 'brand', 'press', 'call', 'findable', 'accessibility', 'compare', 'glossary', 'mission', 'register', 'construction', 'design'];
+const JA_PAGES = ['first', 'libraries', 'rules', 'checklist', 'history', 'leaflet', 'easy', 'process', 'faq', 'automation', 'contact', 'repositories', 'policy', 'transparency', 'advisory', 'brand', 'press', 'call', 'findable', 'accessibility', 'compare', 'glossary', 'mission', 'register', 'construction', 'design', 'members'];
 const rootJaSource = (slug) => fs.readFileSync(path.join(ROOT, slug + '.ja.md'), 'utf8');
 const hasRootJa = (slug) => JA_PAGES.includes(slug) && fs.existsSync(path.join(ROOT, slug + '.ja.md'));
 const rootJaTitle = (slug) => rootJaSource(slug).split('\n')[0].replace(/^# /, '');
@@ -2218,7 +2219,7 @@ function robots(all) {
  * cannot drift apart. Nothing here is written by hand, and nothing says more than the policies do. */
 const LLM_PAGES = [['policy.md', 'policy.html', 'Policies (index)'], ['disclaimer.md', 'disclaimer.html', 'Disclaimer'], ['mission.md', 'mission.html', 'Statement of Purpose'], ['faq.md', 'faq.html', 'Frequently asked questions'],
   ['process.md', 'process.html', 'From submission to listing'], ['automation.md', 'automation.html', 'What runs by itself'], ['transparency.md', 'transparency.html', 'Transparency: a self-assessment'], ['repositories.md', 'repositories.html', 'For repositories and DOI registration agencies'],
-  ['contact.md', 'contact.html', 'Operator and contact'], ['advisory.md', 'advisory.html', 'Advisory board: a call'], ['brand.md', 'brand.html', 'Name, logo and badge'], ['press.md', 'press.html', 'For anyone introducing Sophaxis'], ['call.md', 'call.html', 'A call to researchers'], ['findable.md', 'findable.html', 'Making a listed work easy to find'], ['accessibility.md', 'accessibility.html', 'Accessibility'], ['compare.md', 'compare.html', 'How Sophaxis differs from other places'], ['glossary.md', 'glossary.html', 'Glossary']];
+  ['contact.md', 'contact.html', 'Operator and contact'], ['advisory.md', 'advisory.html', 'Advisory board: a call'], ['members.md', 'members.html', 'Members: a call'], ['brand.md', 'brand.html', 'Name, logo and badge'], ['press.md', 'press.html', 'For anyone introducing Sophaxis'], ['call.md', 'call.html', 'A call to researchers'], ['findable.md', 'findable.html', 'Making a listed work easy to find'], ['accessibility.md', 'accessibility.html', 'Accessibility'], ['compare.md', 'compare.html', 'How Sophaxis differs from other places'], ['glossary.md', 'glossary.html', 'Glossary']];
 /* In llms-full.txt, the relative Markdown links of a source lead to the site by their full address, as the "Source:" line does. */
 function absoluteLinks(md, src, url) {
   return md.replace(/\]\((\.{1,2}\/[^)\s]+)\)/g, (m, h) => {
@@ -2312,6 +2313,7 @@ function build(out, paperDir) {
     'automation.html': automationPage(),
     'transparency.html': transparencyPage(),
     'advisory.html': prosePage('advisory'),
+    'members.html': prosePage('members'),
     'brand.html': prosePage('brand'),
     'press.html': prosePage('press'),
     'news.html': newsPage(loadNews()),

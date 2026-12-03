@@ -1,6 +1,6 @@
 # Operator and contact
 
-Last updated: 2026-11-26.
+Last updated: 2026-12-03.
 
 Japanese: [運営者と連絡先（日本語訳）](./contact.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -28,6 +28,7 @@ The site and its code were built with Claude Code (Anthropic) at the operator's 
 The authors bear full responsibility for their works, as the [Terms of Use](./policies/terms.md) set out.
 Submissions by the operator are moderated under the same rules and are marked as the operator's own.
 There is no advisory board yet; the call for one is on [Advisory board: a call](./advisory.md). Advisers will be named here, with an ORCID iD, once they agree.
+Sophaxis has no members other than the operator; from 2026-12-04, the call for members is on [Members: a call](./members.md). The list of members is not published, and only their number is.
 Introducing Sophaxis: [the page for anyone introducing it](./press.md), and [the name, logo and badge](./brand.md).
 
 ## Contact

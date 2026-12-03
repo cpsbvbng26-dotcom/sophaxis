@@ -39,6 +39,7 @@ The policies below are the rules. Where this file and a policy differ, the polic
 - [For repositories and DOI registration agencies](https://sophaxis.vercel.app/repositories.html)
 - [Operator and contact](https://sophaxis.vercel.app/contact.html)
 - [Advisory board: a call](https://sophaxis.vercel.app/advisory.html)
+- [Members: a call](https://sophaxis.vercel.app/members.html)
 - [Name, logo and badge](https://sophaxis.vercel.app/brand.html)
 - [For anyone introducing Sophaxis](https://sophaxis.vercel.app/press.html)
 - [A call to researchers](https://sophaxis.vercel.app/call.html)
@@ -85,6 +86,7 @@ The policies below are the rules. Where this file and a policy differ, the polic
 - [受入簿（日本語訳）](https://sophaxis.vercel.app/register.ja.html)
 - [ロゴの作図（日本語訳）](https://sophaxis.vercel.app/construction.ja.html)
 - [デザインに関する法的な扱い（日本語訳）](https://sophaxis.vercel.app/design.ja.html)
+- [構成員の募集（日本語訳）](https://sophaxis.vercel.app/members.ja.html)
 
 ## Data
 
