@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.
 
 Japanese: [個人情報の取り扱いについて](./privacy.ja.md), which follows the headings of Japan's Act on the Protection of Personal Information.
 
@@ -15,6 +15,7 @@ A citation whose source could not be fetched is named there as not quoted, with 
 The operator of Sophaxis, Takuya Nemoto, handles it.
 The operator's address is not published; it is given on request, without delay.
 Sophaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
+From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality; that name does not change who handles personal data.
 
 ## Purposes
 

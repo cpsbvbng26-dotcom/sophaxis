@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2026-11-30.
+Last updated: 2026-12-03.
 
 Japanese: [利用規約（日本語訳）](./terms.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -231,3 +231,4 @@ The operator and every way to reach the operator are on the [Operator and contac
 Questions go to the [issues of the repository](https://github.com/cpsbvbng26-dotcom/sophaxis/issues).
 Anything that should not be public goes by email to the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547).
 Requests to remove material follow the [Takedown Policy](./takedown.md).
+The other party to these Terms is the operator, Takuya Nemoto, as an individual. From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality, and that name does not change the other party. If the other party is ever to change, the change will be announced on the top page before it takes effect.
