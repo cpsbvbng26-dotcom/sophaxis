@@ -11467,6 +11467,53 @@ console.log('\n158. The call for members (2026-12-03, open from 2026-12-04): who
   ok('the changelog gives the ' + B158.length + ' break tests of this check', real158.changelog.includes('fails in each of ' + B158.length + ' ways it is broken on purpose.'));
 }
 
+console.log('\n159. The OpenDOAR draft brought up to date (2026-12-07): the inclusion criteria as read that day, the number of works listed with a PDF copy on Sophaxis\'s own server counted from the records, the minimum of five, the organisation since 2026-12-04, and the same count in the README in both languages');
+{
+  const real159 = {
+    doc: read(path.join(ROOT, 'docs', 'opendoar.md')), readme: read(path.join(ROOT, 'README.md')), changelog: read(path.join(ROOT, 'CHANGELOG.md')),
+  };
+  const DAY159 = '2026-12-07';
+  const dir159 = path.join(ROOT, 'data', 'papers');
+  const count159 = fs.readdirSync(dir159).filter((f) => f.endsWith('.json')).map((f) => JSON.parse(read(path.join(dir159, f))))
+    .filter((p) => p.status === 'listed' && p.listed && p.listed <= DAY159 && (p.pdfs || []).length > 0).length;
+  function problems159(x) {
+    const bad = [];
+    if (!x.doc.includes('brought up to date on 2026-11-23 and on ' + DAY159 + ',')) bad.push('the draft does not give the day it was brought up to date');
+    if (!x.doc.includes('<https://opendoar.ac.uk/help/inclusion-criteria>') || !x.doc.includes('<https://www.jisc.ac.uk/forms/register-your-repository-in-opendoar>')) bad.push('the draft does not name what was read');
+    if (!x.doc.includes('the site must hold at least five scholarly materials in full.')) bad.push('the draft lacks the minimum');
+    const m = /on 2026-12-07 Sophaxis listed (\d+) works?, and each had an unmodified PDF copy on Sophaxis's own server\./.exec(x.doc);
+    if (!m || Number(m[1]) !== count159) bad.push('the draft gives ' + (m ? m[1] : 'no number') + ' works, the records ' + count159);
+    const below = count159 < 5;
+    if (below !== x.doc.includes('That is fewer than five, so Sophaxis did not yet meet the minimum on that day.')) bad.push('the draft does not say whether the minimum was met');
+    if (!/^- Organisation: Sophaxis, from 2026-12-04 an international NGO \(an unincorporated association\) with no legal personality\. /m.test(x.doc)) bad.push('the draft does not give the organisation since 2026-12-04');
+    if (/@/.test(x.doc)) bad.push('the draft writes an address');
+    const e = /On that day Sophaxis listed (\d+) works?, each with a PDF copy on its own server, so it (did not yet meet|met) that minimum\./.exec(x.readme);
+    if (!e || Number(e[1]) !== count159 || (e[2] === 'met') === below || !x.readme.includes('a repository must hold at least five scholarly materials in full.')) bad.push('the README in English does not agree');
+    const j = /その日に Sophaxis が載せていた作品は (\d+) 件で、どれも PDF の写しを自分のサーバーに置いていました。基準の下限には、(まだ届いていません|届いていました)。/.exec(x.readme);
+    if (!j || Number(j[1]) !== count159 || (j[2] === '届いていました') === below || !x.readme.includes('学術の資料を少なくとも五つ、全文で持たなければなりません。')) bad.push('README の日本語が合わない');
+    if (!x.changelog.includes('On 2026-12-07 Sophaxis listed ' + count159 + ' works, each with a PDF copy on its own server, so it ' + (below ? 'did not yet meet' : 'met') + ' that minimum')) bad.push('the changelog does not agree');
+    if (!/A new check \(159\)/.test(x.changelog)) bad.push('the changelog lacks the check');
+    return bad;
+  }
+  const now159 = problems159(real159);
+  ok('the OpenDOAR draft and the README give the criteria as read on ' + DAY159 + ' and the ' + count159 + ' works listed with a PDF copy, counted from the records', now159.length === 0, now159.join(' / '));
+  const w159 = (k, a, b) => Object.assign({}, real159, { [k]: real159[k].replace(a, b) });
+  const B159 = [
+    ['the draft with one work more', w159('doc', 'Sophaxis listed ' + count159 + ' works', 'Sophaxis listed ' + (count159 + 1) + ' works')],
+    ['the English README with one work fewer', w159('readme', 'On that day Sophaxis listed ' + count159 + ' works', 'On that day Sophaxis listed ' + (count159 - 1) + ' works')],
+    ['the Japanese README with one work more', w159('readme', '載せていた作品は ' + count159 + ' 件', '載せていた作品は ' + (count159 + 1) + ' 件')],
+    ['the minimum said to be met', w159('readme', 'so it did not yet meet that minimum.', 'so it met that minimum.')],
+    ['the minimum taken out of the draft', w159('doc', 'the site must hold at least five scholarly materials in full.', 'the site must hold scholarly materials in full.')],
+    ['the organisation as before 2026-12-04', w159('doc', '- Organisation: Sophaxis, from 2026-12-04 an international NGO', '- Organisation: none. Sophaxis, from 2026-12-04 an international NGO')],
+    ['an address in the draft', w159('doc', 'Country: Japan', 'Country: Japan (help' + '@example.org)')],
+    ['the changelog with one work more', w159('changelog', 'On 2026-12-07 Sophaxis listed ' + count159 + ' works', 'On 2026-12-07 Sophaxis listed ' + (count159 + 1) + ' works')],
+    ['the changelog without the check', w159('changelog', 'A new check (159)', 'A check')],
+  ];
+  const missed159 = B159.filter(([, b]) => problems159(b).length === 0).map(([k]) => k);
+  ok('break on purpose: each of ' + B159.length + ' ways (' + B159.map(([k]) => k).join(', ') + ') fails', missed159.length === 0, missed159.join(' / '));
+  ok('the changelog gives the ' + B159.length + ' break tests of this check', real159.changelog.includes('fails in each of ' + B159.length + ' ways it is broken on purpose.'));
+}
+
 console.log('\n' + '-'.repeat(60));
 if (fails.length) {
   console.log(pass + ' passed, ' + fails.length + ' failed.');
