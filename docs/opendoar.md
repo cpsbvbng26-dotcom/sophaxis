@@ -1,30 +1,52 @@
 # Draft: the application to OpenDOAR
 
-Draft, not sent. Prepared on 2026-11-11 and brought up to date on 2026-11-23, for the day OpenDOAR takes new submissions again; Jisc said it would give an update in January 2027.
+Draft, not sent. Prepared on 2026-11-11 and brought up to date on 2026-11-23 and on 2026-12-07, for the day OpenDOAR takes new submissions again; Jisc said it would give an update in January 2027.
 
 This page adds no rule; the [policies](../policy.md) govern. Whether Sophaxis is listed is OpenDOAR's decision.
 
 ## Before sending
 
-- Read the form as it is then. The headings below are those a directory of repositories usually asks for; they were not read from OpenDOAR's form, which is closed. Put each answer under the field that asks for it, and leave out what the form does not ask.
-- Check every fact below against the site on the day, and change this page first if one has changed.
-- Give the contact address of the operator's ORCID record, not one written here.
-- Record the date of the application in the table of registrations in the README, in both languages, and nothing about the outcome until OpenDOAR answers.
+- On 2026-12-07 (Japan time) Claude read OpenDOAR's inclusion criteria, <https://opendoar.ac.uk/help/inclusion-criteria>, and Jisc's form for registering a repository, <https://www.jisc.ac.uk/forms/register-your-repository-in-opendoar>, through a search service. The copies it gave were taken on 2026-11-25 for the criteria and on 2026-10-01 for the form, so the form may since have closed with the pause. The answers below follow the fields of that copy of the form. The review may change the criteria and the form.
+- Each fact below is checked against the site on the day the application is sent, and this page is changed first if one has changed.
+- The form asks for the email address of the person who applies. It is the address on the operator's ORCID record, and it is not written here.
+- The form's own contact address for the repository must be a generic one. Sophaxis has none, so that field, which is optional, stays empty.
+- The README, in both languages, records the date of the application in the table of registrations, and nothing about the outcome until OpenDOAR answers.
+
+## The inclusion criteria
+
+As read on 2026-12-07, OpenDOAR lists a repository whose materials are free to read, need no registration or login, and are there in full, not only as abstracts or metadata.
+Some restricted or metadata-only records are allowed, but the site must hold at least five scholarly materials in full.
+The site must be reliably accessible worldwide.
+OpenDOAR does not list an electronic journal, an aggregator that only links to open access content on other sites, or a library catalogue.
+
+- Free, with no login: Sophaxis charges nothing, and no page or PDF asks for an account.
+- In full: on 2026-12-07 Sophaxis listed 3 works, and each had an unmodified PDF copy on Sophaxis's own server. That is fewer than five, so Sophaxis did not yet meet the minimum on that day. Whether and when it does depends on the works submitted to it.
+- Not only links: each listed work has its PDF copy on Sophaxis's own server. Jisc's answer of 2026-11-08 said a preprint server that holds the PDFs on its own server would likely meet the criteria.
+- Not a journal: Sophaxis moderates and does not peer review, and it publishes no journal.
 
 ## The answers
+
+The fields of the form, in its order, with the answer for each. A field the form does not ask is left out.
 
 - Name: Sophaxis
 - Address: https://sophaxis.vercel.app/
 - OAI-PMH base URL: https://sophaxis.vercel.app/oai
-- Metadata formats: `oai_dc` and `oai_openaire`
-- Type: a disciplinary repository; an overlay preprint server
-- Subjects: Philosophy, Mathematics, Logic, Philosophy of Mathematics, Philosophy of Science
-- Content: preprints
-- Interface: English, with Japanese translations of the policies and of the main pages
+- Type: Disciplinary, of the form's choices (Institutional, Disciplinary, Aggregating, Governmental, Multi-institutional); an overlay preprint server
+- Software: Other, of the form's list. Its own static site generator in Node.js, with no dependencies; the OAI-PMH interface runs as a function on Vercel. The code is MIT, at https://github.com/cpsbvbng26-dotcom/sophaxis.
+- Content types: Reports and working papers. The form has no box for preprints, and this is the nearest; every listed work is a preprint.
+- Subject areas: Arts and humanities; Mathematics
+- Open access policy: Yes. [Licence Policy](https://sophaxis.vercel.app/policies/licences.html), [Copyright Policy](https://sophaxis.vercel.app/policies/copyright.html)
+- Organisation: Sophaxis, from 2026-12-04 an international NGO (an unincorporated association) with no legal personality. One person runs it, unpaid: Takuya Nemoto (ORCID 0009-0000-1406-0547).
+- Organisation URL: https://sophaxis.vercel.app/
 - Country: Japan
-- Organisation: none. One person runs it, unpaid: Takuya Nemoto (ORCID 0009-0000-1406-0547).
+- Name of the person who applies: Takuya Nemoto. Their organisation: Sophaxis. Repository manager: Yes.
+
+Further facts, for any field that asks:
+
+- Metadata formats: `oai_dc` and `oai_openaire`
+- Subjects: Philosophy, Mathematics, Logic, Philosophy of Mathematics, Philosophy of Science
+- Interface: English, with Japanese translations of the policies and of the main pages
 - Began: 2026-10-30
-- Software: its own static site generator in Node.js, with no dependencies; the OAI-PMH interface runs as a function on Vercel. The code is MIT, at https://github.com/cpsbvbng26-dotcom/sophaxis.
 - Identifiers of Sophaxis itself: the OSF project, DOI 10.17605/OSF.IO/MQ7ZA; the code and the records at Zenodo, DOI 10.5281/zenodo.24033371 (every version).
 
 ## Description
