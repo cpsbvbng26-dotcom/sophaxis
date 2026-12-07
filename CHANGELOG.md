@@ -3,6 +3,10 @@
 The notable changes to Sophaxis, newest first. Each entry names the pull request that made it.
 The entries are grouped by the date of the merge. Version 1.0.0 was released on 2026-11-07 and archived at Zenodo (10.5281/zenodo.24033372; every version: 10.5281/zenodo.24033371). Version 1.1.0 is dated 2026-11-12 and gathers every change merged since 1.0.0, those of 2026-11-12 included. The operator stopped its release on 2026-11-12: no GitHub Release and no Zenodo version of 1.1.0 exist, and no Zenodo DOI of its own is recorded.
 
+## 2026-12-07
+
+- The OpenDOAR draft brought up to date. The owner asked on 2026-12-07 (Japan time) to prepare for OpenDOAR's update in January 2027, and Claude decided what to change. On 2026-12-07 Claude read, through a search service, copies of OpenDOAR's inclusion criteria (taken on 2026-11-25) and of Jisc's form for registering a repository (taken on 2026-10-01). `docs/opendoar.md` now follows the fields of that form, says how Sophaxis stands against each criterion, and gives the organisation as it has been since 2026-12-04. The criteria ask for at least five scholarly materials in full. On 2026-12-07 Sophaxis listed 3 works, each with a PDF copy on its own server, so it did not yet meet that minimum; the README says so in both languages. The form's contact address for the repository must be a generic one, Sophaxis has none, and that optional field stays empty. A new check (159) counts the works listed with a PDF copy from the records and holds the draft and the README to that number, and fails in each of 9 ways it is broken on purpose.
+
 ## 2026-12-03
 
 - The README, in both languages, records that on 2026-12-03 the operator emailed DOAPR again, at the address its FAQ gives, and that the mailing list rejected the message because only its subscribers can post to it. The application of 2026-11-01 is still under review, and the table of registrations is unchanged.
