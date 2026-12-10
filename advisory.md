@@ -1,6 +1,6 @@
 # Advisory board: a call
 
-Last updated: 2026-12-01.
+Last updated: 2026-12-10.
 
 Japanese: [諮問委員の募集（日本語訳）](./advisory.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -33,6 +33,7 @@ An adviser can leave at any time by saying so; their name then leaves the contac
 ## How to join
 
 Write to the operator by email, at the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547), with your ORCID iD and a sentence on why you would like to advise.
+What is written is used only to decide on the invitation, and, with the adviser's agreement, to publish their name, ORCID iD and declaration on the contact page, as the [Privacy Policy](./policies/privacy.md) sets out. It is kept only as emails in the operator's mailbox at iCloud Mail. An offer that is not accepted is deleted within 30 days of the answer.
 The operator decides whom to invite. Until 2026-11-25, the operator answers every message. From 2026-11-26, the operator aims to answer every message within 7 days; during a pause under "Continuity" in the [Terms of Use](./policies/terms.md), the answer waits until the pause ends.
 Each adviser is named, with an ORCID iD, on the contact page, only after they agree to it.
 

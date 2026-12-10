@@ -1,6 +1,6 @@
 # Operator and contact
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-10.
 
 Japanese: [運営者と連絡先（日本語訳）](./contact.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -35,6 +35,7 @@ Introducing Sophaxis: [the page for anyone introducing it](./press.md), and [the
 
 Complaints, legal matters and anything about personal data go by email, not to a public issue: use the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547).
 Personal data in an email is used only to answer it, as the [Privacy Policy](./policies/privacy.md) sets out.
+An offer to become a member or an adviser is used as [Members: a call](./members.md) and [Advisory board: a call](./advisory.md) set out.
 An email reaches the operator's mailbox at iCloud Mail, which iTunes K.K., a company in Japan, provides to users in Japan, and which Apple Inc. may handle in the United States on its behalf.
 No consent is asked of anyone who writes. The Privacy Policy, under "Services outside Japan", says why, and what the system of the United States is.
 

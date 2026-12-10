@@ -66,7 +66,7 @@ Sophaxis has also applied to the registries below. None of them has listed it ye
 | Registry | What it is | Applied | State |
 | --- | --- | --- | --- |
 | DOAPR (COAR) | Directory of Open Access Preprint Repositories | 2026-11-01 | Under review |
-| OpenDOAR (Jisc) | Directory of Open Access Repositories | 2026-11-08 | Asked; likely eligible, but new submissions are paused until an update in January 2027 |
+| OpenDOAR (Jisc) | Directory of Open Access Repositories | 2026-11-08 | Asked; likely eligible, but new submissions are paused until an update in January 2027; the criteria ask for at least 5 full texts, and 3 were listed on 2026-12-07 |
 | ASAPbio | Directory of preprint servers and their policies | 2026-11-10 | Requested by email; not listed as of 2026-11-16 |
 
 PhilPapers, asked on 2026-11-03, did not add Sophaxis to its Open Access Gateway; its answer is recorded under "Operator and contact" below.
@@ -354,7 +354,7 @@ Zenodo に Sophaxis のコミュニティを置いています。2026-11-07 に�
 | 登録先 | 何か | 申請日 | 状態 |
 | --- | --- | --- | --- |
 | DOAPR（COAR） | オープンアクセスのプレプリントリポジトリの一覧 | 2026-11-01 | 審査中 |
-| OpenDOAR（Jisc） | オープンアクセスのリポジトリの一覧 | 2026-11-08 | 問い合わせ済み。基準を満たす見込みだが、新しい登録は 2027 年 1 月の案内まで止まっている |
+| OpenDOAR（Jisc） | オープンアクセスのリポジトリの一覧 | 2026-11-08 | 問い合わせ済み。基準を満たす見込みだが、新しい登録は 2027 年 1 月の案内まで止まっている。基準は全文の資料を五つ以上求め、2026-12-07 の掲載は 3 件 |
 | ASAPbio | プレプリントサーバーとその方針の一覧 | 2026-11-10 | 依頼済み（メール）。2026-11-16 の時点で載っていない |
 
 2026-11-03 に依頼した PhilPapers は、Sophaxis を Open Access Gateway に加えませんでした。その答えは下に記してあります。
