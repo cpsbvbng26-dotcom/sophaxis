@@ -4,8 +4,15 @@
   <id>https://sophaxis.vercel.app/news.html</id>
   <link rel="self" href="https://sophaxis.vercel.app/news.xml"/>
   <link href="https://sophaxis.vercel.app/news.html"/>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/news.html#n21</id>
+    <title>Where the list of members is kept, and two purposes</title>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>The Privacy Policy now says that applications to become a member, the list of members and the minutes of the general meeting are kept only as emails in the operator's mailbox, how long each is kept, and that the general meeting meets by email only, with each notice sent to each member separately. From 2026-12-10, what a person writes to become a member is used also to hold the general meeting, record its decisions and minutes and hear a member before removal, and what a person writes to offer to advise is used to decide on the offer and, with the adviser's agreement, to publish their name, ORCID iD and declaration of interests.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/news.html#n20</id>
     <title>From 2026-12-04: a call for members</title>

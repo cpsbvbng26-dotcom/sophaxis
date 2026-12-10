@@ -30,7 +30,7 @@ A request that cannot be made in public goes by email to the address on the oper
 For personal data and other serious harm, the record page (its title, authors, abstract and PDF copy) is taken offline at once, before the decision, while GitHub Actions runs for Sophaxis, and OAI-PMH reports the record as deleted until it is put back.
 The address keeps working, so that citations lead to the notice instead of to nothing.
 Vercel processes each request, including the IP address, in order to serve the page, under its own privacy policy.
-The operator's address is not published; it is given on request, without delay.
+The operator's address is not published; it is given without delay to a person whose personal data Sophaxis holds, on their request.
 A person can ask for access to, correction of, suspension of the use of, or deletion of their personal data held by Sophaxis, through a removal issue that names only the Sophaxis id and the kind of request, or by email to the address on the operator's [ORCID record](https://orcid.org/0009-0000-1406-0547).
 Sophaxis keeps an unmodified copy of the PDF of each listed version, so that search engines can index the full text.
 Authors can ask for the copy to be removed; the record then links to the repository only.

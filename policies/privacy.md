@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-10.
 
 Japanese: [個人情報の取り扱いについて](./privacy.ja.md), which follows the headings of Japan's Act on the Protection of Personal Information.
 
@@ -13,7 +13,7 @@ A citation whose source could not be fetched is named there as not quoted, with 
 ## Who handles personal data
 
 The operator of Sophaxis, Takuya Nemoto, handles it.
-The operator's address is not published; it is given on request, without delay.
+The operator's address is not published; it is given without delay to a person whose personal data Sophaxis holds, on their request.
 Sophaxis applies Japan's Act on the Protection of Personal Information in full, as if its operator were a business operator under that Act.
 From 2026-12-04, Sophaxis is an international NGO (an unincorporated association) run by one person, with no legal personality; that name does not change who handles personal data.
 
@@ -34,7 +34,8 @@ Personal data is used only for these purposes:
 - to tell search engines which addresses are new, changed or removed;
 - to answer requests to withdraw, correct or remove a record, and requests about personal data;
 - to serve the site, and to find and fix faults from Vercel's request logs;
-- from 2026-12-04, under [Members: a call](../members.md), to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting; Sophaxis publishes only the number of members;
+- from 2026-12-04, under [Members: a call](../members.md), to decide on an application to become a member, to keep the list of members, which is not published, and to send the notices of the general meeting; Sophaxis publishes only the number of members; from 2026-12-10, also to hold the general meeting by email, to record its decisions and minutes, and to hear a member before removal;
+- from 2026-12-10, under [Advisory board: a call](../advisory.md), to decide on an offer to advise, and, with the adviser's agreement, to publish their name, ORCID iD and declaration of interests on the contact page;
 - to answer questions, complaints, disputes and security reports.
 
 The purposes of 2026-12-01 apply only to submissions whose issue is opened on or after that day, and the purpose of the higher barriers of 2026-12-10 only to submissions whose issue is opened on or after 2026-12-10. The purpose of removal of 2026-12-10 applies to every listed record, whenever it was listed.
@@ -107,6 +108,7 @@ The issues, with the GitHub usernames in them, stay as long as GitHub keeps them
 GitHub's notifications may carry a copy of the content of an issue to the accounts set to receive them, by email too, and the operator's account may be one of them; that copy is handled under GitHub's Terms of Service and Privacy Statement, and the pages of GitHub's documentation that were fetched do not say that it goes away when the issue is emptied or deleted. Apart from it, the operator makes no copy of an issue.
 The logs of the automatic steps that read an issue keep no text of the issue, and GitHub keeps them, with the list of runs, for the period set for the repository, as the [Takedown Policy](./takedown.md) sets out.
 Vercel keeps its request logs for the period its service sets, and the operator does not copy them.
+An application that is not accepted is deleted within 30 days of the answer. When a member leaves, only the name and the days of joining and leaving are kept, for 3 years after leaving, and are then deleted. The minutes record the decisions and the numbers of votes, not how each member voted, and are kept as long as Sophaxis lasts. An offer to advise that is not accepted is deleted within 30 days of the answer.
 A removed record keeps only its Sophaxis id and the day of removal, as the [Takedown Policy](./takedown.md) sets out.
 From 2026-12-01, when a removal issue reports exposure of personal data, the automatic step reads the public labels of the earlier removal issues of the account that opened it, to apply the exception of the Moderation Policy under "Automatic hiding"; it keeps nothing of them.
 Earlier versions stay in the history of the public repository and in the saves of the Internet Archive; the operator asks GitHub and the Internet Archive to remove them.
@@ -228,7 +230,7 @@ The measures, under the headings that Japan's Personal Information Protection Co
 
 - Organisation: one person, the operator, handles personal data and answers for it. Every change to the records is a public commit or pull request.
 - People: no one else handles personal data for Sophaxis. Before a moderator is invited, the operator writes here what personal data a moderator may handle and how the operator supervises it.
-- Physical: Sophaxis has no servers or papers of its own. The records live in the GitHub repository and the site on Vercel.
+- Physical: Sophaxis has no servers or papers of its own. The records live in the GitHub repository and the site on Vercel. Applications to become a member, the list of members and the minutes of the general meeting are kept only as emails in the operator's mailbox at iCloud Mail, never in the repository, on the site or in any other service.
 - Technical: the automatic steps hold no key but the token GitHub gives each run, with the least permissions they need. Earlier versions of the site on Vercel are not open to the public. The operator's GitHub account, the only one that can change the repository, uses two-factor authentication. The operator signs in to Vercel, which serves the site, through that GitHub account.
 - The countries where data is kept: as set out under "Services outside Japan" above. The emails in the operator's mailbox may be handled by Apple Inc. in the United States on behalf of iTunes K.K.; the operator keeps them only as long as needed, and takes the system of the United States into account, as set out there.
 

@@ -5,8 +5,15 @@
   <id>https://sophaxis.vercel.app/policies/changes.xml</id>
   <link rel="self" href="https://sophaxis.vercel.app/policies/changes.xml"/>
   <link href="https://sophaxis.vercel.app/policy.html"/>
-  <updated>2026-12-03T00:00:00Z</updated>
+  <updated>2026-12-10T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c51</id>
+    <title>Where the list of members is kept, how long, and two purposes</title>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <updated>2026-12-10T00:00:00Z</updated>
+    <summary>The Privacy Policy now says that applications to become a member, the list of members and the minutes of the general meeting are kept only as emails in the operator's mailbox at iCloud Mail, never in the repository, on the site or in any other service; that an application not accepted is deleted within 30 days of the answer; that a former member's name and days of joining and leaving are kept for 3 years after leaving and then deleted; and that the minutes record decisions and numbers of votes, not how each member voted. It adds two purposes: to hold the general meeting by email, record its decisions and minutes and hear a member before removal; and, under Advisory board: a call, to decide on an offer to advise and, with the adviser's agreement, publish their name, ORCID iD and declaration of interests. The general meeting meets by email only, and each notice goes to each member separately. No member or adviser has joined, so no data is yet held for these purposes; they cover only what a person sends after reading them, and narrow no right, so they are in effect since their publication on 2026-12-10. Claude decided this on 2026-12-10, when the owner asked for the legal risk of every site to be brought as close to zero as can be. Policies: Privacy Policy.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c50</id>
     <title>A purpose for applications to become a member</title>

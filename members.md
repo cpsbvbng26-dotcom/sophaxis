@@ -1,6 +1,6 @@
 # Members: a call
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-10.
 
 Japanese: [構成員の募集（日本語訳）](./members.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -16,7 +16,7 @@ Until a member joins and the rules below are adopted, Sophaxis stays run by one 
 
 ## What a member does
 
-- Takes part in the general meeting, by email or online. Each member has one vote.
+- Takes part in the general meeting, by email. Each member has one vote.
 - Does no work for Sophaxis unless they choose to.
 - Speaks for themselves only. Being a member says nothing about the quality of any listed work, and does not involve the member's employer or institution.
 
@@ -51,6 +51,11 @@ Write to the operator by email, at the address on the operator's [ORCID record](
 - a sentence on why you would like to join.
 
 What is written is used only to decide on the application, to keep the list of members, and to send the notices of the general meeting, as the [Privacy Policy](./policies/privacy.md) sets out.
+From 2026-12-10, it is also used to hold the general meeting by email, to record its decisions and minutes, and to hear a member before removal.
+Applications to become a member, the list of members and the minutes of the general meeting are kept only as emails in the operator's mailbox at iCloud Mail, never in the repository, on the site or in any other service.
+Every notice and every call for a vote is sent to each member separately, so that no member's email address is shown to another member.
+The name of a member is not shown to other members unless the member agrees.
+An application that is not accepted is deleted within 30 days of the answer. When a member leaves, only the name and the days of joining and leaving are kept, for 3 years after leaving, and are then deleted. The minutes record the decisions and the numbers of votes, not how each member voted, and are kept as long as Sophaxis lasts.
 No application, and nothing else that a person writes, is given to a language model, even with consent.
 The list of members is not published. Sophaxis publishes only the number of members.
 
@@ -65,17 +70,17 @@ Membership gives no say in the decision on any submission.
 
 ## The rules (draft)
 
-These rules take effect when the first member joins and the first general meeting adopts them.
+These rules take effect on a day announced on the top page beforehand, after the first general meeting adopts them and the operator has read the Terms of Use again for the change of their other party.
 Until then they are a draft, and any change to them is made on this page and kept in the public repository.
 
 1. Name. The association is named 国際NGO ソファクシス（Sophaxis）; in English, Sophaxis (an international NGO). It has no legal personality. Until these rules take effect, it is run by one person.
 2. Purpose. Its purpose is the one set out in the Statement of Purpose.
-3. Office. Its office is at the address of the Representative. The address is not published; it is given on request, as the Privacy Policy says.
+3. Office. Its office is at the address of the Representative. The address is not published; it is given only as the Privacy Policy says.
 4. Members. A person who meets the conditions above becomes a member when the Representative accepts them. A member stops being one on leaving, on death, or when the general meeting removes them for breaking these rules or for no longer meeting the conditions. A member is heard before being removed.
-5. General meeting. The general meeting is made up of all the members, the Representative among them. It meets by email or online at least once a year, and whenever the Representative or a third of the members ask. It can decide when more than half of all the members take part. It decides by a majority of the members who take part; when the votes are equal, the Representative decides. It decides on the choice of the Representative and on the removal of a member.
+5. General meeting. The general meeting is made up of all the members, the Representative among them. It meets by email at least once a year, and whenever the Representative or a third of the members ask. It can decide when more than half of all the members take part. It decides by a majority of the members who take part; when the votes are equal, the Representative decides. It decides on the choice of the Representative and on the removal of a member.
 6. Representative. The Representative represents the association and runs it day to day. The first Representative is the operator, Takuya Nemoto. The general meeting chooses the Representative after that.
 7. Property. The association owns no property, takes on no debt, and does not ask for or accept money. A change to this is a change to these rules.
-8. Records. The Representative keeps the list of members and the minutes of the general meeting. The list is not published; the number of members is.
+8. Records. The Representative keeps the list of members and the minutes of the general meeting, as emails in the Representative's mailbox. The list is not published; the number of members is. The minutes record the decisions and the numbers of votes, not how each member voted.
 9. Changes. These rules change only by a decision of the general meeting taken by two thirds of all the members. A change is announced on the top page before it takes effect.
 10. Dissolution. The association is dissolved only by a decision of the general meeting taken by two thirds of all the members. The site and its records are then handled as "Continuity" in the Terms of Use sets out.
 
