@@ -1,5 +1,12 @@
 [
   {
+    "date": "2026-12-10",
+    "policies": ["privacy"],
+    "title": "Where the list of members is kept, how long, and two purposes",
+    "text": "The Privacy Policy now says that applications to become a member, the list of members and the minutes of the general meeting are kept only as emails in the operator's mailbox at iCloud Mail, never in the repository, on the site or in any other service; that an application not accepted is deleted within 30 days of the answer; that a former member's name and days of joining and leaving are kept for 3 years after leaving and then deleted; and that the minutes record decisions and numbers of votes, not how each member voted. It adds two purposes: to hold the general meeting by email, record its decisions and minutes and hear a member before removal; and, under Advisory board: a call, to decide on an offer to advise and, with the adviser's agreement, publish their name, ORCID iD and declaration of interests. The general meeting meets by email only, and each notice goes to each member separately. No member or adviser has joined, so no data is yet held for these purposes; they cover only what a person sends after reading them, and narrow no right, so they are in effect since their publication on 2026-12-10. Claude decided this on 2026-12-10, when the owner asked for the legal risk of every site to be brought as close to zero as can be.",
+    "ja": "個人情報の取り扱いについてに、次のことを書きます。構成員になる申し込み、構成員の名簿、総会の議事録は、運営者の iCloud メールの受信箱にメールとしてだけ置き、リポジトリにも、サイトにも、ほかのどのサービスにも置きません。迎えなかった申し込みは返事から 30 日のうちに消します。辞めた構成員の名前と、加わった日と辞めた日は、辞めてから 3 年のあいだ残し、そのあと消します。議事録は、決めたことと票の数を書き、だれがどう投じたかは書きません。目的を二つ足します。総会をメールで開き、決めたことと議事録を残し、構成員を除く前に聞き取るため。諮問委員の募集のもとで、委員の申し出を判断し、委員が同意したときに名・ORCID iD・利益相反の申告を公開するためです。総会はメールだけで開き、知らせは構成員ひとりずつに別々に送ります。まだ構成員も委員もいないので、この目的で持つデータはありません。目的が掛かるのは、読んだあとに送られるものだけで、どの権利も狭めないので、2026-12-10 の公開から効きます。2026-12-10 に、すべてのサイトの法的な危険を限りなくゼロに近づけるよう利用者が求め、Claude が決めました。"
+  },
+  {
     "date": "2026-12-03",
     "policies": ["privacy"],
     "from": "2026-12-04",
