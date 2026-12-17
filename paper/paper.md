@@ -15,7 +15,7 @@ authors:
     orcid: 0009-0000-1406-0547
     affiliation: 1
 affiliations:
-  - name: Independent Researcher, Japan
+  - name: Unaffiliated, Japan
     index: 1
 date: 25 November 2026
 bibliography: paper.bib

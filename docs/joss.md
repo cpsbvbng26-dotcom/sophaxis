@@ -75,7 +75,7 @@ The state is one of: met, partly met, not yet, at submission (to be done on the 
 | The date, "using the following format: `%e %B %Y`", and the title as plain text | met | Check 41. |
 | "A list of key references, including to other software addressing related needs" | met | `paper/paper.bib`. Every DOI was read at api.crossref.org or api.datacite.org, and `verification/paper-dois.json` keeps what the registry answered; Check 41 fails if an entry differs from it. Entries for services and code are cited by their address. |
 | "Acknowledgement of any financial support" | met | The paper says, as the README does, that the operator runs Sophaxis as an unpaid volunteer on free services and pays for Claude Code. |
-| The author, the ORCID iD and the affiliation | met | One author, with the ORCID iD. The affiliation line is "ZEN University, Japan", decided by the operator on 2026-11-11; the paper gives no title and no ROR identifier. |
+| The author, the ORCID iD and the affiliation | met | One author, with the ORCID iD. The affiliation line is "Unaffiliated, Japan", decided by the operator on 2026-12-17; the paper gives no title and no ROR identifier. |
 | "The paper may be in a short-lived branch" or on the default branch, with the software | met | The paper is on main, beside the code. |
 
 ## On the day, and after the review

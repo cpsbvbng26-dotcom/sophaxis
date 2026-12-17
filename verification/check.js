@@ -5737,9 +5737,9 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
     return bad;
   };
   /* The JOSS draft: one affiliation, with no title. Until 2026-12-17 it was the university where the author is enrolled, with a sentence
-   * under Acknowledgements that Sophaxis is not its project. From 2026-12-17, at the operator's request, it is Independent Researcher, Japan,
+   * under Acknowledgements that Sophaxis is not its project. From 2026-12-17, at the operator's request, it is Unaffiliated, Japan,
    * and the paper names no university anywhere (a name that need not be written is left out). */
-  const AFFIL = 'affiliations:\n  - name: Independent Researcher, Japan\n    index: 1\n';
+  const AFFIL = 'affiliations:\n  - name: Unaffiliated, Japan\n    index: 1\n';
   const paperProblems = (t) => {
     const bad = [];
     const head = /^---\n([\s\S]*?)\n---\n/.exec(t);
@@ -5791,7 +5791,7 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
   const cp = cffProblems(cff, notes), pp = paperProblems(paper), gp = pageProblems(S.PAGES, RAW), ap = auditProblems(audit, pool);
   ok('the message of CITATION.cff says, as the notes of .zenodo.json do, that the text is CC BY 4.0 and the code MIT, that its licence field covers the code only, that each listed work keeps its own licence, and that texts by others are not licensed under CC BY 4.0',
     cp.length === 0, cp.join(', '));
-  ok('the JOSS draft names one affiliation, Independent Researcher, Japan, and no title, and names no university',
+  ok('the JOSS draft names one affiliation, Unaffiliated, Japan, and no title, and names no university',
     pp.length === 0, pp.join(', '));
   ok('JOSS\'s guide to the paper is listed in tools/sources.js at a fixed commit, kept in parts with its SHA-256, and holds the words the record quotes on affiliations',
     gp.length === 0, gp.join(', '));

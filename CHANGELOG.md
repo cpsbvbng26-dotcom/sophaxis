@@ -5,7 +5,7 @@ The entries are grouped by the date of the merge. Version 1.0.0 was released on 
 
 ## 2026-12-17
 
-- The JOSS draft (`paper/paper.md`) names one affiliation, in the form decided on 2026-12-17 at the operator's request and written in the draft's affiliation line, in place of a university's name. The sentence under Acknowledgements that Sophaxis is not a project of the university is gone, and the draft names no university. The check holds the one affiliation and the absence of a university's name; broken copies fail. The pull request was merged with a title the check does not read (“Merge pull request #294: …”), so its number is not cited here.
+- The JOSS draft (`paper/paper.md`) names one affiliation, in the form the operator decided on 2026-12-17 and written in the draft's affiliation line, in place of a university's name. The sentence under Acknowledgements that Sophaxis is not a project of the university is gone, and the draft names no university. The check holds the one affiliation and the absence of a university's name; broken copies fail. The pull request was merged with a title the check does not read (“Merge pull request #294: …”), so its number is not cited here.
 
 ## 2026-12-10
 
