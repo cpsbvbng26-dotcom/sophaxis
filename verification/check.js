@@ -5736,10 +5736,10 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
     for (const x of CFF_LIC) { if (!msg.includes(x)) bad.push('not in the message: ' + x.slice(0, 30)); if (!String(notes || '').includes(x)) bad.push('not in .zenodo.json: ' + x.slice(0, 30)); }
     return bad;
   };
-  /* The JOSS draft: one affiliation, the university where the author is enrolled, with no title; the body says in one sentence
-   * that Sophaxis is not a project of the university and that the university does not endorse it. */
-  const AFFIL = 'affiliations:\n  - name: ZEN University, Japan\n    index: 1\n';
-  const NOT_UNIV = 'Sophaxis is not a project of ZEN University, and the university does not endorse it.';
+  /* The JOSS draft: one affiliation, with no title. Until 2026-12-17 it was the university where the author is enrolled, with a sentence
+   * under Acknowledgements that Sophaxis is not its project. From 2026-12-17, at the operator's request, it is Independent Researcher, Japan,
+   * and the paper names no university anywhere (a name that need not be written is left out). */
+  const AFFIL = 'affiliations:\n  - name: Independent Researcher, Japan\n    index: 1\n';
   const paperProblems = (t) => {
     const bad = [];
     const head = /^---\n([\s\S]*?)\n---\n/.exec(t);
@@ -5747,8 +5747,7 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
     const body = t.slice(head[0].length).replace(/<!--[\s\S]*?-->/g, '');
     if (!t.includes(AFFIL)) bad.push('the affiliation');
     if ((head[1].match(/^  - name:/gm) || []).length !== 2) bad.push('more than the one author and the one affiliation');
-    const ack = (body.split('\n# Acknowledgements\n')[1] || '').split('\n# ')[0];
-    if (!sp(ack).includes(NOT_UNIV)) bad.push('the sentence on the university, under Acknowledgements');
+    if (/ZEN|[Uu]niversity/.test(t)) bad.push('the name of a university');
     return bad;
   };
   /* JOSS's guide to the paper, fetched from GitHub at a fixed commit, kept in parts with its SHA-256, holding the words quoted. */
@@ -5792,7 +5791,7 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
   const cp = cffProblems(cff, notes), pp = paperProblems(paper), gp = pageProblems(S.PAGES, RAW), ap = auditProblems(audit, pool);
   ok('the message of CITATION.cff says, as the notes of .zenodo.json do, that the text is CC BY 4.0 and the code MIT, that its licence field covers the code only, that each listed work keeps its own licence, and that texts by others are not licensed under CC BY 4.0',
     cp.length === 0, cp.join(', '));
-  ok('the JOSS draft names one affiliation, ZEN University, Japan, and no title, and says under Acknowledgements that Sophaxis is not a project of the university and is not endorsed by it',
+  ok('the JOSS draft names one affiliation, Independent Researcher, Japan, and no title, and names no university',
     pp.length === 0, pp.join(', '));
   ok('JOSS\'s guide to the paper is listed in tools/sources.js at a fixed commit, kept in parts with its SHA-256, and holds the words the record quotes on affiliations',
     gp.length === 0, gp.join(', '));
@@ -5807,10 +5806,9 @@ console.log('\n118. What a fourth, read-only pass of 2026-11-12 found: CITATION.
     && cffProblems(cff, String(notes).replace('The licence field of this record covers the code only.', '')).length > 0
     && cffProblems(cff.replace('license: MIT', 'license: CC-BY-4.0'), notes).length > 0
     && paperProblems(paper.replace(AFFIL, '')).length > 0
-    && paperProblems(paper.replace(AFFIL, AFFIL + '  - name: Independent Researcher\n    index: 2\n')).length > 0
-    && paperProblems(paper.replace('Sophaxis is not a project of ZEN University', 'Sophaxis is a project of ZEN University')).length > 0
-    && paperProblems(paper.replace('and the university does not endorse it.', 'and the university endorses it.')).length > 0
-    && paperProblems(paper.replace('\n' + NOT_UNIV + '\n', '\n').replace('# Summary\n', '# Summary\n\n' + NOT_UNIV + '\n')).length > 0
+    && paperProblems(paper.replace(AFFIL, AFFIL + '  - name: Independent\n    index: 2\n')).length > 0
+    && paperProblems(paper.replace(AFFIL, 'affiliations:\n  - name: ZEN University, Japan\n    index: 1\n')).length > 0
+    && paperProblems(paper.replace('# Acknowledgements\n', '# Acknowledgements\n\nSophaxis is not a project of ZEN University.\n')).length > 0
     && pageProblems({ ...S.PAGES, 'joss-paper-src': { url: 'https://raw.githubusercontent.com/openjournals/joss/main/docs/paper.md' } }, RAW).length > 0
     && pageProblems(S.PAGES, r1).length > 0 && pageProblems(S.PAGES, r2).length > 0
     && [audit.replace('この表の判定は、表現 2 です。', 'この表の判定は、表現 1 です。'),
