@@ -15,7 +15,7 @@ authors:
     orcid: 0009-0000-1406-0547
     affiliation: 1
 affiliations:
-  - name: ZEN University, Japan
+  - name: Independent Researcher, Japan
     index: 1
 date: 25 November 2026
 bibliography: paper.bib
@@ -122,6 +122,5 @@ The affirmation that JOSS asks of the authors, that they reviewed, edited and va
 
 Sophaxis depends on the open metadata of DataCite, Crossref, JaLC and ORCID, and on the repositories that hold the works it lists.
 The operator runs Sophaxis as an unpaid volunteer, within the free services of GitHub and Vercel, and pays personally for Claude Code.
-Sophaxis is not a project of ZEN University, and the university does not endorse it.
 
 # References
