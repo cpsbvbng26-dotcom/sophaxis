@@ -1377,12 +1377,16 @@ console.log('\n36. Sophaxis elsewhere: the OSF project');
   ok('the top page links the OSF project and its DOI as sameAs of the site', read(path.join(ROOT, 'site', 'index.html')).includes('<link itemprop="sameAs" href="https://osf.io/mq7za/"><link itemprop="sameAs" href="https://doi.org/10.17605/OSF.IO/MQ7ZA">'));
   {
     const rd = read(path.join(ROOT, 'README.md'));
-    /* FAIRsharing was dropped on 2026-11-06 as not worth keeping: it is named nowhere in the README or on the site. */
-    ok('the OAI-PMH validation is recorded as a validation, not a listing, in both languages, and FAIRsharing is named nowhere',
+    /* FAIRsharing record 9430 became public on 2026-12-19; its DOI is awaiting issue. */
+    ok('the OAI-PMH validation is recorded as a validation, not a listing, in both languages, and FAIRsharing record 9430 is listed with its DOI awaiting issue',
       rd.includes('On 2026-11-03 (Japan time) the OAI-PMH base URL, <https://sophaxis.vercel.app/oai>, passed the initial tests')
       && rd.includes('so this is a validation, not a listing.') && rd.includes('2026-11-03（日本時間）に、OAI-PMH の入口') && rd.includes('これは検証であって、一覧への掲載ではありません。')
-      && !/FAIRsharing|fairsharing\.org/i.test(rd) && !/registered (with|in) the Open Archives/i.test(rd)
-      && !fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).filter((f) => f.endsWith('.html')).some((f) => /FAIRsharing|openarchives\.org\/Register/i.test(read(path.join(ROOT, 'site', f)))));
+      && rd.includes('Sophaxis has been listed in FAIRsharing, a registry of data and metadata standards, databases and repositories, since 2026-12-19 (Japan time): [record 9430](https://fairsharing.org/9430). The record is public; its DOI is awaiting issue.')
+      && rd.includes('FAIRsharing（データとメタデータの標準、データベース、リポジトリの登録簿）に、2026-12-19（日本時間）から載っています（[記録 9430](https://fairsharing.org/9430)）。記録は公開されていますが、DOI は発行待ちです。')
+      && !/registered (with|in) the Open Archives/i.test(rd)
+      && read(path.join(ROOT, 'site', 'index.html')).includes('<p class="meta">Listed in <a href="https://fairsharing.org/9430">FAIRsharing</a>, a registry of data and metadata standards, databases and repositories, since 2026-12-19 (Japan time).</p>')
+      && read(path.join(ROOT, 'site', 'contact.html')).includes('<a href="https://fairsharing.org/9430">record 9430</a>')
+      && read(path.join(ROOT, 'site', 'contact.ja.html')).includes('<a href="https://fairsharing.org/9430">記録 9430</a>'));
   }
   /* The Open Access Directory entry, which the operator added, is shown on both top pages with its page, its sections and the day
    * it was last confirmed, said to be no review, and kept out of listedIn (which means a listing that the registry put up after the operator submitted a record). */
@@ -1546,10 +1550,10 @@ console.log('\n36. Sophaxis elsewhere: the OSF project');
     && read(path.join(ROOT, 'contact.ja.md')).includes('- ROAR：Sophaxis は、2026-11-06（日本時間）から、サウサンプトン大学の Registry of Open Access Repositories に載っています。[記録 27422](https://roar.eprints.org/27422/) です。')
     && read(path.join(ROOT, 'site', 'contact.html')).includes('<a href="https://roar.eprints.org/27422/">record 27422</a>')
     && read(path.join(ROOT, 'site', 'contact.ja.html')).includes('<a href="https://roar.eprints.org/27422/">記録 27422</a>')
-    && JSON.stringify(JSON.parse(read(path.join(ROOT, 'site.json'))).listedIn) === JSON.stringify([{ name: 'ROAR', description: 'the Registry of Open Access Repositories at the University of Southampton', url: 'https://roar.eprints.org/27422/', since: '2026-11-06' }])
+    && JSON.stringify(JSON.parse(read(path.join(ROOT, 'site.json'))).listedIn) === JSON.stringify([{ name: 'ROAR', description: 'the Registry of Open Access Repositories at the University of Southampton', url: 'https://roar.eprints.org/27422/', since: '2026-11-06' }, { name: 'FAIRsharing', description: 'a registry of data and metadata standards, databases and repositories', url: 'https://fairsharing.org/9430', since: '2026-12-19' }])
     && read(path.join(ROOT, 'site', 'index.html')).includes('<p class="meta">Listed in <a href="https://roar.eprints.org/27422/">ROAR</a>, the Registry of Open Access Repositories at the University of Southampton, since 2026-11-06 (Japan time).</p>')
-    && read(path.join(ROOT, 'site', 'press.html')).includes('<tr><th scope="row">Listed in</th><td><a href="https://roar.eprints.org/27422/">ROAR</a> (since 2026-11-06)</td></tr>')
-    && read(path.join(ROOT, 'site', 'press.ja.html')).includes('<tr><th scope="row">掲載先</th><td><a href="https://roar.eprints.org/27422/">ROAR</a>（2026-11-06 から）</td></tr>')
+    && read(path.join(ROOT, 'site', 'press.html')).includes('<tr><th scope="row">Listed in</th><td><a href="https://roar.eprints.org/27422/">ROAR</a> (since 2026-11-06), <a href="https://fairsharing.org/9430">FAIRsharing</a> (since 2026-12-19)</td></tr>')
+    && read(path.join(ROOT, 'site', 'press.ja.html')).includes('<tr><th scope="row">掲載先</th><td><a href="https://roar.eprints.org/27422/">ROAR</a>（2026-11-06 から）, <a href="https://fairsharing.org/9430">FAIRsharing</a>（2026-12-19 から）</td></tr>')
     && read(path.join(ROOT, 'site', 'news.html')).includes('Sophaxis is listed in ROAR, the Registry of Open Access Repositories at the University of Southampton. <a href="https://roar.eprints.org/27422/">More</a>')
     && fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).filter((f) => f.endsWith('.html') && !['contact.html', 'contact.ja.html', 'index.html', 'press.html', 'press.ja.html', 'news.html', 'history.html', 'history.ja.html'].includes(f)).every((f) => !/\bROAR\b|roar\.eprints/.test(read(path.join(ROOT, 'site', f))))
     /* The history page names ROAR only as the title of its news item, with no link of its own. */
