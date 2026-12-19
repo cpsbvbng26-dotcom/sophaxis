@@ -7,7 +7,8 @@
   "issn": null,
   "listedIn": [
     { "name": "ROAR", "description": "the Registry of Open Access Repositories at the University of Southampton", "url": "https://roar.eprints.org/27422/", "since": "2026-11-06" },
-    { "name": "FAIRsharing", "description": "a registry of data and metadata standards, databases and repositories", "url": "https://fairsharing.org/9430", "since": "2026-12-19" }
+    { "name": "FAIRsharing", "description": "a registry of data and metadata standards, databases and repositories", "url": "https://fairsharing.org/9430", "since": "2026-12-19" },
+    { "name": "OpenAlex", "description": "an open catalogue of scholarly works, authors, sources and institutions", "url": "https://openalex.org/S7407162645", "since": "2026-12-20" }
   ],
   "dataProviderIn": [
     { "name": "CORE", "description": "the aggregator of open access research at the Open University", "descriptionJa": "英国のオープン大学が運営するオープンアクセスの論文の索引", "provider": 27777, "url": "https://core.ac.uk/data-providers/27777", "api": "https://api.core.ac.uk/v3/data-providers/27777", "since": "2026-11-10", "seen": "2026-11-26" }

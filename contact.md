@@ -1,6 +1,6 @@
 # Operator and contact
 
-Last updated: 2026-12-19.
+Last updated: 2026-12-20.
 
 Japanese: [運営者と連絡先（日本語訳）](./contact.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -76,6 +76,7 @@ The names and marks of Sophaxis, what was searched, and the steps when a notice 
 - ROAR: Sophaxis has been listed in the Registry of Open Access Repositories at the University of Southampton since 2026-11-06 (Japan time): [record 27422](https://roar.eprints.org/27422/).
 - CORE: Sophaxis is registered with CORE, the aggregator of open access research at the Open University, as a data provider: [provider 27777](https://core.ac.uk/data-providers/27777), whose record CORE created on 2026-11-10. On 2026-11-26 the operator checked CORE in a browser and found Sophaxis's records taken in.
 - FAIRsharing: Sophaxis has been listed in FAIRsharing, a registry of data and metadata standards, databases and repositories, since 2026-12-19 (Japan time): [record 9430](https://fairsharing.org/9430). The record is public; its DOI is awaiting issue.
+- OpenAlex: Sophaxis is registered in OpenAlex as a source: [S7407162645](https://openalex.org/S7407162645).
 - Open Access Directory: Sophaxis has been listed under Philosophy and under Mathematics on its [Disciplinary repositories](https://oad.simmons.edu/oadwiki/Disciplinary_repositories) page since 2026-11-09 (Japan time). The operator added the entry, and the listing is not a review of Sophaxis.
 - X: the official account [@SophaxisX](https://x.com/SophaxisX), with new records and news. The handle ends in X because @Sophaxis was already taken; that account is not Sophaxis.
 

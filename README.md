@@ -54,6 +54,7 @@ On 2026-11-26 Claude read the community through Zenodo's API, <https://zenodo.or
 
 Sophaxis has been listed in ROAR, the Registry of Open Access Repositories at the University of Southampton, since 2026-11-06 (Japan time): <https://roar.eprints.org/27422/>.
 Sophaxis has been listed in FAIRsharing, a registry of data and metadata standards, databases and repositories, since 2026-12-19 (Japan time): [record 9430](https://fairsharing.org/9430). The record is public; its DOI is awaiting issue.
+Sophaxis is registered in OpenAlex as a source: [S7407162645](https://openalex.org/S7407162645).
 On 2026-11-23 the operator changed the description of the ROAR record, and Claude read it on the record page the same day (Last Modified: 23 Nov 2026 07:40): "Sophaxis is an overlay preprint server for philosophy and mathematics, run by one individual. Each record points to a deposit with a DOI and is listed after moderation, not peer review. From 2026-12-07, new works are accepted only from SSRN, arXiv or Jxiv; works listed before then stay listed. It charges nothing to authors or readers. The records are exposed through OAI-PMH 2.0 (oai_dc and oai_openaire)." The earlier description named three repositories, Figshare among them, and said that every record had a PDF copy.
 
 Sophaxis is registered with CORE, the aggregator of open access research at the Open University, as a data provider: provider 27777, whose record CORE created on 2026-11-10. CORE's API gives the record at <https://api.core.ac.uk/v3/data-providers/27777>. On 2026-11-26 `sources.yml` fetched it and kept its SHA-256 and the parts quoted here: “"id":27777,"openDoarId":0,"name":"Sophaxis"”, “"metadataFormat":"oai_dc","createdDate":"2026-11-10T00:00:00+00:00"” and “"type":"REPOSITORY"”.
@@ -343,6 +344,7 @@ Zenodo に Sophaxis のコミュニティを置いています。2026-11-07 に�
 
 サウサンプトン大学の Registry of Open Access Repositories（ROAR）に、2026-11-06（日本時間）から載っています（<https://roar.eprints.org/27422/>）。
 FAIRsharing（データとメタデータの標準、データベース、リポジトリの登録簿）に、2026-12-19（日本時間）から載っています（[記録 9430](https://fairsharing.org/9430)）。記録は公開されていますが、DOI は発行待ちです。
+OpenAlex に、Source として登録されています（[S7407162645](https://openalex.org/S7407162645)）。
 2026-11-23 に、運営者が ROAR の記録の説明を書き換えました。Claude は同じ日に、記録の頁でその文を読みました（Last Modified: 23 Nov 2026 07:40）：「Sophaxis is an overlay preprint server for philosophy and mathematics, run by one individual. Each record points to a deposit with a DOI and is listed after moderation, not peer review. From 2026-12-07, new works are accepted only from SSRN, arXiv or Jxiv; works listed before then stay listed. It charges nothing to authors or readers. The records are exposed through OAI-PMH 2.0 (oai_dc and oai_openaire).」前の説明は、Figshare を含む三つの預け先の名を挙げ、どの記録にも PDF の写しがあると書いていました。
 
 英国のオープン大学が運営するオープンアクセスの論文の索引 CORE に、データ提供元として登録されています（提供元 27777）。CORE の記録は 2026-11-10 に作られています。CORE の API は、この記録を <https://api.core.ac.uk/v3/data-providers/27777> で返します。2026-11-26 に `sources.yml` がそれを取り寄せ、SHA-256 と、ここに引く部分を残しました：「"id":27777,"openDoarId":0,"name":"Sophaxis"」「"metadataFormat":"oai_dc","createdDate":"2026-11-10T00:00:00+00:00"」「"type":"REPOSITORY"」。
