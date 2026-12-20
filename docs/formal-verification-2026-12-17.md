@@ -14,13 +14,13 @@ DOI と ORCID とモデレーションがあり、原稿自体は保持しない
 - PVS 8.1.6、ACL2、Mizar、Metamath（set.mm）で、掲載規則の含意を含む
   核 12 定理をそれぞれ証明しました。
 - F* 2026.12.06 で、仕様核 14 補題のすべての検証条件を discharge しました。
-- SPARK（GNATprove FSF 16.2.0）で、仕様核の 16 checks をすべて証明しました。
+- SPARK（GNATprove FSF 16.2.0）で、仕様核の検査をすべて証明しました。
 - Frama-C/WP 26.1 では、49 goals のうち 47 goals を証明し、2 goals が
   Unknown のまま未証明です。未証明の 2 goals は errata の項目に関する
   もので、掲載規則の項目は証明できています。
 - CBMC 6.11.0 の有界モデル検査で、36 properties がすべて成功しました。
   有界の範囲の外の一般保証ではありません。
-- KLEE 3.2 の記号実行で、assert 14 件にエラーはなく、30,720 paths が
+- KLEE 3.2 の記号実行で、assert のどれにもエラーはなく、30,720 paths が
   完了しました。KLEE は記号実行であり、演繹的な証明ではありません。
 - Lean 4 の [lean-all-papers](https://github.com/cpsbvbng26-dotcom/lean-all-papers)
   の `LeanAllPapers.SocialModels` でも、掲載規則から DOI、ORCID、
@@ -45,16 +45,15 @@ DOI と ORCID とモデレーションがあり、原稿自体は保持しない
 
 - TLA+/TLC で Sophaxis の状態遷移を検査し、エラーはありませんでした
   （14 generated / 9 distinct states）。
-- 明示状態モデル検査で、Sophaxis の到達可能状態 9 件の不変条件が
+- 明示状態モデル検査で、Sophaxis の到達可能状態すべての不変条件が
   すべて成り立ちました。
-- Dafny で仕様核 5 件を検証し、エラーはありませんでした。
-- Z3 の SMT 検査 19 件と cvc5 の照合 3 件が、すべて期待どおりでした。
+- Dafny で仕様核を検証し、エラーはありませんでした。
+- Z3 の SMT 検査と cvc5 の照合が、すべて期待どおりでした。
 
 ## 検査の現況（2026-12-18 追記）
 
 このリポジトリの `node verification/check.js` は現在通過していません。
-2026-12-18 の記録では 1159 件通過、2 件失敗で、失敗はどちらも
-Check 150 とその派生です。原因は、2026-11-07 より後に main へ直接
+2026-12-18 の記録では、落ちたのは Check 150 とその派生だけです。原因は、2026-11-07 より後に main へ直接
 push された 2 コミットで、`docs/joss.md` の記述と履歴が一致しなく
 なったことです。履歴書き換えなしには直せないため、失敗を受け入れて
 [check-150-2026-12-18.md](check-150-2026-12-18.md) に記録しています。
