@@ -1338,8 +1338,24 @@ function issnOk(s) {
 /* Registries that list Sophaxis itself, where the operator submitted a record and the registry put it up (site.json listedIn).
  * No review is claimed: ROAR's own pages describe an editor's approval of a deposit, not what is checked. Only a listing that can be
  * opened goes here; an application under review stays in the README. */
-function listedIn() {
-  return (SITE.listedIn || []).map((x) => `<p class="meta">Listed in <a href="${esc(x.url)}">${esc(x.name)}</a>, ${esc(x.description)}, since ${esc(x.since)} (Japan time).</p>\n`).join('');
+/* The Japanese descriptions of the registries in site.json listedIn, for the Japanese top page (2026-12-21). */
+const LISTED_JA = { ROAR: 'サウサンプトン大学のオープンアクセス・リポジトリの登録簿', FAIRsharing: 'データとメタデータの標準、データベース、リポジトリの登録簿', OpenAlex: '学術の著作・著者・掲載元・機関の開かれた目録' };
+function listedIn(ja = false) {
+  return (SITE.listedIn || []).map((x) => ja
+    ? `<p class="meta"><a href="${esc(x.url)}">${esc(x.name)}</a>（${esc(LISTED_JA[x.name] || x.description)}）に、${esc(x.since)}（日本時間）から載っています。</p>\n`
+    : `<p class="meta">Listed in <a href="${esc(x.url)}">${esc(x.name)}</a>, ${esc(x.description)}, since ${esc(x.since)} (Japan time).</p>\n`).join('');
+}
+/* The same registries, in one line under the statement on both top pages, so that they are seen first (2026-12-21, the operator
+ * asked for the new ones to be placed where they are seen). Each link goes to the record; the full sentences stay further down.
+ * No review is claimed. */
+function registryStrip(ja = false) {
+  const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
+  const dirs = (SITE.directoryEntries || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
+  const prov = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
+  if (!listed.length && !dirs.length && !prov.length) return '';
+  return ja
+    ? `<p class="meta registries">掲載先：${listed.concat(dirs).join('・')}。${prov.length ? `${prov.join('・')} がデータ提供元として収集しています。` : ''}どれも査読ではありません。</p>\n`
+    : `<p class="meta registries">Listed in ${listed.concat(dirs).join(' · ')}.${prov.length ? ` Harvested by ${prov.join(' · ')} as a data provider.` : ''} None of these is a review.</p>\n`;
 }
 /* Aggregators that registered Sophaxis as a data provider and harvest it through OAI-PMH (site.json dataProviderIn): CORE.
  * Not part of listedIn, which holds registries of repositories. Each is shown with its provider number, the day of its record
@@ -1424,7 +1440,7 @@ function entrance(papers, all, ja = false) {
 <h1>${esc(SITE.name)}</h1>
 ${D.ruleSvg()}
 <p class="statement">${esc(ja ? STATEMENT.ja : STATEMENT.en)}</p>
-${pausedNotice()}<div class="emblems">
+${registryStrip(ja)}${pausedNotice()}<div class="emblems">
 <figure>${D.shelfEmblem(f.spines)}${cap('#listing', ja ? '書架' : 'The shelf', shelfText)}</figure>
 <figure>${D.fieldsEmblem(f.codes)}${cap(brandPage, ja ? '分野' : 'The fields', fieldsText)}</figure>
 <figure>${D.cardEmblem(f.entries)}${cap(ja ? './register.ja.html' : './register.html', ja ? '受入簿' : 'The register', regText)}</figure>
@@ -1987,7 +2003,7 @@ ${entrance(papers, all, true)}${aboutCard(true)}<div id="scope"><div class="noti
 <div id="changes">${termsNoticeJa()}</div>
 <p class="meta">最終更新：<time datetime="${last}">${last}</time>。記録は受け付けたときに加わり、すべての記録を毎週確かめています。</p>
 <p class="meta">一覧と統計は英語です。記録の頁には日本語の頁もあり、下の一覧からつないでいます。作品の題と要旨は、DOI の登録情報のとおり、著者の言語で載せています。</p>
-${operatingCounts(all, loadReports(), true)}${dataProviderIn(true)}${directoryEntries(true)}
+${operatingCounts(all, loadReports(), true)}${listedIn(true)}${dataProviderIn(true)}${directoryEntries(true)}
 <h2>日本語の頁</h2>
 <ul class="jalinks">${jaLinks}</ul>
 <h2>分野と集め</h2>
