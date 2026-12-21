@@ -389,7 +389,7 @@ function sections(html, ja = false) {
  * and link built pages that have no source (the listing, the feeds) by their address on the site. On the site, a link to a
  * source that is built as a page goes to that page, and a link to the site goes there relatively, so that every link stays
  * relative. A link to a source that is not built goes to the file on GitHub; one to a template stays, as build.js copies it. */
-const NOT_PAGES = ['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md'];
+const NOT_PAGES = ['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'SUPPORT.md'];
 const SOURCE_PAGES = new Map(fs.readdirSync(ROOT).filter((f) => f.endsWith('.md') && !NOT_PAGES.includes(f)).map((f) => [f, f.replace(/\.md$/, '.html')])
   .concat(fs.readdirSync(path.join(ROOT, 'policies')).filter((f) => f.endsWith('.md')).map((f) => ['policies/' + f, 'policies/' + f.replace(/\.md$/, '.html')])));
 /* Pure: where a link in the source `src` leads on the site, from the page `at`; null leaves the link as it is. */
