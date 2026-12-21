@@ -5103,7 +5103,7 @@ console.log('\n110. Outside assessments and the proposal for the advisory board 
 console.log('\n111. Each page opens with a sentence that says what it is (item 472)');
 {
   const firstLine = (t) => t.split('\n').find((l, i) => i > 0 && l.trim() && !/^(Last updated:|最終更新：|Japanese: |これは英語の )/.test(l)) || '';
-  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.md') && !['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md'].includes(f))
+  const pages = fs.readdirSync(ROOT).filter((f) => f.endsWith('.md') && !['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'SUPPORT.md'].includes(f))
     .concat(fs.readdirSync(path.join(ROOT, 'policies')).filter((f) => f.endsWith('.md')).map((f) => 'policies/' + f));
   const OPENS = /^(This page |These Terms of Use |The [A-Z][a-z]+ Policy |Sophaxis (is|runs) |この頁は、|この利用規約は、|[^、。]{1,12}の規程は、|Sophaxis (は、|には、|の個人情報))/;
   const bad = pages.filter((f) => { const l = firstLine(read(path.join(ROOT, f))); return /^#/.test(l) || /^(The laws, licences and terms that this page cites|この頁が引く法令)/.test(l) || !OPENS.test(l); });
@@ -6766,7 +6766,7 @@ console.log('\n127. The public pages state positions: no page that the site serv
    * the site serves (the Markdown of the pages, in English and Japanese) and every page built from it is read against a list of phrasings,
    * in English and in Japanese, that admit that an ongoing practice may be unlawful. The quoted texts of laws (details.source) are not
    * counted, being the words of the law. The record has its section, with its table, its count, who decided and why, and the sentence on lawyers. */
-  const NOT = ['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md'];
+  const NOT = ['README.md', 'CHANGELOG.md', 'CLAUDE.md', 'CONTRIBUTING.md', 'SECURITY.md', 'CODE_OF_CONDUCT.md', 'SUPPORT.md'];
   const ADMIT_JA = ['おそれは減', 'なくなりはしません', 'なくなるわけではない', 'おそれを断たない', '余地は残る', '余地もある', '当たりうる', '言い切れません', 'はっきりしない', 'はっきりしません',
     '裁判所の判断による', '判断は裁判所による', '除ききれない', '残る危険', '違法となるおそれ', '違反するおそれ', '違反となるおそれ', '抵触するおそれ', '読む道が残ります', '無効とされる余地',
     '守るものではない', '違法の可能性', '違反の可能性'];
