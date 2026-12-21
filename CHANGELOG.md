@@ -3,9 +3,19 @@
 The notable changes to Sophaxis, newest first. Each entry names the pull request that made it.
 The entries are grouped by the date of the merge. Version 1.0.0 was released on 2026-11-07 and archived at Zenodo (10.5281/zenodo.24033372; every version: 10.5281/zenodo.24033371). Version 1.1.0 is dated 2026-11-12 and gathers every change merged since 1.0.0, those of 2026-11-12 included. The operator stopped its release on 2026-11-12: no GitHub Release and no Zenodo version of 1.1.0 exist, and no Zenodo DOI of its own is recorded.
 
+## 2026-12-22
+
+- A code of conduct, a support guide and a pull request template. The owner asked on 2026-12-21 (Japan time) for every research and tool repository to carry what an outside contributor needs, with its legal risk and its checks in order, and Claude decided the contents. `CODE_OF_CONDUCT.md` is the Contributor Covenant 3.0 (CC BY-SA 4.0), with the changes from the original stated at its top. Reports go to the same contact as `SECURITY.md`, and no report is passed to a language model. `SUPPORT.md` says where each kind of message goes. The pull request template has no field asking for consent to pass anything to a language model. The three files are copies of the canonical files in cpsbvbng26-dotcom, which checks that every copy is the same. Like `CONTRIBUTING.md` and `SECURITY.md`, the two new Markdown files are not built into pages; `build.js` and checks 111 and 127 name them with the other files that are not pages (#303).
+
+## 2026-12-21
+
+- The README, in both languages, says that OpenAlex gives records 2026.0002, 2026.0003 and 2026.0004 among the locations of their works, as read through its public API on 2026-12-21 (Japan time), and that a location in OpenAlex is not a review (#302).
+- The formal-verification records of 2026-12-17 no longer carry counts in prose that the cross-repository check cannot classify, or connector words of the である style. The check and its declarations are unchanged. The raw tool outputs keep their content and end in `.log`, like the other logs beside them (#301).
+- The registries stand where they are seen. Both top pages carry one line under the statement that names ROAR, FAIRsharing, OpenAlex, the Open Access Directory and CORE, and says that none of these is a review. The README names them at its head, in both languages. The check of their placement now requires the line on both top pages, word for word (#300).
+
 ## 2026-12-17
 
-- The JOSS draft (`paper/paper.md`) names one affiliation, in the form the operator decided on 2026-12-17 and written in the draft's affiliation line, in place of a university's name. The sentence under Acknowledgements that Sophaxis is not a project of the university is gone, and the draft names no university. The check holds the one affiliation and the absence of a university's name; broken copies fail. The pull request was merged with a title the check does not read (“Merge pull request #294: …”), so its number is not cited here.
+- The JOSS draft (`paper/paper.md`) names one affiliation, in the form the operator decided on 2026-12-17 and written in the draft's affiliation line, in place of a university's name. The sentence under Acknowledgements that Sophaxis is not a project of the university is gone, and the draft names no university. The check holds the one affiliation and the absence of a university's name; broken copies fail. The pull request was merged with a title the check does not read (“Merge pull request #294: …”), so its number is not cited here. This entry was written by a pull request of its own (#295).
 
 ## 2026-12-10
 
