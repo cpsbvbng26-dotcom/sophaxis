@@ -1357,6 +1357,16 @@ function registryStrip(ja = false) {
     ? `<p class="meta registries">掲載先：${listed.concat(dirs).join('・')}。${prov.length ? `${prov.join('・')} がデータ提供元として収集しています。` : ''}どれも査読ではありません。</p>\n`
     : `<p class="meta registries">Listed in ${listed.concat(dirs).join(' · ')}.${prov.length ? ` Harvested by ${prov.join(' · ')} as a data provider.` : ''} None of these is a review.</p>\n`;
 }
+/* The permanent identifier of Sophaxis at w3id.org (site.json permanentId), on both top pages right under the entrance
+ * (2026-12-23, the operator asked for it at the head of the site). It was asked for by a pull request to the w3id.org repository
+ * and is a redirect to this site: not a listing, not a review. */
+function permanentId(ja = false) {
+  const x = SITE.permanentId;
+  if (!x) return '';
+  return ja
+    ? `<p class="meta">恒久的な識別子：<a href="${esc(x.url)}">${esc(x.url)}</a>。w3id.org がこの場へ転送します。${esc(x.since)}（日本時間）からです。転送であって、掲載でも査読でもありません。</p>\n`
+    : `<p class="meta">Permanent identifier: <a href="${esc(x.url)}">${esc(x.url)}</a>, a redirect at w3id.org to this site, since ${esc(x.since)} (Japan time). It is a redirect, not a listing and not a review.</p>\n`;
+}
 /* Aggregators that registered Sophaxis as a data provider and harvest it through OAI-PMH (site.json dataProviderIn): CORE.
  * Not part of listedIn, which holds registries of repositories. Each is shown with its provider number, the day of its record
  * and the day the operator saw the records taken in; nothing more is claimed of what the aggregator holds. */
@@ -1492,7 +1502,7 @@ ${body}</dl>
 function indexPage(papers, all = papers) {
   const last = lastUpdated(all, topUpdated('en'));
   const body = `
-${entrance(papers, all)}${aboutCard()}<div id="scope">${scopeNotice()}</div>
+${entrance(papers, all)}${permanentId()}${aboutCard()}<div id="scope">${scopeNotice()}</div>
 <div id="changes">${termsNotice()}</div>
 <p class="meta">Last updated: <time datetime="${last}">${last}</time>. Records are added as they are accepted, and every record is checked once a week.${SITE.issn ? ' ISSN ' + esc(SITE.issn) + ' (online).' : ''}</p>
 ${operatingCounts(all)}${listedIn()}${dataProviderIn()}${directoryEntries()}${ownIdentifiers()}<h2 id="listing">Listing</h2>
@@ -1999,7 +2009,7 @@ function indexJaPage(papers, all = papers) {
   const jaLinks = Object.keys(JA_POLICIES).map((slug) => `<li><a href="./policies/${slug}.ja.html">${esc(jaTitle(slug))}</a></li>`)
     .concat(['<li><a href="./disclaimer.ja.html">免責事項</a></li>'], JA_PAGES.filter(hasRootJa).map((slug) => `<li><a href="./${slug}.ja.html">${esc(rootJaTitle(slug))}</a></li>`)).join('');
   const body = `
-${entrance(papers, all, true)}${aboutCard(true)}<div id="scope"><div class="notice"><b>提供しない国と地域があります。</b>Sophaxis は、${L.length} の国と地域（${esc(notOfferedPlacesJa(L))}）に住んでいる著者、または投稿から掲載までのあいだにそこに滞在した著者の作品を載せません。国籍や人種ではなく、場所の決まりによります。国籍は読みません。2026-12-01 からは、著者の ORCID の公開記録にもよります。公開の住所、いまの勤め先、いまの在学先の国の符号を読み、提供していない場所を指す項目があるとき、二つの国を指すとき、issue を開く 30 日以上前に足された、提供している場所を指す項目が無いときは、受け付けません。2026-12-10 からは、掲載のあとで著者がそこに住むか滞在していると運営者が知ったときも、7 日のあいだ著者に聞いたうえで記録を削除します。理由と法令と決まりは<a href="./policies/submission.ja.html">投稿の規程</a>にあります。</div></div>
+${entrance(papers, all, true)}${permanentId(true)}${aboutCard(true)}<div id="scope"><div class="notice"><b>提供しない国と地域があります。</b>Sophaxis は、${L.length} の国と地域（${esc(notOfferedPlacesJa(L))}）に住んでいる著者、または投稿から掲載までのあいだにそこに滞在した著者の作品を載せません。国籍や人種ではなく、場所の決まりによります。国籍は読みません。2026-12-01 からは、著者の ORCID の公開記録にもよります。公開の住所、いまの勤め先、いまの在学先の国の符号を読み、提供していない場所を指す項目があるとき、二つの国を指すとき、issue を開く 30 日以上前に足された、提供している場所を指す項目が無いときは、受け付けません。2026-12-10 からは、掲載のあとで著者がそこに住むか滞在していると運営者が知ったときも、7 日のあいだ著者に聞いたうえで記録を削除します。理由と法令と決まりは<a href="./policies/submission.ja.html">投稿の規程</a>にあります。</div></div>
 <div id="changes">${termsNoticeJa()}</div>
 <p class="meta">最終更新：<time datetime="${last}">${last}</time>。記録は受け付けたときに加わり、すべての記録を毎週確かめています。</p>
 <p class="meta">一覧と統計は英語です。記録の頁には日本語の頁もあり、下の一覧からつないでいます。作品の題と要旨は、DOI の登録情報のとおり、著者の言語で載せています。</p>
@@ -2287,6 +2297,7 @@ function llmsFull() {
 function build(out, paperDir) {
   const { papers: all, problems } = loadPapers(paperDir);
   if (SITE.zenodo && (!/^10\.5281\/zenodo\.\d+$/.test(SITE.zenodo.doi || '') || !/^10\.5281\/zenodo\.\d+$/.test(SITE.zenodo.version || '') || !/^https:\/\/zenodo\.org\/communities\//.test(SITE.zenodo.community || ''))) problems.push('site.json: zenodo needs a concept DOI, a version DOI and the community URL');
+  if (SITE.permanentId && (!/^https:\/\/w3id\.org\/[a-z0-9-]+\/$/.test(SITE.permanentId.url || '') || !DATE.test(SITE.permanentId.since || '') || !/^https:\/\/github\.com\/perma-id\/w3id\.org\/pull\/\d+$/.test(SITE.permanentId.request || ''))) problems.push('site.json: permanentId needs a w3id.org url, the day it was merged (YYYY-MM-DD, Japan time) and the pull request that asked for it');
   (SITE.listedIn || []).forEach((x, i) => {
     if (!x || !x.name || !x.description || !/^https:\/\//.test(x.url || '') || !DATE.test(x.since || '')) problems.push('site.json: listedIn[' + i + '] needs a name, a description, an https url and a since date (YYYY-MM-DD)');
   });
@@ -2410,7 +2421,7 @@ function build(out, paperDir) {
   return { problems: [], files: Object.keys(files), papers };
 }
 
-module.exports = { processModel, anatomyModel, processFill, ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, FORM_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
+module.exports = { permanentId, processModel, anatomyModel, processFill, ENTRANCE, entranceNames, formerNames, entranceUntil, entranceProblems, keepingNames, acknowledgements, repositoriesFill, repositoriesFillList, VERSION_NOTE_MAX, BARRIERS_NOTE, FORM_NOTE, STATEMENT, metaphorLine, entranceFacts, entrance, aboutCard, CSS_TOP, pendingChanges, termsNoticeJa, fieldProblems, shelfMark, registerEvents, accession, catalogueCard, shelf, noticeHeading, noticeDaysJa, topUpdated, notOfferedPlacesJa, recordJaPage, removedJaPage, statusTableJa, publishedSaidJa, ownWorkNotice, fieldFacts, listing, LLM_EXTENTS_JA, ownNotice, operatingCounts, sections, slugger, sitePath, sourceLinks, absoluteLinks, SOURCE_PAGES, recordPage, readingTime, WORDS_PER_MINUTE, authorBib, historyFill, TEMPLATES, monthsPage, hasCard, yearInReview, badgeSvg, badgeSnippet, newsPage, newsFeed, newsProblems, loadNews, policyChangesFeed, policyChangeProblems, loadPolicyChanges, prosePage, pressFacts, PROSE, markdown, STATEMENT_KEYS, statements, collectionPage, collectionsPage, collectionLinks, loadReports, reportProblems, decisionsPage, crossrefNotices, SECURITY_HEADERS, robots, llmsTxt, llmsFull, llmsSources, UNDER_REVIEW, removedPage, lastUpdated, issnOk, build, validate, orcidOk, repoPrefix, loadPapers, pdfLimits, ris, cslJson, bibtex, related, pausedNotice, termsNotice, scopeNotice, notOfferedPlaces, recordDoi, dataciteRecord, vercelConfig, oaiData, publishedNotice, statusTable, repoName, PUBLISHED_KINDS, STYLE_HASH };
 
 /* Short addresses as arXiv has them: /abs/2026.0001 for the record and /pdf/2026.0001 for its latest PDF copy.
  * They redirect to the files; the record page keeps its .html address as the canonical one. */
