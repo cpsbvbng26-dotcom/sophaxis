@@ -1563,6 +1563,29 @@ console.log('\n36. Sophaxis elsewhere: the OSF project');
     && read(path.join(ROOT, 'site', 'index.ja.html')).includes('<p class="meta"><a href="https://roar.eprints.org/27422/">ROAR</a>（サウサンプトン大学のオープンアクセス・リポジトリの登録簿）に、2026-11-06（日本時間）から載っています。</p>')
     /* The history page names ROAR only as the title of its news item, with no link of its own. */
     && ['history.html', 'history.ja.html'].every((f) => (read(path.join(ROOT, 'site', f)).match(/\bROAR\b/g) || []).length === 1 && read(path.join(ROOT, 'site', f)).includes('<li>2026-11-06: Listed in ROAR</li>') && !read(path.join(ROOT, 'site', f)).includes('roar.eprints')));
+  /* 2026-12-23: the operator asked for the permanent identifier at w3id.org at the head of the site. Both top pages carry it once,
+   * right under the entrance (the name, the statement, the registries and the three emblems), whose numbers all come from the records, said to be a redirect and not a listing or a review; the README gives the
+   * pull request that asked for it. The same test is run on pages broken four ways, each of which it must refuse. */
+  {
+    const EN_W3ID = '<p class="meta">Permanent identifier: <a href="https://w3id.org/sophaxis/">https://w3id.org/sophaxis/</a>, a redirect at w3id.org to this site, since 2026-12-22 (Japan time). It is a redirect, not a listing and not a review.</p>';
+    const JA_W3ID = '<p class="meta">恒久的な識別子：<a href="https://w3id.org/sophaxis/">https://w3id.org/sophaxis/</a>。w3id.org がこの場へ転送します。2026-12-22（日本時間）からです。転送であって、掲載でも査読でもありません。</p>';
+    const atHead = (h, line) => h.split(line).length === 2 && h.indexOf('<div class="entrance">') >= 0 && h.indexOf('<p class="meta registries">') < h.indexOf(line)
+      && h.indexOf('<div class="emblems">') < h.indexOf(line) && h.indexOf(line) < h.indexOf('<section class="card about"') && h.indexOf(line) < h.indexOf('<h2')
+      && /<\/figure>\s*<\/div>\s*<\/div>\s*$/.test(h.slice(0, h.indexOf(line)));
+    const w3idOk = (en, ja, site, readme) => atHead(en, EN_W3ID) && atHead(ja, JA_W3ID)
+      && JSON.stringify(site.permanentId) === JSON.stringify({ url: 'https://w3id.org/sophaxis/', since: '2026-12-22', request: 'https://github.com/perma-id/w3id.org/pull/7626' })
+      && readme.includes('(perma-id/w3id.org #7626), which was merged on 2026-12-22 (Japan time)') && readme.includes('（perma-id/w3id.org #7626）で求め、2026-12-22（日本時間）にマージされました。');
+    const en = read(path.join(ROOT, 'site', 'index.html')), ja = read(path.join(ROOT, 'site', 'index.ja.html'));
+    const site = JSON.parse(read(path.join(ROOT, 'site.json'))), readme = read(path.join(ROOT, 'README.md'));
+    const broken = [
+      w3idOk(en.replace(EN_W3ID + '\n', ''), ja, site, readme),
+      w3idOk(en, ja.replace(JA_W3ID + '\n', '').replace('<div class="emblems">', JA_W3ID + '\n<div class="emblems">'), site, readme),
+      w3idOk(en.replace('not a listing and not a review', 'a listing'), ja, site, readme),
+      w3idOk(en, ja, Object.assign({}, site, { permanentId: Object.assign({}, site.permanentId, { since: '2026-12-21' }) }), readme),
+    ];
+    ok('both top pages give the permanent identifier at w3id.org right under the entrance, as a redirect and not a listing or a review, and four broken copies are refused',
+      w3idOk(en, ja, site, readme) && broken.every((b) => b === false), broken.map(String).join(','));
+  }
   ok('the PhilPapers request is recorded with its answer, not as an addition, in both languages, and the site names PhilPapers only on the page that tells authors how to use it themselves',
     read(path.join(ROOT, 'README.md')).includes('the operator asked PhilPapers to add Sophaxis to its Open Access Gateway') && read(path.join(ROOT, 'README.md')).includes('it recommends depositing them in PhilArchive rather than adding Sophaxis to the Gateway. Sophaxis is not in the Open Access Gateway.')
     && read(path.join(ROOT, 'README.md')).includes('Open Access Gateway へ Sophaxis を加えるよう依頼しました。') && read(path.join(ROOT, 'README.md')).includes('Sophaxis は Open Access Gateway に入っていません。') && !read(path.join(ROOT, 'README.md')).includes("whether it is added is PhilPapers' decision.")
