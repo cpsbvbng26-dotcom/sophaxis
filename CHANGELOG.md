@@ -5,6 +5,7 @@ The entries are grouped by the date of the merge. Version 1.0.0 was released on 
 
 ## 2026-12-22
 
+- The README, in both languages, records Sophaxis's permanent identifier at w3id.org, <https://w3id.org/sophaxis/>. The pull request to the w3id.org repository that asked for it was merged on 2026-12-22 (Japan time). Claude read the address through a search service and got the top page of Sophaxis; the address it redirects to could not be seen. The identifier is a redirect, not a listing and not a review, so the line of listings at the head of the README and on the top pages is unchanged (#305).
 - A code of conduct, a support guide and a pull request template. The owner asked on 2026-12-21 (Japan time) for every research and tool repository to carry what an outside contributor needs, with its legal risk and its checks in order, and Claude decided the contents. `CODE_OF_CONDUCT.md` is the Contributor Covenant 3.0 (CC BY-SA 4.0), with the changes from the original stated at its top. Reports go to the same contact as `SECURITY.md`, and no report is passed to a language model. `SUPPORT.md` says where each kind of message goes. The pull request template has no field asking for consent to pass anything to a language model. The three files are copies of the canonical files in cpsbvbng26-dotcom, which checks that every copy is the same. Like `CONTRIBUTING.md` and `SECURITY.md`, the two new Markdown files are not built into pages; `build.js` and checks 111 and 127 name them with the other files that are not pages (#303).
 
 ## 2026-12-21
