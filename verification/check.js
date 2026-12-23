@@ -3311,7 +3311,7 @@ console.log('\n70. No domain of its own, decided for now on 2026-12-23; the logo
    * said one might be considered at 1,000 listed works). The site stays at sophaxis.vercel.app; the permanent identifier is at w3id.org. */
   ok('the README says, in both languages, that on 2026-12-23 the operator decided not to take a domain of its own for now, even as the listing grows, and that the earlier sentence on 1,000 works is gone',
     rd.includes('On 2026-12-23 the operator decided that, for now, Sophaxis will not take a domain of its own, even as the number of listed works grows.')
-    && rd.includes('2026-12-23 に、運営者は、当面は Sophaxis に独自のドメインを取らないと決めました。収録が増えても同じです。')
+    && rd.includes('2026-12-23 に、運営者が、当面は Sophaxis に独自のドメインを取らないと決めました。収録が増えても同じです。')
     && !rd.includes('consider giving Sophaxis a domain of its own') && !rd.includes('独自のドメインを取ることを検討する可能性'));
   ok('it says where Sophaxis stays and where its permanent identifier is, in both languages',
     rd.includes('It stays at <https://sophaxis.vercel.app/>, and its permanent identifier is at w3id.org (<https://w3id.org/sophaxis/>).')
