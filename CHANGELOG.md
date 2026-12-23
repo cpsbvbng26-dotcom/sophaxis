@@ -9,6 +9,7 @@ The entries are grouped by the date of the merge. Version 1.0.0 was released on 
 - The entry above for #305 was written by a pull request of its own (#306).
 - The README, in both languages, no longer says that the operator may consider a domain of Sophaxis's own once 1,000 works are listed. The operator decided on 2026-12-23 (Japan time) that, for now, Sophaxis will not take a domain of its own, even as the number of listed works grows. It stays at <https://sophaxis.vercel.app/>, with its permanent identifier at w3id.org. The logo may change if Sophaxis grows; this is a possibility, not a plan or a promise. Check 70 requires the decision in both languages and fails if the old sentence is still there (#309).
 - The entry above for #307 was written by a pull request of its own (#308), and the entry for #309 by another.
+- The Japanese README sentence of #309 names the operator as the one who decided (「運営者が」), in the form the cross-repository check reads for a decision dated after 2026-11-12. Check 70 follows the same sentence (#311). The entries for #309 and #311 were written by pull requests of their own.
 
 ## 2026-12-22
 
