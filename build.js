@@ -1340,16 +1340,23 @@ function issnOk(s) {
  * opened goes here; an application under review stays in the README. */
 /* The Japanese descriptions of the registries in site.json listedIn, for the Japanese top page (2026-12-21). */
 const LISTED_JA = { ROAR: 'サウサンプトン大学のオープンアクセス・リポジトリの登録簿', FAIRsharing: 'データとメタデータの標準、データベース、リポジトリの登録簿', OpenAlex: '学術の著作・著者・掲載元・機関の開かれた目録' };
+/* A record that the registry has made public but not yet reviewed carries a status (site.json listedIn status, statusJa and the
+ * day it was read, statusSeen). It is not called a listing: the sentence says the record is public and gives the status
+ * (2026-12-23, FAIRsharing record 9430 said it was awaiting review by FAIRsharing curators). */
 function listedIn(ja = false) {
-  return (SITE.listedIn || []).map((x) => ja
-    ? `<p class="meta"><a href="${esc(x.url)}">${esc(x.name)}</a>（${esc(LISTED_JA[x.name] || x.description)}）に、${esc(x.since)}（日本時間）から載っています。</p>\n`
-    : `<p class="meta">Listed in <a href="${esc(x.url)}">${esc(x.name)}</a>, ${esc(x.description)}, since ${esc(x.since)} (Japan time).</p>\n`).join('');
+  return (SITE.listedIn || []).map((x) => x.status
+    ? (ja
+      ? `<p class="meta"><a href="${esc(x.url)}">${esc(x.name)}</a>（${esc(LISTED_JA[x.name] || x.description)}）に、${esc(x.since)}（日本時間）から記録が公開されています。${esc(x.statusSeen)}（日本時間）に読んだときは、${esc(x.statusJa)}でした。</p>\n`
+      : `<p class="meta">A public record in <a href="${esc(x.url)}">${esc(x.name)}</a>, ${esc(x.description)}, since ${esc(x.since)} (Japan time). On ${esc(x.statusSeen)} (Japan time) it was ${esc(x.status)}.</p>\n`)
+    : (ja
+      ? `<p class="meta"><a href="${esc(x.url)}">${esc(x.name)}</a>（${esc(LISTED_JA[x.name] || x.description)}）に、${esc(x.since)}（日本時間）から載っています。</p>\n`
+      : `<p class="meta">Listed in <a href="${esc(x.url)}">${esc(x.name)}</a>, ${esc(x.description)}, since ${esc(x.since)} (Japan time).</p>\n`)).join('');
 }
 /* The same registries, in one line under the statement on both top pages, so that they are seen first (2026-12-21, the operator
  * asked for the new ones to be placed where they are seen). Each link goes to the record; the full sentences stay further down.
  * No review is claimed. */
 function registryStrip(ja = false) {
-  const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
+  const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>${x.status ? (ja ? '（審査待ち）' : ' (awaiting review)') : ''}`);
   const dirs = (SITE.directoryEntries || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   const prov = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   if (!listed.length && !dirs.length && !prov.length) return '';
@@ -1794,7 +1801,7 @@ const shownDay = (slug, ja = false) => (slug === 'register' ? lastUpdated(pressR
 let pressRecords = [];
 function pressFacts(html, ja = false) {
   const shown = pressRecords.filter((p) => p.status !== 'removed');
-  const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>${ja ? '（' + esc(x.since) + ' から）' : ' (since ' + esc(x.since) + ')'}`).join(', ');
+  const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>${ja ? '（' + esc(x.since) + ' から' + (x.status ? '、審査待ち' : '') + '）' : ' (since ' + esc(x.since) + (x.status ? ', awaiting review' : '') + ')'}`).join(', ');
   const provider = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>${ja ? '（提供元 ' + esc(String(x.provider)) + '、' + esc(x.since) + ' から）' : ' (provider ' + esc(String(x.provider)) + ', since ' + esc(x.since) + ')'}`).join(', ');
   const rows = ja ? [['始まった日', esc(SITE.since)], ['載っている記録', String(shown.length)], ['分野', Object.keys(SITE.categories).map((k) => esc(SITE.categoriesJa[k])).join('・')],
     ['掲載先', listed], ['データ提供元として登録', provider], ['受け付けるライセンス', Object.values(SITE.licenses).map(esc).join('、')], ['料金', 'なし（著者からも読者からも）'],
@@ -2300,6 +2307,7 @@ function build(out, paperDir) {
   if (SITE.permanentId && (!/^https:\/\/w3id\.org\/[a-z0-9-]+\/$/.test(SITE.permanentId.url || '') || !DATE.test(SITE.permanentId.since || '') || !/^https:\/\/github\.com\/perma-id\/w3id\.org\/pull\/\d+$/.test(SITE.permanentId.request || ''))) problems.push('site.json: permanentId needs a w3id.org url, the day it was merged (YYYY-MM-DD, Japan time) and the pull request that asked for it');
   (SITE.listedIn || []).forEach((x, i) => {
     if (!x || !x.name || !x.description || !/^https:\/\//.test(x.url || '') || !DATE.test(x.since || '')) problems.push('site.json: listedIn[' + i + '] needs a name, a description, an https url and a since date (YYYY-MM-DD)');
+    if (x && (x.status || x.statusJa || x.statusSeen) && (!x.status || !x.statusJa || !DATE.test(x.statusSeen || '') || x.statusSeen < x.since)) problems.push('site.json: listedIn[' + i + '] with a status needs it in both languages and the day it was read (YYYY-MM-DD, not before since)');
   });
   (SITE.dataProviderIn || []).forEach((x, i) => {
     if (!x || !x.name || !x.description || !x.descriptionJa || !Number.isInteger(x.provider) || !/^https:\/\//.test(x.url || '') || !DATE.test(x.since || '') || !DATE.test(x.seen || '') || x.seen < x.since) problems.push('site.json: dataProviderIn[' + i + '] needs a name, a description in both languages, the provider number, an https url, the day of the record and the day the records were seen taken in (YYYY-MM-DD, not before it)');
