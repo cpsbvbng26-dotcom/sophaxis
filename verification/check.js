@@ -3304,22 +3304,26 @@ console.log('\n69. The laws of other countries, read at their sources; the rule 
     read(path.join(ROOT, 'policies', 'takedown.md')).includes('The limitation of liability in 17 U.S.C. 512(c) applies only to a service provider that has designated an agent') && read(path.join(ROOT, 'policies', 'takedown.md')).includes('so it does not rely on that limitation') && read(path.join(ROOT, 'policies', 'privacy.md')).includes('Federal Data Protection and Information Commissioner'));
 }
 
-console.log('\n70. A possible domain at 1,000 listed works: a possibility only, with no money asked and nothing decided');
+console.log('\n70. No domain of its own, decided for now on 2026-12-23; the logo may change, a possibility only; no money asked');
 {
   const rd = read(path.join(ROOT, 'README.md'));
-  const n = loadPapers(path.join(ROOT, 'data', 'papers')).papers.filter((p) => p.status !== 'removed').length;
-  ok('the README says, in both languages, that a domain of its own may be considered at 1,000 listed works, after preparation',
-    rd.includes('If the number of listed works reaches 1,000, the operator may, after preparation, consider giving Sophaxis a domain of its own.')
-    && rd.includes('収録が 1,000 件に達したら、運営者は、準備を経て、Sophaxis に独自のドメインを取ることを検討する可能性があります。'));
+  /* 2026-12-23: the operator decided not to take a domain of its own for now, even as the listing grows (until then the README
+   * said one might be considered at 1,000 listed works). The site stays at sophaxis.vercel.app; the permanent identifier is at w3id.org. */
+  ok('the README says, in both languages, that on 2026-12-23 the operator decided not to take a domain of its own for now, even as the listing grows, and that the earlier sentence on 1,000 works is gone',
+    rd.includes('On 2026-12-23 the operator decided that, for now, Sophaxis will not take a domain of its own, even as the number of listed works grows.')
+    && rd.includes('2026-12-23 に、運営者は、当面は Sophaxis に独自のドメインを取らないと決めました。収録が増えても同じです。')
+    && !rd.includes('consider giving Sophaxis a domain of its own') && !rd.includes('独自のドメインを取ることを検討する可能性'));
+  ok('it says where Sophaxis stays and where its permanent identifier is, in both languages',
+    rd.includes('It stays at <https://sophaxis.vercel.app/>, and its permanent identifier is at w3id.org (<https://w3id.org/sophaxis/>).')
+    && rd.includes('配信は <https://sophaxis.vercel.app/> のままで、恒久的な識別子は w3id.org にあります（<https://w3id.org/sophaxis/>）。'));
   /* From 2026-12-04 the operator invites members (2026-12-03, check 158): no money and no donations are asked for, and a member pays nothing and is paid nothing. */
-  ok('it says it is not a plan or a promise and that nothing has been decided, that no money or donations are asked for, and that the members invited from 2026-12-04 pay nothing and are paid nothing',
-    rd.includes('This is a possibility, not a plan or a promise: nothing has been decided.') && rd.includes('It does not ask for or accept money or donations. From 2026-12-04, the operator invites members, who pay nothing and are paid nothing')
-    && rd.includes('これは可能性であり、計画でも約束でもありません。まだ何も決まっていません。') && rd.includes('Sophaxis は、資金も寄付も求めず、受け取りません。2026-12-04 から、運営者は構成員を募ります。構成員は何も払わず、報酬も受け取りません'));
+  ok('it says the logo may change, as a possibility and not a plan or a promise, that no money or donations are asked for, and that the members invited from 2026-12-04 pay nothing and are paid nothing',
+    rd.includes('The logo may change if Sophaxis grows; this is a possibility, not a plan or a promise.') && rd.includes('It does not ask for or accept money or donations. From 2026-12-04, the operator invites members, who pay nothing and are paid nothing')
+    && rd.includes('ロゴは、規模が大きくなったときに変える可能性があります。これは可能性であり、計画でも約束でもありません。') && rd.includes('Sophaxis は、資金も寄付も求めず、受け取りません。2026-12-04 から、運営者は構成員を募ります。構成員は何も払'));
   ok('any step is taken only within the law and announced before it takes effect', rd.includes('Any such step would be taken only within the law and announced on the top page before it takes effect.')
     && rd.includes('こうした変更は法令の範囲でだけ行い、効力が始まる前にトップの頁で告知します。'));
-  ok('the number of listed works (' + n + ') is below 1,000, so the statement is still a condition, not a fact', n < 1000);
   ok('nothing in the README or the site says that a domain is planned or names one', !/sophaxis\.org|domain[^.\n]*\bplanned\b|ドメイン[^。\n]*予定/.test(rd)
-    && rd.includes('Sophaxis has no domain of its own; when one might be considered is said under [Operator and contact](#operator-and-contact).')
+    && rd.includes('Sophaxis has no domain of its own, and the operator decided on 2026-12-23 not to take one for now; see [Operator and contact](#operator-and-contact).')
     && !fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).filter((f) => /\.(html|txt)$/.test(f)).some((f) => /sophaxis\.org/.test(read(path.join(ROOT, 'site', f)))));
 }
 
