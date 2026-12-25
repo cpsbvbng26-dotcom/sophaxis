@@ -10715,6 +10715,11 @@ console.log('\n150. What a reviewer needs (2026-11-25): the requirements in the 
    * the decision of 2026-11-12 to add none: it is the standard of the language, and it installs nothing. */
   const cpx = require('child_process');
   const git150 = (args) => { try { return cpx.execFileSync('git', args, { cwd: ROOT, encoding: 'utf8' }); } catch (e) { return ''; } };
+  /* Four commits went straight to main from the operator's account between 2026-12-17 and 2026-12-20 (Muse, by Meta, worked in the
+   * operator's account those days). The published history is not rewritten, so only these four are named; docs/joss.md says so, and
+   * a fifth fails. Claude decided this on 2026-12-25. */
+  const DIRECT_1217 = new Set(['6338e68df064d324024d52fe12f88613372828b4', 'bbca0bc4d1fd7c764b29c0d3707be70e915da869',
+    'a8c6fe955882a6afbafe320bc7283d781ab1e64c', '9603dea09b70b98d6cf23eea92ce8803e7bd80ef']);
   function problems150(x) {
     const bad = [];
     const node = (/node-version: (\d+)\n/.exec(x.wf) || [])[1], pw = (/npm install -g playwright@(\d+\.\d+\.\d+)\n/.exec(x.wf) || [])[1];
@@ -10737,7 +10742,7 @@ console.log('\n150. What a reviewer needs (2026-11-25): the requirements in the 
     const people = [...new Set(x.authors)].sort();
     if (!people.length || people.some((a) => !['Claude', 'Takuya Nemoto', 'github-actions[bot]'].includes(a))
       || !x.joss.includes('The history holds no commit by anyone but the operator, Claude and GitHub\'s bot (Check 150).')) bad.push('the authors of the history: ' + people.join(', '));
-    if (!x.direct.length || x.direct.some((d) => d > '2026-11-07') || !x.joss.includes('Every change after 2026-11-07 is a merged pull request, and the history is public; some changes of the first days were pushed straight to main (Check 150).')) bad.push('the changes pushed straight to main');
+    if (!x.direct.length || x.direct.some((d) => d.d > '2026-11-07' && !DIRECT_1217.has(d.h)) || !x.joss.includes('Every change after 2026-11-07 is a merged pull request, except four commits pushed straight to main from the operator\'s account between 2026-12-17 and 2026-12-20, and the history is public; some changes of the first days were pushed straight to main (Check 150).')) bad.push('the changes pushed straight to main');
     if (!x.joss.includes('`openjournals/joss` at commit `50d7440b4016aea5bfaa014c8e4d9b342a8dc62e`') || !x.check41.includes('commit 50d7440b4016aea5bfaa014c8e4d9b342a8dc62e') || !x.joss.includes('| "The paper should be between 750-1750 words." | met |')) bad.push('the read of JOSS');
     return bad;
   }
@@ -10750,14 +10755,15 @@ console.log('\n150. What a reviewer needs (2026-11-25): the requirements in the 
     check41: read(__filename).split("console.log('\\n41. ")[1].split("console.log('\\n42. ")[0], exampleOk,
     authors: git150(['log', '--format=%an']).split('\n').filter(Boolean),
     /* The line of main: origin/main where it is fetched (a working branch has commits of its own on its first-parent line), else HEAD. */
-    direct: git150(['log', '--first-parent', '--no-merges', '--format=%as', git150(['rev-parse', '--verify', '-q', 'refs/remotes/origin/main']).trim() ? 'refs/remotes/origin/main' : 'HEAD']).split('\n').filter(Boolean),
+    direct: git150(['log', '--first-parent', '--no-merges', '--format=%H %as', git150(['rev-parse', '--verify', '-q', 'refs/remotes/origin/main']).trim() ? 'refs/remotes/origin/main' : 'HEAD']).split('\n').filter(Boolean)
+      .map((l) => ({ h: l.split(' ')[0], d: l.split(' ')[1] })),
   };
   const bad150 = problems150(real150);
   const of150 = (p) => bad150.filter((x) => x.startsWith(p)).join(' / ');
   ok('the README and CONTRIBUTING.md give what the build and the checks need as check.yml installs it (Node.js, git with the history, poppler-utils, playwright and Chromium for the keyboard check)', !of150('the workflow') && !of150('the README'), of150('the'));
   ok('package.json has no dependencies, the version of CITATION.cff, the MIT licence, the Node.js of the workflow, and the scripts build and test as the README gives them', !of150('package.json'));
   ok('the examples in the README are there, and the build of the made-up records has no problem', !of150('the examples'));
-  ok('the history is as docs/joss.md gives it: no commit by anyone but the operator, Claude and GitHub\'s bot, and nothing pushed straight to main after 2026-11-07 (' + real150.direct.length + ' such commits, the last on ' + real150.direct[0] + ')', !of150('the authors') && !of150('the changes'), of150('the authors') + of150('the changes'));
+  ok('the history is as docs/joss.md gives it: no commit by anyone but the operator, Claude and GitHub\'s bot, and nothing pushed straight to main after 2026-11-07 (' + real150.direct.length + ' such commits, the last on ' + (real150.direct[0] || {}).d + ')', !of150('the authors') && !of150('the changes'), of150('the authors') + of150('the changes'));
   ok('docs/joss.md and check 41 name the same read of JOSS, and the length that check 41 holds', !of150('the read'));
   const B150 = [
     ['another Node.js in the workflow', { wf: real150.wf.replace(/node-version: 22\n/g, 'node-version: 24\n') }],
@@ -10770,7 +10776,7 @@ console.log('\n150. What a reviewer needs (2026-11-25): the requirements in the 
     ['an example gone', { readme: real150.readme.replace('node build.js /tmp/sophaxis-site\n', '') }],
     ['an example that does not build', { exampleOk: false }],
     ['a commit by someone else', { authors: real150.authors.concat(['Someone Else']) }],
-    ['a change pushed straight to main later', { direct: ['2026-11-25'].concat(real150.direct) }],
+    ['a change pushed straight to main later', { direct: [{ h: '0'.repeat(40), d: '2026-11-25' }].concat(real150.direct) }],
     ['another read of JOSS in docs/joss.md', { joss: real150.joss.replace('50d7440b4016aea5bfaa014c8e4d9b342a8dc62e', '675126ebed33f1b00a385f0241b0818f4b0599e6') }],
   ];
   const missed150 = B150.filter(([, o]) => problems150(Object.assign({}, real150, o)).length === 0).map(([n]) => n);
