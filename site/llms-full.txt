@@ -2821,7 +2821,7 @@ Source: https://sophaxis.vercel.app/contact.html
 
 # Operator and contact
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.
 
 Japanese: [運営者と連絡先（日本語訳）](https://sophaxis.vercel.app/contact.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -3163,7 +3163,7 @@ Source: https://sophaxis.vercel.app/press.html
 
 # For anyone introducing Sophaxis
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.
 
 Japanese: [紹介する人のために（日本語訳）](https://sophaxis.vercel.app/press.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -6135,7 +6135,7 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 
 # 運営者と連絡先（日本語訳）
 
-最終更新：2026-12-23。
+最終更新：2026-12-25。
 
 これは英語の [Operator and contact](https://sophaxis.vercel.app/contact.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6716,7 +6716,7 @@ Source: https://sophaxis.vercel.app/press.ja.html
 
 # 紹介する人のために（日本語訳）
 
-最終更新：2026-12-23。
+最終更新：2026-12-25。
 
 これは英語の [For anyone introducing Sophaxis](https://sophaxis.vercel.app/press.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
