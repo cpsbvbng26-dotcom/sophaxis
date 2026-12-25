@@ -1,6 +1,6 @@
 # Operator and contact
 
-Last updated: 2026-12-23.
+Last updated: 2026-12-25.
 
 Japanese: [運営者と連絡先（日本語訳）](./contact.ja.md). It is a translation; where the two differ, the English text applies.
 
