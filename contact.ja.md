@@ -1,6 +1,6 @@
 # 運営者と連絡先（日本語訳）
 
-最終更新：2026-12-23。
+最終更新：2026-12-25。
 
 これは英語の [Operator and contact](./contact.md) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -79,7 +79,7 @@ Sophaxis の名としるし、調べた記録、知らせが来たときの手�
 - GitHub：コード、記録、投稿を収めた[公開のリポジトリ](https://github.com/cpsbvbng26-dotcom/sophaxis)です。
 - ROAR：Sophaxis は、2026-11-06（日本時間）から、サウサンプトン大学の Registry of Open Access Repositories に載っています。[記録 27422](https://roar.eprints.org/27422/) です。
 - CORE：Sophaxis は、英国のオープン大学が運営するオープンアクセスの論文の索引 CORE に、データ提供元として登録されています（[提供元 27777](https://core.ac.uk/data-providers/27777)）。CORE の記録は 2026-11-10 に作られています。2026-11-26 に、運営者が CORE をブラウザで確かめ、Sophaxis の記録が取り込まれていました。
-- FAIRsharing：Sophaxis は、データとメタデータの標準、データベース、リポジトリの登録簿 FAIRsharing に、2026-12-19（日本時間）から記録が公開されています（[記録 9430](https://fairsharing.org/9430)）。2026-12-23（日本時間）に読んだときは、FAIRsharing のキュレーターの審査待ちで、DOI は発行待ちでした。
+- FAIRsharing：Sophaxis は、データとメタデータの標準、データベース、リポジトリの登録簿 FAIRsharing に、2026-12-19（日本時間）から記録が公開されています（[記録 9430](https://fairsharing.org/9430)）。2026-12-23（日本時間）に読んだときは、FAIRsharing のキュレーターの審査待ちで、DOI は発行待ちでした。2026-12-25（日本時間）に読んだときは、審査待ちの表示は消えていて、同じ日に FAIRsharing のキュレーターが記録を編集していました。DOI はまだ発行待ちでした。
 - OpenAlex：Sophaxis は、OpenAlex に Source として登録されています（[S7407162645](https://openalex.org/S7407162645)）。
 - Open Access Directory：2026-11-09（日本時間）から、その [Disciplinary repositories](https://oad.simmons.edu/oadwiki/Disciplinary_repositories) の頁の Philosophy と Mathematics の二つの節に、Sophaxis が載っています。項目は運営者が足したもので、この掲載は Sophaxis の審査ではありません。
 - X：公式のアカウント [@SophaxisX](https://x.com/SophaxisX) で、新しい記録とお知らせを流します。@Sophaxis はすでに使われていたので、名の末尾に X を付けました。@Sophaxis のアカウントは Sophaxis ではありません。
