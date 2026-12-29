@@ -82,6 +82,7 @@ Sophaxis の名としるし、調べた記録、知らせが来たときの手�
 - FAIRsharing：Sophaxis は、データとメタデータの標準、データベース、リポジトリの登録簿 FAIRsharing に、2026-12-19（日本時間）から記録が公開されています（[記録 9430](https://fairsharing.org/9430)）。2026-12-23（日本時間）に読んだときは、FAIRsharing のキュレーターの審査待ちで、DOI は発行待ちでした。2026-12-25（日本時間）に読んだときは、審査待ちの表示は消えていて、同じ日に FAIRsharing のキュレーターが記録を編集していました。DOI はまだ発行待ちでした。
 - OpenAlex：Sophaxis は、OpenAlex に Source として登録されています（[S7407162645](https://openalex.org/S7407162645)）。
 - Wikidata：Sophaxis の項目 [Q142887686](https://www.wikidata.org/wiki/Q142887686) があります。プレプリントサーバー（Q45787211）として、サイト、2026-10-30 に始まったこと、創った人（運営者の項目 [Q139590485](https://www.wikidata.org/wiki/Q139590485)）、国（日本）を持っています。Claude が 2026-12-29（日本時間）に読みました。最後に変わったのは 2026-12-23 です。項目は審査ではありません。
+- OpenAIRE：2026-12-29（日本時間）に、運営者が Sophaxis を OpenAIRE にデータ提供元として登録しました（`openaire____::bb09a19859f2861df79b5b1348e626d2`）。OpenAIRE の検証は、機関・分野の書庫向けの手引き（4.0）で、OAI-PMH の窓口に、中身 100・利用 100 の点を付けました。エラーは 0 件、警告は 19 件で、どれも任意か推奨の欄です。その日の時点で、OpenAIRE はまだ Sophaxis を収穫していません。どれも運営者の報告です。頁はサインインが要り、Claude は読めませんでした。登録は審査ではありません。
 - Open Access Directory：2026-11-09（日本時間）から、その [Disciplinary repositories](https://oad.simmons.edu/oadwiki/Disciplinary_repositories) の頁の Philosophy と Mathematics の二つの節に、Sophaxis が載っています。項目は運営者が足したもので、この掲載は Sophaxis の審査ではありません。
 - X：公式のアカウント [@SophaxisX](https://x.com/SophaxisX) で、新しい記録とお知らせを流します。@Sophaxis はすでに使われていたので、名の末尾に X を付けました。@Sophaxis のアカウントは Sophaxis ではありません。
 
