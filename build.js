@@ -1362,12 +1362,13 @@ function registryStrip(ja = false) {
   const dirs = (SITE.directoryEntries || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   const prov = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   /* 2026-12-29: the operator asked for OpenAIRE and Wikidata at the head as well. OpenAIRE (site.json registeredWith) registered
-   * Sophaxis as a data source but has not harvested it, which the line says; its pages need a sign-in, so it has no link. Wikidata
+   * Sophaxis as a data source but has not harvested it, which the line says. The same day the operator asked for a link to its page
+   * of the data source in OpenAIRE Explore; that page asks a visitor to prove to be human, so Claude could not read it. Wikidata
    * (site.json catalogueItems) has an item for Sophaxis, which is a description, not a listing. The line links the item and gives
    * no item number, because every number in the entrance is counted from the records. */
   const reg = (SITE.registeredWith || []).map((x) => ja
-    ? `${esc(x.name)} にデータ提供元として登録しています${x.harvested ? '' : '（まだ収穫されていません）'}。`
-    : ` Registered with ${esc(x.name)} as a data source${x.harvested ? '' : ', not yet harvested'}.`);
+    ? `${x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)} にデータ提供元として登録しています${x.harvested ? '' : '（まだ収穫されていません）'}。`
+    : ` Registered with ${x.url ? `<a href="${esc(x.url)}">${esc(x.name)}</a>` : esc(x.name)} as a data source${x.harvested ? '' : ', not yet harvested'}.`);
   const items = (SITE.catalogueItems || []).map((x) => ja
     ? `<a href="${esc(x.url)}">${esc(x.name)}</a> に項目があります。`
     : ` An item in <a href="${esc(x.url)}">${esc(x.name)}</a>.`);
@@ -2325,7 +2326,7 @@ function build(out, paperDir) {
     if (!x || !x.name || !x.description || !x.descriptionJa || !Number.isInteger(x.provider) || !/^https:\/\//.test(x.url || '') || !DATE.test(x.since || '') || !DATE.test(x.seen || '') || x.seen < x.since) problems.push('site.json: dataProviderIn[' + i + '] needs a name, a description in both languages, the provider number, an https url, the day of the record and the day the records were seen taken in (YYYY-MM-DD, not before it)');
   });
   (SITE.registeredWith || []).forEach((x, i) => {
-    if (!x || !x.name || !x.description || !x.descriptionJa || !x.id || !DATE.test(x.since || '') || typeof x.harvested !== 'boolean') problems.push('site.json: registeredWith[' + i + '] needs a name, a description in both languages, the id the registry gave, the day of the registration (YYYY-MM-DD) and whether it has harvested (true or false)');
+    if (!x || !x.name || !x.description || !x.descriptionJa || !x.id || !DATE.test(x.since || '') || typeof x.harvested !== 'boolean' || (x.url !== undefined && !/^https:\/\//.test(x.url))) problems.push('site.json: registeredWith[' + i + '] needs a name, a description in both languages, the id the registry gave, the day of the registration (YYYY-MM-DD), whether it has harvested (true or false), and an https url if it has one');
   });
   (SITE.catalogueItems || []).forEach((x, i) => {
     if (!x || !x.name || !/^Q\d+$/.test(x.item || '') || x.url !== 'https://www.wikidata.org/wiki/' + x.item || !DATE.test(x.seen || '')) problems.push('site.json: catalogueItems[' + i + '] needs a name, a Wikidata item (Q and digits), its url at www.wikidata.org/wiki/ and the day it was read (YYYY-MM-DD)');
