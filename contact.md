@@ -1,6 +1,6 @@
 # Operator and contact
 
-Last updated: 2026-12-25.
+Last updated: 2026-12-29.
 
 Japanese: [運営者と連絡先（日本語訳）](./contact.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -77,6 +77,7 @@ The names and marks of Sophaxis, what was searched, and the steps when a notice 
 - CORE: Sophaxis is registered with CORE, the aggregator of open access research at the Open University, as a data provider: [provider 27777](https://core.ac.uk/data-providers/27777), whose record CORE created on 2026-11-10. On 2026-11-26 the operator checked CORE in a browser and found Sophaxis's records taken in.
 - FAIRsharing: Sophaxis has had a public record in FAIRsharing, a registry of data and metadata standards, databases and repositories, since 2026-12-19 (Japan time): [record 9430](https://fairsharing.org/9430). On 2026-12-23 (Japan time) the record said it was awaiting review by FAIRsharing curators, and its DOI was awaiting issue. On 2026-12-25 (Japan time) that notice was gone, a FAIRsharing curator had edited the record earlier that day, and its DOI was still awaiting issue.
 - OpenAlex: Sophaxis is registered in OpenAlex as a source: [S7407162645](https://openalex.org/S7407162645).
+- Wikidata: Sophaxis has an item, [Q142887686](https://www.wikidata.org/wiki/Q142887686), as a preprint server (Q45787211), with its website, its start on 2026-10-30, its founder (the operator's item, [Q139590485](https://www.wikidata.org/wiki/Q139590485)) and its country, Japan. Claude read it on 2026-12-29 (Japan time); it was last changed on 2026-12-23. An item is not a review.
 - Open Access Directory: Sophaxis has been listed under Philosophy and under Mathematics on its [Disciplinary repositories](https://oad.simmons.edu/oadwiki/Disciplinary_repositories) page since 2026-11-09 (Japan time). The operator added the entry, and the listing is not a review of Sophaxis.
 - X: the official account [@SophaxisX](https://x.com/SophaxisX), with new records and news. The handle ends in X because @Sophaxis was already taken; that account is not Sophaxis.
 
