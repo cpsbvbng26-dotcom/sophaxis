@@ -1361,10 +1361,20 @@ function registryStrip(ja = false) {
   const listed = (SITE.listedIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>${x.status ? (ja ? '（' + esc(x.statusShortJa) + '）' : ' (' + esc(x.statusShort) + ')') : ''}`);
   const dirs = (SITE.directoryEntries || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   const prov = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
-  if (!listed.length && !dirs.length && !prov.length) return '';
+  /* 2026-12-29: the operator asked for OpenAIRE and Wikidata at the head as well. OpenAIRE (site.json registeredWith) registered
+   * Sophaxis as a data source but has not harvested it, which the line says; its pages need a sign-in, so it has no link. Wikidata
+   * (site.json catalogueItems) has an item for Sophaxis, which is a description, not a listing. The line links the item and gives
+   * no item number, because every number in the entrance is counted from the records. */
+  const reg = (SITE.registeredWith || []).map((x) => ja
+    ? `${esc(x.name)} にデータ提供元として登録しています${x.harvested ? '' : '（まだ収穫されていません）'}。`
+    : ` Registered with ${esc(x.name)} as a data source${x.harvested ? '' : ', not yet harvested'}.`);
+  const items = (SITE.catalogueItems || []).map((x) => ja
+    ? `<a href="${esc(x.url)}">${esc(x.name)}</a> に項目があります。`
+    : ` An item in <a href="${esc(x.url)}">${esc(x.name)}</a>.`);
+  if (!listed.length && !dirs.length && !prov.length && !reg.length && !items.length) return '';
   return ja
-    ? `<p class="meta registries">掲載先：${listed.concat(dirs).join('・')}。${prov.length ? `${prov.join('・')} がデータ提供元として収集しています。` : ''}どれも査読ではありません。</p>\n`
-    : `<p class="meta registries">Listed in ${listed.concat(dirs).join(' · ')}.${prov.length ? ` Harvested by ${prov.join(' · ')} as a data provider.` : ''} None of these is a review.</p>\n`;
+    ? `<p class="meta registries">掲載先：${listed.concat(dirs).join('・')}。${prov.length ? `${prov.join('・')} がデータ提供元として収集しています。` : ''}${reg.join('')}${items.join('')}どれも査読ではありません。</p>\n`
+    : `<p class="meta registries">Listed in ${listed.concat(dirs).join(' · ')}.${prov.length ? ` Harvested by ${prov.join(' · ')} as a data provider.` : ''}${reg.join('')}${items.join('')} None of these is a review.</p>\n`;
 }
 /* The permanent identifier of Sophaxis at w3id.org (site.json permanentId), on both top pages right under the entrance
  * (2026-12-23, the operator asked for it at the head of the site). It was asked for by a pull request to the w3id.org repository
@@ -2313,6 +2323,12 @@ function build(out, paperDir) {
   });
   (SITE.dataProviderIn || []).forEach((x, i) => {
     if (!x || !x.name || !x.description || !x.descriptionJa || !Number.isInteger(x.provider) || !/^https:\/\//.test(x.url || '') || !DATE.test(x.since || '') || !DATE.test(x.seen || '') || x.seen < x.since) problems.push('site.json: dataProviderIn[' + i + '] needs a name, a description in both languages, the provider number, an https url, the day of the record and the day the records were seen taken in (YYYY-MM-DD, not before it)');
+  });
+  (SITE.registeredWith || []).forEach((x, i) => {
+    if (!x || !x.name || !x.description || !x.descriptionJa || !x.id || !DATE.test(x.since || '') || typeof x.harvested !== 'boolean') problems.push('site.json: registeredWith[' + i + '] needs a name, a description in both languages, the id the registry gave, the day of the registration (YYYY-MM-DD) and whether it has harvested (true or false)');
+  });
+  (SITE.catalogueItems || []).forEach((x, i) => {
+    if (!x || !x.name || !/^Q\d+$/.test(x.item || '') || x.url !== 'https://www.wikidata.org/wiki/' + x.item || !DATE.test(x.seen || '')) problems.push('site.json: catalogueItems[' + i + '] needs a name, a Wikidata item (Q and digits), its url at www.wikidata.org/wiki/ and the day it was read (YYYY-MM-DD)');
   });
   (SITE.directoryEntries || []).forEach((x, i) => {
     if (!x || !x.name || !x.page || !/^https:\/\//.test(x.url || '') || !Array.isArray(x.sections) || !x.sections.length || !DATE.test(x.since || '') || !DATE.test(x.asOf || '') || x.asOf < x.since) problems.push('site.json: directoryEntries[' + i + '] needs a name, a page, an https url, sections, a since date and an asOf date not before it (YYYY-MM-DD)');

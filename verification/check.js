@@ -1565,9 +1565,10 @@ console.log('\n36. Sophaxis elsewhere: the OSF project');
     && read(path.join(ROOT, 'site', 'news.html')).includes('Sophaxis is listed in ROAR, the Registry of Open Access Repositories at the University of Southampton. <a href="https://roar.eprints.org/27422/">More</a>')
     && fs.readdirSync(path.join(ROOT, 'site'), { recursive: true }).filter((f) => f.endsWith('.html') && !['contact.html', 'contact.ja.html', 'index.html', 'index.ja.html', 'press.html', 'press.ja.html', 'news.html', 'history.html', 'history.ja.html'].includes(f)).every((f) => !/\bROAR\b|roar\.eprints/.test(read(path.join(ROOT, 'site', f))))
     /* 2026-12-21: the operator asked for the registries to stand where they are seen, so both top pages carry them in one line
-     * under the statement, and the Japanese top page also gives the full sentence. */
-    && read(path.join(ROOT, 'site', 'index.html')).includes('<p class="meta registries">Listed in <a href="https://roar.eprints.org/27422/">ROAR</a> · <a href="https://fairsharing.org/9430">FAIRsharing</a> (DOI awaiting issue) · <a href="https://openalex.org/S7407162645">OpenAlex</a> · <a href="https://oad.simmons.edu/oadwiki/Disciplinary_repositories">Open Access Directory</a>. Harvested by <a href="https://core.ac.uk/data-providers/27777">CORE</a> as a data provider. None of these is a review.</p>')
-    && read(path.join(ROOT, 'site', 'index.ja.html')).includes('<p class="meta registries">掲載先：<a href="https://roar.eprints.org/27422/">ROAR</a>・<a href="https://fairsharing.org/9430">FAIRsharing</a>（DOI は発行待ち）・<a href="https://openalex.org/S7407162645">OpenAlex</a>・<a href="https://oad.simmons.edu/oadwiki/Disciplinary_repositories">Open Access Directory</a>。<a href="https://core.ac.uk/data-providers/27777">CORE</a> がデータ提供元として収集しています。どれも査読ではありません。</p>')
+     * under the statement, and the Japanese top page also gives the full sentence. 2026-12-29: the operator asked for OpenAIRE,
+     * registered but not yet harvested, and the Wikidata item in the same line. */
+    && read(path.join(ROOT, 'site', 'index.html')).includes('<p class="meta registries">Listed in <a href="https://roar.eprints.org/27422/">ROAR</a> · <a href="https://fairsharing.org/9430">FAIRsharing</a> (DOI awaiting issue) · <a href="https://openalex.org/S7407162645">OpenAlex</a> · <a href="https://oad.simmons.edu/oadwiki/Disciplinary_repositories">Open Access Directory</a>. Harvested by <a href="https://core.ac.uk/data-providers/27777">CORE</a> as a data provider. Registered with OpenAIRE as a data source, not yet harvested. An item in <a href="https://www.wikidata.org/wiki/Q142887686">Wikidata</a>. None of these is a review.</p>')
+    && read(path.join(ROOT, 'site', 'index.ja.html')).includes('<p class="meta registries">掲載先：<a href="https://roar.eprints.org/27422/">ROAR</a>・<a href="https://fairsharing.org/9430">FAIRsharing</a>（DOI は発行待ち）・<a href="https://openalex.org/S7407162645">OpenAlex</a>・<a href="https://oad.simmons.edu/oadwiki/Disciplinary_repositories">Open Access Directory</a>。<a href="https://core.ac.uk/data-providers/27777">CORE</a> がデータ提供元として収集しています。OpenAIRE にデータ提供元として登録しています（まだ収穫されていません）。<a href="https://www.wikidata.org/wiki/Q142887686">Wikidata</a> に項目があります。どれも査読ではありません。</p>')
     && read(path.join(ROOT, 'site', 'index.ja.html')).includes('<p class="meta"><a href="https://roar.eprints.org/27422/">ROAR</a>（サウサンプトン大学のオープンアクセス・リポジトリの登録簿）に、2026-11-06（日本時間）から載っています。</p>')
     /* The history page names ROAR only as the title of its news item, with no link of its own. */
     && ['history.html', 'history.ja.html'].every((f) => (read(path.join(ROOT, 'site', f)).match(/\bROAR\b/g) || []).length === 1 && read(path.join(ROOT, 'site', f)).includes('<li>2026-11-06: Listed in ROAR</li>') && !read(path.join(ROOT, 'site', f)).includes('roar.eprints')));
@@ -1593,6 +1594,33 @@ console.log('\n36. Sophaxis elsewhere: the OSF project');
     ];
     ok('both top pages give the permanent identifier at w3id.org right under the entrance, as a redirect and not a listing or a review, and four broken copies are refused',
       w3idOk(en, ja, site, readme) && broken.every((b) => b === false), broken.map(String).join(','));
+  }
+  /* 2026-12-29: the operator asked for OpenAIRE and the Wikidata item at the head. OpenAIRE is named as a registration that has not
+   * harvested Sophaxis, with no link (its pages need a sign-in), until site.json says it has; the Wikidata item is linked and is not
+   * called a listing. The README gives the same at its head, in both languages. Four broken copies must be refused. */
+  {
+    const EN_REG = ' Registered with OpenAIRE as a data source, not yet harvested. An item in <a href="https://www.wikidata.org/wiki/Q142887686">Wikidata</a>. None of these is a review.</p>';
+    const JA_REG = 'OpenAIRE にデータ提供元として登録しています（まだ収穫されていません）。<a href="https://www.wikidata.org/wiki/Q142887686">Wikidata</a> に項目があります。どれも査読ではありません。</p>';
+    const regOk = (en, ja, site, readme) => {
+      const r = site.registeredWith || [], c = site.catalogueItems || [];
+      return r.length === 1 && r[0].name === 'OpenAIRE' && r[0].id === 'openaire____::bb09a19859f2861df79b5b1348e626d2' && r[0].since === '2026-12-29' && r[0].harvested === false
+        && c.length === 1 && c[0].item === 'Q142887686' && c[0].url === 'https://www.wikidata.org/wiki/' + c[0].item
+        && en.split(EN_REG).length === 2 && ja.split(JA_REG).length === 2
+        && !/listed in[^.<]*(OpenAIRE|Wikidata)/i.test(en.slice(en.indexOf('<p class="meta registries">'), en.indexOf(EN_REG)))
+        && readme.includes('registered with OpenAIRE as a data source, not yet harvested; an item in [Wikidata](https://www.wikidata.org/wiki/Q142887686) (Q142887686). None of these is a review.')
+        && readme.includes('OpenAIRE にデータ提供元として登録しています（まだ収穫されていません）。[Wikidata](https://www.wikidata.org/wiki/Q142887686) に項目（Q142887686）があります。どれも査読ではありません。')
+        && !readme.includes('Sophaxis has not applied to OpenAIRE');
+    };
+    const en = read(path.join(ROOT, 'site', 'index.html')), ja = read(path.join(ROOT, 'site', 'index.ja.html'));
+    const site = JSON.parse(read(path.join(ROOT, 'site.json'))), readme = read(path.join(ROOT, 'README.md'));
+    const broken = [
+      regOk(en.replace(', not yet harvested', ''), ja, site, readme),
+      regOk(en, ja, Object.assign({}, site, { registeredWith: [Object.assign({}, site.registeredWith[0], { harvested: true })] }), readme),
+      regOk(en, ja.replace('<a href="https://www.wikidata.org/wiki/Q142887686">Wikidata</a> に項目があります。', ''), site, readme),
+      regOk(en, ja, site, readme.replace('The language is given as ISO 639-3 where the record has one.', 'The language is given as ISO 639-3 where the record has one. Sophaxis has not applied to OpenAIRE.')),
+    ];
+    ok('both top pages and the head of the README name OpenAIRE as a registration not yet harvested, with no link, and the Wikidata item, not as listings, and four broken copies are refused',
+      regOk(en, ja, site, readme) && broken.every((b) => b === false), broken.map(String).join(','));
   }
   ok('the PhilPapers request is recorded with its answer, not as an addition, in both languages, and the site names PhilPapers only on the page that tells authors how to use it themselves',
     read(path.join(ROOT, 'README.md')).includes('the operator asked PhilPapers to add Sophaxis to its Open Access Gateway') && read(path.join(ROOT, 'README.md')).includes('it recommends depositing them in PhilArchive rather than adding Sophaxis to the Gateway. Sophaxis is not in the Open Access Gateway.')
