@@ -1362,8 +1362,8 @@ function registryStrip(ja = false) {
   const dirs = (SITE.directoryEntries || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   const prov = (SITE.dataProviderIn || []).map((x) => `<a href="${esc(x.url)}">${esc(x.name)}</a>`);
   /* 2026-12-29: the operator asked for OpenAIRE and Wikidata at the head as well. OpenAIRE (site.json registeredWith) registered
-   * Sophaxis as a data source but has not harvested it, which the line says. The same day the operator asked for a link to its page
-   * of the data source in OpenAIRE Explore; that page asks a visitor to prove to be human, so Claude could not read it. Wikidata
+   * Sophaxis as a data source but has not harvested it, which the line says. A link is given only when site.json has a url: on
+   * 2026-12-29 OpenAIRE's Graph API had no data source for Sophaxis (numFound 0, and 404 for the id), so Explore had no page. Wikidata
    * (site.json catalogueItems) has an item for Sophaxis, which is a description, not a listing. The line links the item and gives
    * no item number, because every number in the entrance is counted from the records. */
   const reg = (SITE.registeredWith || []).map((x) => ja
