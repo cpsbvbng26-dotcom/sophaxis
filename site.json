@@ -14,7 +14,7 @@
     { "name": "CORE", "description": "the aggregator of open access research at the Open University", "descriptionJa": "英国のオープン大学が運営するオープンアクセスの論文の索引", "provider": 27777, "url": "https://core.ac.uk/data-providers/27777", "api": "https://api.core.ac.uk/v3/data-providers/27777", "since": "2026-11-10", "seen": "2026-11-26" }
   ],
   "registeredWith": [
-    { "name": "OpenAIRE", "description": "the European open science graph", "descriptionJa": "欧州のオープンサイエンスの基盤", "id": "openaire____::bb09a19859f2861df79b5b1348e626d2", "since": "2026-12-29", "harvested": false }
+    { "name": "OpenAIRE", "description": "the European open science graph", "descriptionJa": "欧州のオープンサイエンスの基盤", "id": "openaire____::bb09a19859f2861df79b5b1348e626d2", "url": "https://explore.openaire.eu/search/dataprovider?datasourceId=openaire____::bb09a19859f2861df79b5b1348e626d2", "since": "2026-12-29", "harvested": false }
   ],
   "catalogueItems": [
     { "name": "Wikidata", "item": "Q142887686", "url": "https://www.wikidata.org/wiki/Q142887686", "seen": "2026-12-29" }
