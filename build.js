@@ -1791,6 +1791,7 @@ const PROSE = { checklist: 'Before submitting to ' + SITE.name + ': what the pol
   leaflet: SITE.name + ' on one page: what it is, what it is not, and how to submit.',
   first: 'For anyone making a preprint public for the first time: the paper, the licence, choosing a repository, depositing, and then ' + SITE.name + '.',
   libraries: 'For library staff: what ' + SITE.name + ' is, how to point readers to it, and how to harvest its records.',
+  dora: SITE.name + '\'s public statement in support of the San Francisco Declaration on Research Assessment (DORA), held against what ' + SITE.name + ' does.',
   rules: 'Every policy of ' + SITE.name + ' in brief, with a link to each; the policies themselves govern.',
   easy: SITE.name + ' in plain words: what it is and how to send a paper, in short sentences.',
   advisory: 'The call for an advisory board of ' + SITE.name + ': what an adviser does, who can join and how.',
@@ -2001,7 +2002,7 @@ function contactPage() {
  * The site is in English; each Japanese page is reached from its English page, not from every footer.
  * The two point at each other so that search engines show each to readers of its language. */
 /* Japanese versions of the prose pages at the root: <slug>.md has <slug>.ja.md, built as <slug>.ja.html. */
-const JA_PAGES = ['first', 'libraries', 'rules', 'checklist', 'history', 'leaflet', 'easy', 'process', 'faq', 'automation', 'contact', 'repositories', 'policy', 'transparency', 'advisory', 'brand', 'press', 'call', 'findable', 'accessibility', 'compare', 'glossary', 'mission', 'register', 'construction', 'design', 'members'];
+const JA_PAGES = ['first', 'libraries', 'dora', 'rules', 'checklist', 'history', 'leaflet', 'easy', 'process', 'faq', 'automation', 'contact', 'repositories', 'policy', 'transparency', 'advisory', 'brand', 'press', 'call', 'findable', 'accessibility', 'compare', 'glossary', 'mission', 'register', 'construction', 'design', 'members'];
 const rootJaSource = (slug) => fs.readFileSync(path.join(ROOT, slug + '.ja.md'), 'utf8');
 const hasRootJa = (slug) => JA_PAGES.includes(slug) && fs.existsSync(path.join(ROOT, slug + '.ja.md'));
 const rootJaTitle = (slug) => rootJaSource(slug).split('\n')[0].replace(/^# /, '');
@@ -2264,7 +2265,7 @@ function robots(all) {
  * llms-full.txt holds the policies and pages word for word, from the same Markdown the pages are built from, so the two
  * cannot drift apart. Nothing here is written by hand, and nothing says more than the policies do. */
 const LLM_PAGES = [['policy.md', 'policy.html', 'Policies (index)'], ['disclaimer.md', 'disclaimer.html', 'Disclaimer'], ['mission.md', 'mission.html', 'Statement of Purpose'], ['faq.md', 'faq.html', 'Frequently asked questions'],
-  ['process.md', 'process.html', 'From submission to listing'], ['automation.md', 'automation.html', 'What runs by itself'], ['transparency.md', 'transparency.html', 'Transparency: a self-assessment'], ['repositories.md', 'repositories.html', 'For repositories and DOI registration agencies'],
+  ['process.md', 'process.html', 'From submission to listing'], ['automation.md', 'automation.html', 'What runs by itself'], ['transparency.md', 'transparency.html', 'Transparency: a self-assessment'], ['dora.md', 'dora.html', 'Research assessment: a statement on DORA'], ['repositories.md', 'repositories.html', 'For repositories and DOI registration agencies'],
   ['contact.md', 'contact.html', 'Operator and contact'], ['advisory.md', 'advisory.html', 'Advisory board: a call'], ['members.md', 'members.html', 'Members: a call'], ['brand.md', 'brand.html', 'Name, logo and badge'], ['press.md', 'press.html', 'For anyone introducing Sophaxis'], ['call.md', 'call.html', 'A call to researchers'], ['findable.md', 'findable.html', 'Making a listed work easy to find'], ['accessibility.md', 'accessibility.html', 'Accessibility'], ['compare.md', 'compare.html', 'How Sophaxis differs from other places'], ['glossary.md', 'glossary.html', 'Glossary']];
 /* In llms-full.txt, the relative Markdown links of a source lead to the site by their full address, as the "Source:" line does. */
 function absoluteLinks(md, src, url) {
@@ -2384,6 +2385,7 @@ function build(out, paperDir) {
     'easy.html': prosePage('easy'),
     'first.html': prosePage('first'),
     'libraries.html': prosePage('libraries'),
+    'dora.html': prosePage('dora'),
     'rules.html': prosePage('rules'),
     'register.html': prosePage('register'),
     'construction.html': prosePage('construction'),
