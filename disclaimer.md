@@ -1,6 +1,6 @@
 # Disclaimer
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-01.
 
 Japanese: [免責事項（日本語訳）](./disclaimer.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -26,7 +26,7 @@ It is not an official identity check.
 
 ## No affiliation
 
-Sophaxis is an independent, personal project.
+Sophaxis is independent, and run by one person.
 It is not affiliated with, endorsed by or a partner of any repository it lists, nor of DataCite, Crossref, JaLC, OpenAlex, ORCID, GitHub, Vercel or the Internet Archive.
 It is not affiliated with, endorsed by or a partner of Elsevier, Cornell University or JST (the Japan Science and Technology Agency), which the operator defines as trusted institutions and publishers in the [Submission Policy](./policies/submission.md); that definition is the operator's own.
 Their names are used only to identify their services, and belong to their owners. Some of them are trade marks.
@@ -137,9 +137,22 @@ It is kept for the operator's own reading, as the next section says, and for any
 This is the operator's reason, not a judgement on other archives.
 Sophaxis does not replace them, and a work listed here stays in its own repository.
 
+## What kind of activity Sophaxis is
+
+Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.
+It has no legal personality.
+In law, it is the operator's own activity.
+It is a continuing activity beyond a hobby.
+It is not a business run for income, as a sole proprietorship would be, and it is not a for-profit organisation.
+It has no fees, no advertising and no donations, and it earns no income.
+Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).
+Sophaxis fits that plan because it is non-commercial, not because it is a hobby.
+
+<!-- text: Vercel Terms 4 -->
+
 ## The operator's own use
 
-The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf: a place to keep works in philosophy and mathematics at hand and to read them.
+The operator also uses Sophaxis as a place to keep works in philosophy and mathematics at hand and to read them.
 This use does not change what is listed or how.
 
 - Only an author of a work can submit it. The operator does not list a work by someone else because the operator has read it or wants to keep it; such a work stays on the operator's own shelf, outside Sophaxis.

@@ -8,7 +8,7 @@ Source: https://sophaxis.vercel.app/policies/terms.html
 
 # Terms of Use
 
-Last updated: 2026-12-03.
+Last updated: 2027-01-01.
 
 Japanese: [利用規約（日本語訳）](https://sophaxis.vercel.app/policies/terms.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -138,7 +138,7 @@ The announcement comes at least 14 days ahead, unless the law or an urgent probl
 Even then, the change is announced before it takes effect.
 Each change to a policy is also entered, on the day it is published or announced, in the [feed of policy changes](https://sophaxis.vercel.app/policies/changes.xml), which carries nothing else.
 Other changes, such as clearer wording or new examples, take effect on the date the page shows, which is never before the day they are published.
-A change is made only as Article 548-4 of Japan's Civil Code allows: when it is in the general interest of authors and readers, or when it is reasonable in the light of the purpose of these terms, the need for it and its content.
+A change is made only as Article 548-4 of Japan's Civil Code allows: when it is in the general interest of authors and readers, or when it does not go against the purpose for which these terms were agreed and is reasonable in the light of the need for it, the appropriateness of its content, this section and the other circumstances of the change.
 Silence, or continuing to use Sophaxis, is not taken as agreement to a change.
 A person who does not accept a change can stop using Sophaxis, and an author can withdraw their works under the [Withdrawal Policy](https://sophaxis.vercel.app/policies/withdrawal.html).
 
@@ -1081,7 +1081,7 @@ Source: https://sophaxis.vercel.app/policies/privacy.html
 
 # Privacy Policy
 
-Last updated: 2026-12-10.
+Last updated: 2027-01-01.
 
 Japanese: [個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html), which follows the headings of Japan's Act on the Protection of Personal Information.
 
@@ -1129,13 +1129,15 @@ The rules of Japan's Telecommunications Business Act on sending users' informati
 Sophaxis charges for nothing and earns nothing from the site, so the operator considers that it runs no telecommunications business and that Article 27-12 does not apply to it.
 The Ministry's Ordinance, fetched on 2026-11-12, names among the services these rules reach one that sends information at the request of unspecified users for them to read; it does not settle whether a service that earns nothing is a business that is run.
 Sophaxis therefore meets these rules as if they applied, and gives here, for each request that its pages make a reader's browser send, the three things that the Ordinance asks to be made known.
-The only such request is the search page's request to Sophaxis's own site for its list of records (`papers.json`).
-What is sent: what any browser sends with a request, such as the IP address, the name of the browser and the address asked for.
+Each page asks Sophaxis's own site for its icons (`favicon.svg`, `favicon.ico`, `favicon-192.png`, `apple-touch-icon.png`), and a record page also for `badge.svg`, to show the page; the Ordinance leaves such requests out of these rules.
+The request that these rules reach is the search page's request to Sophaxis's own site for its list of records (`papers.json`), with the search page's script (`search.js`).
+When a reader presses the search button, the browser also sends the words and the year typed in the form, in the address of the search page (`search.html?q=…`).
+What is sent: what any browser sends with a request, such as the IP address, the name of the browser and the address asked for, and, for a search, the words and the year typed in the form.
 Who handles it: the operator of Sophaxis, named on the [Operator and contact](https://sophaxis.vercel.app/contact.html) page, and Vercel Inc., which hosts the site.
 What for: to give the search page the list that it searches.
 The Ordinance leaves out of these rules the information truly needed to provide the service, and the operator considers that this request is of that kind.
 The search page runs one script, served by Sophaxis itself.
-It reads the list of records from Sophaxis and searches it in your browser, and it sends nothing anywhere.
+It reads the list of records from Sophaxis and searches it in your browser. The words of a search reach Vercel only in the address of the search page, and Vercel may keep them in its request logs; nothing else is sent.
 No other page runs a script.
 
 Each record page has share links to X, Bluesky, Facebook, LinkedIn and email.
@@ -1525,7 +1527,7 @@ Source: https://sophaxis.vercel.app/policies/takedown.html
 
 # Takedown Policy
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-01.
 
 Japanese: [削除の規程（日本語訳）](https://sophaxis.vercel.app/policies/takedown.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -1569,6 +1571,7 @@ For personal data and other serious harm, the operator then takes the record pag
 ## What happens
 
 The operator aims to answer each request within 7 days.
+A request that says a PDF copy or an abstract infringes copyright takes that copy, and the abstract if the request names it, offline before the decision, as soon as the operator has read the request; the record keeps its link to the repository, and if the request is not upheld, the material is put back.
 For personal data and other serious harm, the record page (its title, authors, abstract and PDF copy) is taken offline at once, before the decision, while GitHub Actions runs for Sophaxis, and OAI-PMH reports the record as deleted until it is put back.
 From 2026-12-01, the automatic step does not do this on a request of an account whose two earlier such requests a person found groundless, once the account has been told so; a person reads its request promptly instead, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html#automatic-hiding) sets out.
 The automatic steps below run as GitHub Actions. GitHub's terms let it restrict the use of GitHub Actions, and Actions can stop. While they do not run, the operator takes these steps by hand, as soon as the operator learns of the request, and the record page is then not taken offline at once.
@@ -1579,7 +1582,7 @@ A removal issue that has no acknowledgement because the automatic step did not r
 The automatic steps decide nothing; the operator decides every request.
 The authors are told in their submission issue and can respond.
 A request about the requester's own personal data concerns that person, not the work, so the authors are not told of it.
-Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted, the operator may remove it.
+Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator, the operator may remove it.
 A measure taken on a request goes no further than is needed to stop the material concerned from being sent.
 The automatic step cannot tell which part of the record a report concerns, so it takes the title, the authors, the abstract and the PDF copy offline; once the operator has read the request, any of them that the request does not concern is put back.
 This notice-and-response procedure follows the approach of Japanese law on the liability of providers of online services: the person whose material is concerned hears of the request and can answer before a decision, except where serious harm requires the material to be taken offline at once.
@@ -1798,7 +1801,7 @@ Source: https://sophaxis.vercel.app/disclaimer.html
 
 # Disclaimer
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-01.
 
 Japanese: [免責事項（日本語訳）](https://sophaxis.vercel.app/disclaimer.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -1824,7 +1827,7 @@ It is not an official identity check.
 
 ## No affiliation
 
-Sophaxis is an independent, personal project.
+Sophaxis is independent, and run by one person.
 It is not affiliated with, endorsed by or a partner of any repository it lists, nor of DataCite, Crossref, JaLC, OpenAlex, ORCID, GitHub, Vercel or the Internet Archive.
 It is not affiliated with, endorsed by or a partner of Elsevier, Cornell University or JST (the Japan Science and Technology Agency), which the operator defines as trusted institutions and publishers in the [Submission Policy](https://sophaxis.vercel.app/policies/submission.html); that definition is the operator's own.
 Their names are used only to identify their services, and belong to their owners. Some of them are trade marks.
@@ -1935,9 +1938,22 @@ It is kept for the operator's own reading, as the next section says, and for any
 This is the operator's reason, not a judgement on other archives.
 Sophaxis does not replace them, and a work listed here stays in its own repository.
 
+## What kind of activity Sophaxis is
+
+Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.
+It has no legal personality.
+In law, it is the operator's own activity.
+It is a continuing activity beyond a hobby.
+It is not a business run for income, as a sole proprietorship would be, and it is not a for-profit organisation.
+It has no fees, no advertising and no donations, and it earns no income.
+Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).
+Sophaxis fits that plan because it is non-commercial, not because it is a hobby.
+
+<!-- text: Vercel Terms 4 -->
+
 ## The operator's own use
 
-The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf: a place to keep works in philosophy and mathematics at hand and to read them.
+The operator also uses Sophaxis as a place to keep works in philosophy and mathematics at hand and to read them.
 This use does not change what is listed or how.
 
 - Only an author of a work can submit it. The operator does not list a work by someone else because the operator has read it or wants to keep it; such a work stays on the operator's own shelf, outside Sophaxis.
@@ -2821,7 +2837,7 @@ Source: https://sophaxis.vercel.app/contact.html
 
 # Operator and contact
 
-Last updated: 2026-12-29.
+Last updated: 2027-01-01.
 
 Japanese: [運営者と連絡先（日本語訳）](https://sophaxis.vercel.app/contact.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2834,10 +2850,10 @@ A citation whose source could not be fetched is named there as not quoted, with 
 ## Operator
 
 Sophaxis is operated by one person, Takuya Nemoto, in Japan.
-It is a personal, non-commercial project.
+It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.
 It is not run by a company, a university or a publisher.
 The operator runs it as an unpaid volunteer, and is at present the only moderator. It is served only within free services; the operator pays personally for Claude Code, with which it is written.
-The operator keeps it as a hobby, as an extension of a personal reading shelf; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
+It is a continuing activity beyond a hobby, not a business run for income and not a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
 
 - ORCID iD: [0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
 - GitHub: [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom)
@@ -3449,7 +3465,7 @@ Source: https://sophaxis.vercel.app/policies/privacy.ja.html
 
 # 個人情報の取り扱いについて
 
-最終更新：2026-12-10。
+最終更新：2027-01-01。
 
 Sophaxis の個人情報の取り扱いを書いた、英語の [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html) の訳です。項目は日本の個人情報保護法に沿って並べ替えてあります。英語と違うところは、英語が優先します。
 
@@ -3490,12 +3506,14 @@ Sophaxis の運営者、根本卓哉です。住所は公開していません�
 Sophaxis は何にも料金を取らず、サイトから何の収益も得ていません。そのため運営者は、電気通信事業を営んでいないと考えており、第 27 条の 12 は Sophaxis に掛からないと考えています。
 総務省令（電気通信事業法施行規則）は、2026-11-12 に取り寄せて読みました。この規律が掛かる役務の一つに、不特定の利用者の求めに応じて情報を送り、閲覧に供する役務を挙げています。何も稼がない役務が事業を営むことになるかは、この省令では決まりません。
 そこで Sophaxis は、この規律が掛かるものとして務めを果たします。頁が閲覧者のブラウザーに送らせる要求ごとに、省令が示すよう求める三つの事項を、ここに書きます。
-そうした要求は、検索の頁が Sophaxis 自身のサイトに記録の一覧（`papers.json`）を求めるものだけです。
-送られる情報は、ブラウザーが要求とともに送るもの（IP アドレス、ブラウザーの名、求めた頁のアドレスなど）です。
+どの頁も、表示のために、同じサイトのアイコン（`favicon.svg`・`favicon.ico`・`favicon-192.png`・`apple-touch-icon.png`）を求めます。記録の頁は `badge.svg` も求めます。省令は、こうした要求をこの規律から除いています。
+この規律が掛かる要求は、検索の頁が Sophaxis 自身のサイトに記録の一覧（`papers.json`）と検索のスクリプト（`search.js`）を求めるものです。
+検索のボタンを押すと、打ち込んだ語と年が、検索の頁のアドレス（`search.html?q=…`）に載って送られます。
+送られる情報は、ブラウザーが要求とともに送るもの（IP アドレス、ブラウザーの名、求めた頁のアドレスなど）と、検索のときは、打ち込んだ語と年です。
 取り扱うのは、[運営者と連絡先](https://sophaxis.vercel.app/contact.ja.html)の頁に名のある Sophaxis の運営者と、サイトを配る Vercel Inc. です。
 利用目的は、検索の頁が検索する一覧を渡すことです。
 省令は、役務の提供に真に必要な情報をこの規律から除いています。運営者は、この要求がそれに当たると考えています。
-検索の頁は、Sophaxis 自身が配るスクリプトを一つだけ動かします。Sophaxis から記録の一覧を読み、閲覧者のブラウザの中で検索し、どこにも何も送りません。ほかの頁はスクリプトを動かしません。
+検索の頁は、Sophaxis 自身が配るスクリプトを一つだけ動かします。Sophaxis から記録の一覧を読み、閲覧者のブラウザの中で検索します。検索の語は、検索の頁のアドレスとしてだけ Vercel に届き、Vercel の要求の記録に残ることがあります。ほかには何も送りません。ほかの頁はスクリプトを動かしません。
 記録の頁には、X・Bluesky・Facebook・LinkedIn・メールへの共有のリンクがあります。どれも各サービスの頁への普通のリンクで、閲覧者がたどるまで何も送られず、たどった先では各サービスの方針が掛かります。
 Sophaxis は、Vercel のアクセス解析を有効にしていません。
 記録の頁を含め、どの頁も、閲覧やダウンロードの数を示しません。Sophaxis はその数を持ちません。数を作るアクセス解析を動かさず、Vercel の閲覧の要求の記録から読者を数えることもしません。
@@ -3777,7 +3795,7 @@ Source: https://sophaxis.vercel.app/policies/terms.ja.html
 
 # 利用規約（日本語訳）
 
-最終更新：2026-12-03。
+最終更新：2027-01-01。
 
 これは英語の [Terms of Use](https://sophaxis.vercel.app/policies/terms.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、下の「日本国外の方へ」の節に定めています。
 
@@ -3907,7 +3925,7 @@ Sophaxis は、運営者を日本の消費者契約法の事業者であるも�
 その場合でも、変更は効力を持つ前に告知します。
 規程の変更は、公表または告知した日に、[規程の変更の配信](https://sophaxis.vercel.app/policies/changes.xml)にも載せます。この配信には、ほかのものを載せません。
 文をわかりやすくすることや、例を足すことのようなほかの変更は、頁に示した日に効力を持ちます。その日が公開の日より前になることはありません。
-変更は、日本の民法第 548 条の 4 が認めるときにだけ行います。著者と読者の一般の利益に合うとき、またはこの規約の目的、変更の必要、変更後の中身に照らして合理的なときです。
+変更は、日本の民法第 548 条の 4 が認めるときにだけ行います。著者と読者の一般の利益に合うとき、または、この規約による契約をした目的に反せず、かつ、変更の必要性、変更後の中身の相当性、この節の定めその他の事情に照らして合理的なときです。
 黙っていることや、Sophaxis を使い続けることを、変更への同意とはみなしません。
 変更を受け入れない人は Sophaxis の利用をやめることができ、著者は[撤回の規程](https://sophaxis.vercel.app/policies/withdrawal.ja.html)に沿って自分の作品を撤回できます。
 
@@ -4846,7 +4864,7 @@ Source: https://sophaxis.vercel.app/policies/takedown.ja.html
 
 # 削除の規程（日本語訳）
 
-最終更新：2026-11-30。
+最終更新：2027-01-01。
 
 これは英語の [Takedown Policy](https://sophaxis.vercel.app/policies/takedown.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「日本国外の方へ」の節に定めています。
 
@@ -4890,6 +4908,7 @@ GitHub と Vercel は、それぞれの規約で判断します。運営者は�
 ## 求めを受けた後
 
 運営者は、それぞれの求めに 7 日以内に答えることを目指します。
+PDF の写しか要旨が著作権を侵害しているという求めがあれば、運営者が求めを読みしだい、判断の前に、その写し（要旨が名指されていれば要旨も）を公開から外します。記録は預け先へのリンクを残し、求めが認められなければ戻します。
 個人データやそのほかの重大な害については、Sophaxis の GitHub Actions が動いている限り、判断の前に、記録の頁（題・著者・要旨・PDF の写し）をただちに公開から外し、戻すまで OAI-PMH はその記録を削除済みとして示します。
 2026-12-01 から、以前のそうした求めのうち二つを人が根拠がないと判断し、そのことを知らせたアカウントの求めでは、自動の手順はこれを行いません。[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html#自動で下げること)のとおり、人がその求めを速やかに読みます。
 この下の自動の手順は、GitHub Actions として動きます。GitHub の規約は、GitHub が GitHub Actions の利用を制限することを認めています。Actions が止まることもあります。動かないあいだは、運営者が求めを知りしだい、これらの手順を手で行います。そのときは、記録の頁はただちには外れません。
@@ -4900,7 +4919,7 @@ GitHub と Vercel は、それぞれの規約で判断します。運営者は�
 自動の処理は何も決めません。どの求めも運営者が判断します。
 著者には、その投稿の issue で知らせ、著者は応答できます。
 求めた人自身の個人データについての求めは、作品ではなくその人に関わるものなので、著者には知らせません。
-重大な害のためにただちに外す場合を除き、運営者は、求めに沿って素材を外す前に、その投稿の issue で、外すことに同意するかどうかを著者に尋ねます。そのとき、関わる素材、侵害されたとする権利、その理由を示します。尋ねた日から 7 日以内に反対が運営者に届かなければ、外すことがあります。
+重大な害のためにただちに外す場合を除き、運営者は、求めに沿って素材を外す前に、その投稿の issue で、外すことに同意するかどうかを著者に尋ねます。そのとき、関わる素材、侵害されたとする権利、その理由を示します。著者がその尋ねを受けた日から 7 日を経過しても、外すことへの反対が運営者に届かなければ、外すことがあります。
 求めに沿って講じる措置は、関わる素材が送られるのを止めるのに要る範囲を超えません。
 自動の手順は、報告が記録のどの部分に関わるかを見分けられないので、題・著者・要旨・PDF の写しを公開から外します。運営者が求めを読んだあと、求めに関わらない部分は戻します。
 この通知と応答の手続きは、インターネット上のサービスの提供者の責任に関する日本の法令の考え方に沿ったものです。素材に関わる人は、判断の前に求めを知り、答えることができます。ただし、重大な害のために素材をただちに公開から外す必要がある場合は除きます。
@@ -5126,7 +5145,7 @@ Source: https://sophaxis.vercel.app/disclaimer.ja.html
 
 # 免責事項（日本語訳）
 
-最終更新：2026-11-30。
+最終更新：2027-01-01。
 
 これは英語の [Disclaimer](https://sophaxis.vercel.app/disclaimer.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「日本国外の方へ」の節に定めています。
 
@@ -5152,7 +5171,7 @@ Sophaxis は証明・論証・データを確かめず、載っている作品�
 
 ## 提携していないこと
 
-Sophaxis は、独立した個人のプロジェクトです。
+Sophaxis は、運営者一人が運営する独立した活動です。
 載せている作品の預け先のどれとも、DataCite、Crossref、JaLC、OpenAlex、ORCID、GitHub、Vercel、Internet Archive のどれとも、提携しておらず、推薦も受けておらず、協力関係にもありません。
 エルゼビア、コーネル大学、JST（科学技術振興機構）とも、提携しておらず、推薦も受けておらず、協力関係にもありません。運営者は、[投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)で、この三つを信頼できる機関・出版社と定めていますが、それは運営者自身の定めです。
 それらの名は、それぞれのサービスを示すためだけに使っており、それぞれの持ち主に属します。その中には商標もあります。
@@ -5263,9 +5282,22 @@ Sophaxis を始めたのは、運営者が、哲学と数学の公開のプレ�
 これは運営者の理由であって、ほかのアーカイブへの評価ではありません。
 Sophaxis はそれらに代わるものではなく、ここに載る作品は、それぞれの預け先に置かれたままです。
 
+## Sophaxis はどういう活動か
+
+Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、非営利の組織です。
+法人格はありません。
+法の上では、運営者個人の活動です。
+趣味の範囲を超えて続ける活動です。
+個人事業のように収入を得るための事業ではなく、営利団体でもありません。
+料金も広告も寄付もなく、収入を得ません。
+Vercel は、無料の Hobby プランを「personal or non-commercial use」に限っています（Vercel の利用規約 第 4 条）。
+Sophaxis がこのプランに収まるのは、営利ではないからであって、趣味だからではありません。
+
+<!-- text: Vercel Terms 4 -->
+
 ## 運営者自身の使い方
 
-運営者は、個人の本棚の延長として、趣味で Sophaxis を置いています。哲学と数学の作品を手元に置き、読むための場所です。
+運営者は、哲学と数学の作品を手元に置いて読む場所としても、Sophaxis を使っています。
 この使い方によって、何を載せるか、どう載せるかは変わりません。
 
 - 作品を投稿できるのは、その作品の著者だけです。運営者は、読んだから、手元に置きたいからといって、他人の作品を載せません。そのような作品は、Sophaxis の外の、運営者自身の本棚に置きます。
@@ -6137,7 +6169,7 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 
 # 運営者と連絡先（日本語訳）
 
-最終更新：2026-12-29。
+最終更新：2027-01-01。
 
 これは英語の [Operator and contact](https://sophaxis.vercel.app/contact.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6150,12 +6182,12 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 ## 運営者
 
 Sophaxis は、日本にいる一人の個人、根本卓哉（Takuya Nemoto）が運営しています。
-個人の、営利を目的としないプロジェクトです。
+非営利の組織で、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。
 会社や大学や出版者が運営しているものではありません。
 運営者は、無報酬のボランティアとして運営しています。いまは唯一のモデレーターでもあります。
 Sophaxis は、無料のサービスの範囲だけで配信しています。
 運営者は、Sophaxis を書く道具である Claude Code の料金を、個人で払っています。
-運営者は、個人の本棚の延長として、趣味で Sophaxis を置いています。
+趣味の範囲を超えて続ける活動で、収入を得るための事業でも、営利団体でもありません。
 Sophaxis がなぜあるのか、それが記録にとって何を意味するのかは、[免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)にあります。
 
 - ORCID iD：[0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)

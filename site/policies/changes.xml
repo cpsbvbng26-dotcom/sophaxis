@@ -5,8 +5,17 @@
   <id>https://sophaxis.vercel.app/policies/changes.xml</id>
   <link rel="self" href="https://sophaxis.vercel.app/policies/changes.xml"/>
   <link href="https://sophaxis.vercel.app/policy.html"/>
-  <updated>2026-12-10T00:00:00Z</updated>
+  <updated>2027-01-01T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c52</id>
+    <title>Clearer wording after review; nothing narrowed</title>
+    <link href="https://sophaxis.vercel.app/policies/terms.html" title="Terms of Use"/>
+    <link href="https://sophaxis.vercel.app/policies/takedown.html" title="Takedown Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <updated>2027-01-01T00:00:00Z</updated>
+    <summary>The Terms of Use give Article 548-4 of Japan's Civil Code more closely: a change is made when it is in the general interest of authors and readers, or when it does not go against the purpose for which the terms were agreed and is reasonable in the light of the need for it, the appropriateness of its content, this section and the other circumstances. The Takedown Policy counts the 7 days after which material may be removed from the day the authors receive the question, as the Act on Information Distribution Platforms does, and takes a PDF copy or an abstract said to infringe copyright offline before the decision, as soon as the operator has read the request. The Privacy Policy lists the icons each page asks for, and says that the words of a search reach Vercel in the address of the search page and may be kept in its request logs. No right of an author or a reader is narrowed and no duty is added, so the changes take effect on the day they are published. Claude decided this on 2027-01-01, after independent reviews asked for when the owner set Sophaxis out as a non-profit activity beyond a hobby. Policies: Terms of Use, Takedown Policy, Privacy Policy.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c51</id>
     <title>Where the list of members is kept, how long, and two purposes</title>

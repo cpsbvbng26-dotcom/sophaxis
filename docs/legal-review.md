@@ -87,7 +87,7 @@ No one under 13 may submit, and a person under 18 submits only with the consent 
 
 ### The terms of the services used (GitHub, Vercel, ORCID)
 
-The site is served only within free services, which keeps it within Vercel's non-commercial Hobby plan, and only the public ORCID record is read.
+Sophaxis takes no fees, sells nothing, shows no advertising and asks for no donations, so its use is non-commercial within section 4 of Vercel's Terms of Service; only the public ORCID record is read.
 
 ## Laws not considered before 2026-11-12
 
@@ -95,6 +95,11 @@ The audit of 2026-11-12 (`docs/legal-audit-2026-11-12.md`) found the laws below 
 Their texts were fetched on 2026-11-12 through `sources.yml`, together with the Entry Manual of the Ministry of Internal Affairs and Communications (電気通信事業参入マニュアル［追補版］, revised 2023-01-30) and the Personal Information Protection Commission's General Guidelines (revised in June 2026) and its Q&A on them.
 What follows is Claude's analysis of those texts, made on 2026-11-12. It is not a lawyer's, and no lawyer has reviewed it.
 Whether the operator is registered as a sole proprietor (個人事業主) is not recorded anywhere, so each law below where it could matter is read for both cases.
+On 2027-01-01 (Japan time) the operator decided what kind of activity Sophaxis is: a non-profit organisation run by one person, with no legal personality, that calls itself an unincorporated association; it continues beyond a hobby, and it is not a business run for income and not a for-profit organisation. In law it remains the operator's own activity.
+The Disclaimer says so in its section on what kind of activity Sophaxis is.
+The decision describes the activity, not a filing, so the reading for both cases below stays.
+It does make it more likely that the operator is a business operator under the Consumer Contract Act and the Act on the Protection of Personal Information, because both read 事業 without profit; the Terms and the Privacy Policy already apply both Acts that way.
+Sophaxis has no income, so no question of tax on business income arises from it.
 
 ### Telecommunications business: registration and notification
 

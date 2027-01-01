@@ -147,7 +147,7 @@ console.log('\n4. The policy keeps its promises in writing');
     'The operator is liable, as Japanese law provides, for loss that the operator causes by intent or negligence.',
     'The operator is not liable for loss caused only by the content of a listed work, which its authors write, or only by GitHub, Vercel or a repository, unless the law makes the operator liable for it.',
     'For anyone else, the court that the law sets has jurisdiction.',
-    'Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted, the operator may remove it.',
+    'Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator, the operator may remove it.',
     'Until then, the operator lists a work by an author other than the operator only after every author has given this consent in the submission issue.',
     'If Sophaxis closes, the operator will keep the repository with every record public, so that the records stay readable.',
     'A request that cannot be made in public goes by email to the address on the operator\'s [ORCID record](https://orcid.org/0009-0000-1406-0547).',
@@ -185,7 +185,7 @@ console.log('\n4. The policy keeps its promises in writing');
     'On arXiv, choose CC BY 4.0, CC BY-SA 4.0 or CC0 1.0 when you submit; the arXiv non-exclusive licence is not accepted.',
     'Work on SSRN is accepted only if it carries one of the accepted licences.',
     'The Sophaxis site sets no cookies, runs no analytics and loads nothing from other servers.',
-    'It reads the list of records from Sophaxis and searches it in your browser, and it sends nothing anywhere.',
+    'It reads the list of records from Sophaxis and searches it in your browser. The words of a search reach Vercel only in the address of the search page, and Vercel may keep them in its request logs; nothing else is sent.',
     'No other page runs a script.',
     'Authors without one have no such page, because a name alone can belong to several people.',
     'Submissions by the operator are moderated under the same rules',
@@ -981,17 +981,31 @@ console.log('\n24. Disclaimer, the page for repositories, and GitHub');
     && read(path.join(ROOT, 'README.md')).includes('runs Sophaxis as an unpaid volunteer. It is served only within the free services of GitHub and Vercel; the operator pays personally for Claude Code, with which it is written.')
     && read(path.join(ROOT, 'README.md')).includes('無報酬のボランティアとして運営しています。配信は GitHub と Vercel の無料の範囲だけで行っています。サイトとコードを書く Claude Code の利用料は、運営者が個人で払っています。')
     && !read(path.join(ROOT, 'README.md')).includes('費用も広告もありません'));
-  ok('the operator\'s own use is stated: a hobby reading shelf that changes nothing in the listing, authors only, no business, no publishing, licence-bound copies, no rights taken, takedown, and no claim of no legal risk',
-    dis.includes('## The operator\'s own use') && dis.includes('The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf')
+  ok('the kind of activity is stated: an international NGO and a non-profit organisation, beyond a hobby, the operator\'s own activity in law, not a business run for income and not a for-profit organisation, no income, no legal personality, within Vercel\'s Hobby plan because non-commercial; the operator\'s own use changes nothing in the listing, authors only, no business, no publishing, licence-bound copies, no rights taken, takedown, and no claim of no legal risk',
+    dis.includes('## What kind of activity Sophaxis is') && dis.includes('Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.')
+    && dis.includes('In law, it is the operator\'s own activity.') && dis.includes('It is a continuing activity beyond a hobby.')
+    && dis.includes('It is not a business run for income, as a sole proprietorship would be, and it is not a for-profit organisation.')
+    && dis.includes('It has no fees, no advertising and no donations, and it earns no income.') && dis.includes('It has no legal personality.')
+    && dis.includes('Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).')
+    && dis.includes('Sophaxis fits that plan because it is non-commercial, not because it is a hobby.')
+    && dis.includes('## The operator\'s own use') && dis.includes('The operator also uses Sophaxis as a place to keep works in philosophy and mathematics at hand and to read them.')
+    && !/keeps? (Sophaxis|it) as a hobby|personal reading shelf|personal, non-commercial project/.test(dis + read(path.join(ROOT, 'contact.md')) + read(path.join(ROOT, 'README.md')))
+    && !/趣味で Sophaxis|趣味の読書棚|個人の本棚の延長|個人の、営利を目的としないプロジェクト/.test(read(path.join(ROOT, 'disclaimer.ja.md')) + read(path.join(ROOT, 'contact.ja.md')) + read(path.join(ROOT, 'README.md')))
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、非営利の組織です。')
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('法の上では、運営者個人の活動です。') && read(path.join(ROOT, 'disclaimer.ja.md')).includes('個人事業のように収入を得るための事業ではなく、営利団体でもありません。')
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('Sophaxis がこのプランに収まるのは、営利ではないからであって、趣味だからではありません。')
     && dis.includes('This use does not change what is listed or how.')
     && dis.includes('Only an author of a work can submit it. The operator does not list a work by someone else because the operator has read it or wants to keep it')
     && dis.includes('Sophaxis is not run for profit. It charges no one, sells nothing, shows no advertising and earns nothing.')
     && dis.includes('Sophaxis does not publish works.') && dis.includes('Sophaxis takes no copyright and no exclusive licence in any work.')
     && dis.includes('(./policies/takedown.md)') && dis.includes('They are not legal advice, and they do not claim that no legal question can arise.')
     && !/(no|free of|without) legal risk|legally safe|risk-free/i.test(dis)
-    && read(path.join(ROOT, 'contact.md')).includes('The operator keeps it as a hobby, as an extension of a personal reading shelf')
-    && read(path.join(ROOT, 'README.md')).includes('The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf.')
-    && read(path.join(ROOT, 'README.md')).includes('運営者は、趣味の読書棚の延長として Sophaxis を使っています。')
+    && read(path.join(ROOT, 'contact.md')).includes('It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.')
+    && read(path.join(ROOT, 'contact.md')).includes('It is a continuing activity beyond a hobby, not a business run for income and not a for-profit organisation')
+    && read(path.join(ROOT, 'contact.ja.md')).includes('非営利の組織で、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。')
+    && read(path.join(ROOT, 'contact.ja.md')).includes('趣味の範囲を超えて続ける活動で、収入を得るための事業でも、営利団体でもありません。')
+    && read(path.join(ROOT, 'README.md')).includes('Sophaxis is a continuing non-profit activity beyond a hobby; it is not a business run for income and not a for-profit organisation.')
+    && read(path.join(ROOT, 'README.md')).includes('Sophaxis は、趣味の範囲を超えて続ける非営利の活動で、収入を得るための事業でも、営利団体でもありません。')
     && read(path.join(ROOT, 'policies', 'privacy.md')).includes('runs no analytics'));
   ok('the page for repositories lists every repository of site.json with its DOI prefix', Object.entries(site.repositories).every(([p, n]) => rep.includes('<li>' + n.replace(/&/g, '&amp;') + ': DOIs beginning <code>' + p + '</code></li>')));
   const ua = 'Sophaxis (' + site.repo + ')';
@@ -7427,12 +7441,12 @@ console.log('\n132. Keeping the form and tightening (2026-11-14): advice for the
       'そうした条項は、書かれたとおりにだけ適用され、法令が許す範囲まで及ぶものとは読みません。', '外したままにするのは、検討に要る範囲だけです。', 'PDF の写しは、著者が預けたファイルを手を加えずに置いたもので、現状のまま提供します。'],
     'disclaimer.md': ['It is not responsible for their content, their availability or their terms, unless the law makes the operator responsible for them.', 'that limit never applies to intent or gross negligence', 'It is provided as it is, and the work itself is the deposit in its repository.'],
     'disclaimer.ja.md': ['それらの内容、利用できるかどうか、その規約について、法令が運営者に責任を負わせる場合を除き、責任を負いません。', 'この限りは、故意と重大な過失には決して適用されず', '写しは現状のまま提供し'],
-    'policies/takedown.md': ['showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted',
+    'policies/takedown.md': ['showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator',
       'A measure taken on a request goes no further than is needed to stop the material concerned from being sent.', 'any of them that the request does not concern is put back.',
       'so for the copy Sophaxis is the sender, and Article 3(1) of Japan\'s Act on providers of specified telecommunications services withholds its limitation',
       'the operator hides or edits it without delay, as far as is needed to stop it from being sent.', 'and takes it if no objection reaches the operator within 7 days from the day they receive the question.',
       'Sophaxis has not, because it registers with no office, so it does not rely on that limitation.'],
-    'policies/takedown.ja.md': ['関わる素材、侵害されたとする権利、その理由を示します。尋ねた日から 7 日以内に反対が運営者に届かなければ', '関わる素材が送られるのを止めるのに要る範囲を超えません。', '求めに関わらない部分は戻します。',
+    'policies/takedown.ja.md': ['関わる素材、侵害されたとする権利、その理由を示します。著者がその尋ねを受けた日から 7 日を経過しても、外すことへの反対が運営者に届かなければ', '関わる素材が送られるのを止めるのに要る範囲を超えません。', '求めに関わらない部分は戻します。',
       'そのため写しについては Sophaxis が発信者であり、情報流通プラットフォーム対処法第 3 条第 1 項は、発信者である提供者にはその制限を掛けません。', '遅滞なくその文を隠すか書き換えます。', 'その人が尋ねを受けた日から 7 日以内に反対が運営者に届かなければ、措置を講じます。',
       'Sophaxis は、どの役所にも登録しないため、届けていません。'],
     'policies/copyright.md': ['which Article 63 of that Act lets a person use only within the manner and conditions of the permission, and relies on no exception of that Act.', 'the licence is not that permission'],
@@ -7554,7 +7568,7 @@ console.log('\n132. Keeping the form and tightening (2026-11-14): advice for the
     ['the Japanese links clause without its limit', page('disclaimer.ja.md', 'それらの内容、利用できるかどうか、その規約について、法令が運営者に責任を負わせる場合を除き、責任を負いません。', 'それらの内容、利用できるかどうか、その規約について、責任を負いません。')],
     ['the compensation beyond the Civil Code', page('policies/terms.md', 'Nothing is owed where the untrue confirmation is due to a cause for which the submitter is not responsible, and nothing beyond those Articles is asked.', 'The submitter also pays the operator\'s costs in full.')],
     ['the severability reaching as far as the law allows', page('policies/terms.md', 'such a clause applies only as it is written, and is not read as reaching as far as the law allows.', 'such a clause applies as far as the law allows.')],
-    ['the 7 days without what is shown', page('policies/takedown.md', 'showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted', 'if they do not object within 7 days')],
+    ['the 7 days without what is shown', page('policies/takedown.md', 'showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator', 'if they do not object within 7 days')],
     ['the copies not said to be sent by Sophaxis (Japanese)', page('policies/takedown.ja.md', 'そのため写しについては Sophaxis が発信者であり、', '')],
     ['the fee back in the Takedown Policy', page('policies/takedown.md', 'Sophaxis has not, because it registers with no office, so it does not rely on that limitation.', 'Sophaxis has not designated an agent, which charges a fee.')],
     ['the copies on an exception of the Copyright Act', page('policies/copyright.md', 'and relies on no exception of that Act.', 'and on the exceptions of that Act.')],
@@ -10894,7 +10908,7 @@ console.log('\n151. What stays at Zenodo after a removal (2026-11-26): the Sopha
     ['the built page without the item', w151('site/policies/takedown.html', 'The Zenodo record of a removed work can stay', 'The record of a removed work can stay')],
     ['the feed entry under another policy', w151('data/policy-changes.json', '"policies": ["takedown"],\n    "title": "The Zenodo community', '"policies": ["privacy"],\n    "title": "The Zenodo community')],
     ['a task left to the owner', w151('README.md', 'which Claude cannot reach.\n', 'which Claude cannot reach. The operator should remove it.\n')],
-    ['the policy dated earlier', w151('policies/takedown.md', 'Last updated: 2026-11-30.', 'Last updated: 2026-11-25.')],
+    ['the policy dated earlier', w151('policies/takedown.md', /Last updated: \d{4}-\d{2}-\d{2}\./, 'Last updated: 2026-11-25.')],
     ['the changelog without the check', w151('CHANGELOG.md', 'A new check (151)', 'A check')],
   ];
   const missed151 = B151.filter(([, b]) => problems151(b).length === 0).map(([k]) => k);

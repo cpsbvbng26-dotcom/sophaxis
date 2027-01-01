@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2026-12-03.
+Last updated: 2027-01-01.
 
 Japanese: [利用規約（日本語訳）](./terms.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -130,7 +130,7 @@ The announcement comes at least 14 days ahead, unless the law or an urgent probl
 Even then, the change is announced before it takes effect.
 Each change to a policy is also entered, on the day it is published or announced, in the [feed of policy changes](https://sophaxis.vercel.app/policies/changes.xml), which carries nothing else.
 Other changes, such as clearer wording or new examples, take effect on the date the page shows, which is never before the day they are published.
-A change is made only as Article 548-4 of Japan's Civil Code allows: when it is in the general interest of authors and readers, or when it is reasonable in the light of the purpose of these terms, the need for it and its content.
+A change is made only as Article 548-4 of Japan's Civil Code allows: when it is in the general interest of authors and readers, or when it does not go against the purpose for which these terms were agreed and is reasonable in the light of the need for it, the appropriateness of its content, this section and the other circumstances of the change.
 Silence, or continuing to use Sophaxis, is not taken as agreement to a change.
 A person who does not accept a change can stop using Sophaxis, and an author can withdraw their works under the [Withdrawal Policy](./withdrawal.md).
 

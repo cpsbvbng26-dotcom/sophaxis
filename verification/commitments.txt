@@ -62,7 +62,7 @@ It is shown under the work's own licence, with its authors and a link to the wor
 On arXiv, choose CC BY 4.0, CC BY-SA 4.0 or CC0 1.0 when you submit; the arXiv non-exclusive licence is not accepted.
 Work on SSRN is accepted only if it carries one of the accepted licences.
 The Sophaxis site sets no cookies, runs no analytics and loads nothing from other servers.
-It reads the list of records from Sophaxis and searches it in your browser, and it sends nothing anywhere.
+It reads the list of records from Sophaxis and searches it in your browser. The words of a search reach Vercel only in the address of the search page, and Vercel may keep them in its request logs; nothing else is sent.
 No other page runs a script.
 Authors without one have no such page, because a name alone can belong to several people.
 Submissions by the operator are moderated under the same rules
@@ -98,7 +98,7 @@ Whatever form Sophaxis takes, it charges nothing, to authors or to readers.
 The operator does not use the curator's access in the Zenodo community to change the metadata or the files of any record; changes stay with the record's authors.
 Unless the operator cannot act, a closure is announced on the top page at least 30 days ahead, and new submissions stop first.
 The record page shows the level the authors chose, above their statement.
-Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted, the operator may remove it.
+Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator, the operator may remove it.
 Until then, the operator lists a work by an author other than the operator only after every author has given this consent in the submission issue.
 For anyone else, the court that the law sets has jurisdiction.
 Silence, or continuing to use Sophaxis, is not taken as agreement to a change.
