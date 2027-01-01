@@ -631,11 +631,11 @@
           ]
         },
         {
-          "duty": "consent of a parent or guardian under 18",
+          "duty": "consent of a legal representative (a parent or guardian) under 18",
           "by": [
             {
               "file": "policies/terms.md",
-              "text": "A person under 18 may submit only with the consent of a parent or guardian."
+              "text": "A person under 18 may submit only with the consent of a legal representative (a parent or guardian)."
             }
           ]
         }

@@ -1,5 +1,17 @@
 [
   {
+    "date": "2027-01-02",
+    "policies": [
+      "terms",
+      "submission",
+      "privacy",
+      "takedown"
+    ],
+    "title": "Liability, legal representatives and the Internet Archive; nothing narrowed",
+    "text": "The Terms of Use say that the section on the authors' responsibility does not exclude or limit the operator's own liability, or any liability that the law does not allow to be excluded or limited, and that the operator's liability arises for non-performance under Article 415 of Japan's Civil Code and in tort under Article 709. The Terms of Use and the Submission Policy ask a submitter under 18 for the consent of a legal representative (a parent or guardian), as Article 5 of the Civil Code does, and the Privacy Policy names a legal representative among the agents who may make a request. The Privacy Policy says that while any listed record is without the consent to the Internet Archive, the top page and the lists, which name every listed work and its authors, are not saved either. The Takedown Policy gives the English title of the Act on Information Distribution Platforms from the Ministry of Justice's outline of its 2024 amendment. No right of an author or a reader is narrowed and no duty is added, so the changes take effect on the day they are published. Claude decided this on 2027-01-02, when the owner asked for the legal safeguards to be strengthened.",
+    "ja": "利用規約は、著者の責任の節が、運営者自身の責任も、法令が除くことを許さない責任も、除いたり制限したりしないことを書き、運営者の責任が、不履行については民法 第 415 条、不法行為については第 709 条によることを書きます。利用規約と投稿の規程は、18 歳未満の投稿者に、民法 第 5 条のとおり法定代理人（親権者または未成年後見人）の同意を求めます。個人情報の取り扱いは、求めを出せる代理人に法定代理人を挙げます。また、Internet Archive への保存に同意していない記録が一つでも載っているあいだは、載っているすべての作品と著者の名を並べるトップの頁と一覧も保存しないことを書きます。削除の規程は、情報流通プラットフォーム対処法の英語の題名を、法務省の令和 6 年の改正の概要から示します。著者と読者の権利を狭めず、務めも足さないので、公開した日から効力を持ちます。運営者が法的な守りの強化を求めたときに、2027-01-02 に Claude が決めました。"
+  },
+  {
     "date": "2027-01-01",
     "policies": ["terms", "takedown", "privacy"],
     "title": "Clearer wording after review; nothing narrowed",

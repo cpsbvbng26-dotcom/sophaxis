@@ -123,15 +123,26 @@ function describe(e) {
  * did not consent to the saves (archive: false). */
 function unsaved(list) { return new Set(list.filter((p) => p.status === 'removed' || p.archive === false).map((p) => p.id)); }
 
-/* Pure: drop every address of an unsaved record. saveToArchive applies it to whatever it is given. */
+/* The top page and the lists name every listed work, with its authors. They are saved only while no listed record has
+ * withheld the consent to the saves (2027-01-02): a save of them would otherwise carry the names of authors who did not
+ * consent. While one has, only the record pages and PDF copies of the records that consent are saved. */
+function homeSavable(list) { return !list.some((p) => p.status !== 'removed' && p.archive === false); }
+
+/* Pure: drop every address of an unsaved record and, while homeSavable is false, every address that is not the page or
+ * a PDF copy of a record. saveToArchive applies it to whatever it is given. */
 function savable(urls, list) {
   const no = unsaved(list);
-  return urls.filter((u) => { const m = /\/(?:abs|pdf)\/(\d{4}\.\d{4})/.exec(u); return !(m && no.has(m[1])); });
+  const home = homeSavable(list);
+  return urls.filter((u) => {
+    const m = /\/(?:abs|pdf)\/(\d{4}\.\d{4})/.exec(u);
+    if (!m) return home;
+    return !no.has(m[1]);
+  });
 }
 
 function archiveUrls(list) {
   const shown = list.filter((p) => p.status !== 'removed' && p.archive !== false);
-  return [SITE.baseUrl]
+  return (homeSavable(list) ? [SITE.baseUrl] : [])
     .concat(shown.map((p) => SITE.baseUrl + 'abs/' + p.id + '.html'))
     .concat(shown.flatMap((p) => (p.pdfs || []).map((x) => SITE.baseUrl + 'pdf/' + x.file)));
 }
@@ -362,6 +373,6 @@ async function main() {
   if (notChecked.length || unsavedUrls.length) throw new Error(notChecked.length + ' not checked and ' + unsavedUrls.length + ' not saved; the weekly issue says which');
 }
 
-module.exports = { copyReadings, copyProblems, copyTable, saveToArchive, savable, unsaved, compare, followed, newVersions, candidateNote, publishedProblems, archiveUrls, report, describe, fromOpenAlex, indexTable, SAVE_GAP_MS, RETRY_WAITS_MS, LOOKUP_GAP_MS, LOOKUP_RETRY_WAITS_MS, OPENALEX_GAP_MS, MARK };
+module.exports = { copyReadings, copyProblems, copyTable, saveToArchive, savable, homeSavable, unsaved, compare, followed, newVersions, candidateNote, publishedProblems, archiveUrls, report, describe, fromOpenAlex, indexTable, SAVE_GAP_MS, RETRY_WAITS_MS, LOOKUP_GAP_MS, LOOKUP_RETRY_WAITS_MS, OPENALEX_GAP_MS, MARK };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });

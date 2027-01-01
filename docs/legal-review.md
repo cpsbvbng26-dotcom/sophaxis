@@ -83,11 +83,15 @@ Since 2026-11-18, the Disclaimer, under "Names and trademarks", lists the names 
 
 ### Minors (Civil Code, Article 5)
 
-No one under 13 may submit, and a person under 18 submits only with the consent of a parent or guardian.
+No one under 13 may submit, and a person under 18 submits only with the consent of a legal representative (a parent or guardian), as Article 5 of the Civil Code requires.
 
 ### The terms of the services used (GitHub, Vercel, ORCID)
 
 Sophaxis takes no fees, sells nothing, shows no advertising and asks for no donations, so its use is non-commercial within section 4 of Vercel's Terms of Service; only the public ORCID record is read.
+
+On 2027-01-02 Claude read GitHub's Terms for Additional Products and Features on docs.github.com, at <https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features>, through a search service. The page gives the version effective from August 27, 2026. Its section on Actions now says: "You may use GitHub-hosted runners in public repositories, but excessive usage may result in the restriction of access to GitHub-hosted runners from your account."
+The public policy repository, `github/site-policy`, still held the version of April 27, 2026 on that day, the one recorded in `verification/statutes.json`. The weekly watch read only that repository, so it could not see the change. From 2027-01-02 it also reads the effective date on docs.github.com.
+The operator's account runs 67 workflows on a schedule across its public repositories, about 128 runs a week, counted on 2027-01-02 from the cron lines of every workflow. Each builds, checks, watches or publishes the repository it belongs to, which the same section allows. The terms give no number for excessive usage. If GitHub restricts the runners, the first runs to reduce are the daily cross-repository checks, which repeat what each repository checks for itself.
 
 ## Laws not considered before 2026-11-12
 
@@ -124,7 +128,7 @@ If the operator is a sole proprietor, and if not, the conclusion is the same. Wh
 
 ### Providers' liability: Sophaxis as the sender
 
-The Act on providers of specified telecommunications services was amended in 2024. Its title on e-Gov, fetched on 2026-11-12, is 特定電気通信による情報の流通によって発生する権利侵害等への対処に関する法律, commonly called 情報流通プラットフォーム対処法. This review keeps the English name it used before.
+The Act on providers of specified telecommunications services was amended in 2024. Its title on e-Gov, fetched on 2026-11-12, is 特定電気通信による情報の流通によって発生する権利侵害等への対処に関する法律, commonly called 情報流通プラットフォーム対処法. The outline of the 2024 amendment on the Ministry of Justice's Japanese Law Translation site (<https://www.japaneselawtranslation.go.jp/outline/120/905R620.pdf>, read on 2027-01-02) gives that title in English as "Act on Measures Against Rights Infringement, etc. Arising from Distribution of Information by Specified Telecommunications" (Information Distribution Platform Act). The Ministry's full translation of the Act on the same site (law 4443, read on 2027-01-02) still carries the title before the amendment and the text as last amended in 2021. This review keeps the short English name it used before for the same Act.
 By Article 2(1)(iv) of Japan's Act on providers of specified telecommunications services, a provider is anyone who provides a specified telecommunications service; neither a business nor profit is required. By Article 2(1)(v) of Japan's Act on providers of specified telecommunications services, a sender is one who records information on the recording medium of a provider's facilities.
 The operator writes every record page and places every PDF copy on Vercel, so for the record pages and the copies the operator is the sender.
 Article 3(1) of Japan's Act on providers of specified telecommunications services limits a provider's liability, but ends 「ただし、当該関係役務提供者が当該権利を侵害した情報の発信者である場合は、この限りでない。」
@@ -393,7 +397,7 @@ The other places that the survey covered had no data protection law in its data;
 | 3 | A listed work exposes personal data or harms a person's reputation | 1 | 3 | 3 | The record page goes offline at once on a report of exposed personal data |
 | 4 | A co-author did not agree to the listing | 1 | 2 | 2 | From 2026-11-21 every co-author confirms their own agreement; until then a record is removed if an author shows they did not agree |
 | 5 | Someone passes the identity check for a work that is not theirs | 1 | 2 | 2 | The record is removed under the Takedown Policy |
-| 6 | A person under 18 submits without the consent of a parent or guardian | 1 | 2 | 2 | The listing is removed where the law gives that right |
+| 6 | A person under 18 submits without the consent of a legal representative (a parent or guardian) | 1 | 2 | 2 | The listing is removed where the law gives that right |
 | 7 | A person or an authority in the European Union or the United Kingdom asks for a representative under the GDPR or the Digital Services Act | 1 | 2 | 2 | The decision is reviewed, as the Privacy Policy sets out |
 | 8 | An author who lives or stays in a place where Sophaxis is not offered is listed despite the box | 1 | 2 | 2 | The record is removed under the Takedown Policy, and the decision on a representative is reviewed |
 | 9 | An author of a listed work moves to, or stays in, a place where Sophaxis is not offered after the listing, and the record keeps being published and checked each week, so that the ground "does not list work by an author who lives there" no longer holds for that record | 1 | 2 | 2 | From 2026-12-10, the author reports it in the submission issue, and the record is removed under the Takedown Policy, leaving only its Sophaxis id, once the operator learns of it; before that day the record stays listed unless the author asks for its withdrawal or removal, as the Submission Policy sets out (the owner decided this on 2026-11-19) |

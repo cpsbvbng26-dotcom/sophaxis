@@ -1,6 +1,6 @@
 # Submission Policy
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-02.
 
 Japanese: [投稿の規程（日本語訳）](./submission.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -29,7 +29,7 @@ The first check confirms that the person who controls the ORCID record opened th
 Authors without an ORCID iD cannot submit.
 From 2026-11-21, a person under 13 cannot submit.
 From 2026-12-01, a work is not accepted if any of its authors is under 16.
-A submitter under 18 needs the consent of a parent or guardian.
+A submitter under 18 needs the consent of a legal representative (a parent or guardian).
 From 2026-11-22, Sophaxis does not list work by an author under 18 who lives or stays in India.
 From 2027-05-13, Rule 10 of India's Digital Personal Data Protection Rules, 2025 lets the data of a person under 18 be processed only with the verifiable consent of a parent, and Sophaxis does not verify that consent.
 From 2026-11-22, Sophaxis does not list work by an author who lives in any of the 43 places in the table below, or who stays in one between the submission and the listing, and the submitter confirms this in the form.
@@ -269,7 +269,7 @@ The automatic check in the issue refuses a submission unless every box of a grou
 - I agree to the [Licence Policy](./licences.md).
 - I agree to the [Withdrawal Policy](./withdrawal.md).
 - I confirm that I am 13 or older, as from 2026-11-21 a person under 13 cannot submit, and, from 2026-12-01, that every author of this work is 16 or older ([Terms of Use](./terms.md#general)).
-- I confirm that, if I am under 18, I submit only with the consent of a parent or guardian.
+- I confirm that, if I am under 18, I submit only with the consent of a legal representative (a parent or guardian).
 
 ### Where the authors live
 

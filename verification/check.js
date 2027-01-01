@@ -1374,8 +1374,8 @@ console.log('\n35. General terms: notice of changes, precedence, severability, w
     g.includes('Where a policy deals with a subject in more detail, it applies to that subject; otherwise, where they differ, these terms apply.')
     && g.includes('The FAQ, the step-by-step page and the Disclaimer explain these terms and do not change them.')
     && g.includes('If a part of these terms is held invalid or unenforceable, the rest stays in force') && g.includes('that does not waive it.')
-    && g.includes('A person under 18 may submit only with the consent of a parent or guardian.')
-    && read(path.join(ROOT, 'policies', 'submission.md')).includes('A submitter under 18 needs the consent of a parent or guardian.'));
+    && g.includes('A person under 18 may submit only with the consent of a legal representative (a parent or guardian).')
+    && read(path.join(ROOT, 'policies', 'submission.md')).includes('A submitter under 18 needs the consent of a legal representative (a parent or guardian).'));
   ok('the pause notice uses the words of the Terms: the operator cannot work on Sophaxis', pausedNotice(true).includes('The operator cannot work on Sophaxis for now.') && terms.includes('cannot work on Sophaxis at all'));
 }
 
@@ -2762,7 +2762,7 @@ console.log('\n59. Consent to publication and to services outside Japan, agreeme
     && /agree to the \[Terms of Use\]\([^)]+\), in their version on the day of submission/.test(opts.join('\n')) && ['privacy', 'submission', 'moderation', 'takedown', 'copyright', 'licences', 'withdrawal'].every(policyOf)
     && opts.some((o) => o.includes('#disputes) in the Terms of Use') && o.includes('court')) && opts.some((o) => o.includes('#no-warranty)'))
     && read(path.join(ROOT, 'policies', 'terms.md')).includes('- From 2026-11-21, a person under 13 cannot submit.') && opts.some((o) => o.startsWith('I confirm that I am 13 or older, as from 2026-11-21 a person under 13 cannot submit'))
-    && read(path.join(ROOT, 'policies', 'terms.md')).includes('- A person under 18 may submit only with the consent of a parent or guardian.') && opts.includes('I confirm that, if I am under 18, I submit only with the consent of a parent or guardian.'));
+    && read(path.join(ROOT, 'policies', 'terms.md')).includes('- A person under 18 may submit only with the consent of a legal representative (a parent or guardian).') && opts.includes('I confirm that, if I am under 18, I submit only with the consent of a legal representative (a parent or guardian).'));
   ok('the day is the day of the notice of the change', site.consentFrom === site.termsNotice.from);
   const ix = I.parseIssue(read(path.join(__dirname, 'fixtures', 'intake', 'issue.md')));
   const dc = I.fromDataCite(JSON.parse(read(path.join(__dirname, 'fixtures', 'intake', 'datacite.json'))));
@@ -2953,8 +2953,24 @@ console.log('\n65. The separate consent to the Internet Archive, the residence o
     && arc.includes('withdraw it at any time') && !('archive' in I.BOXES) && Object.values(I.BOXES).every((g) => g.every((b) => !/Internet Archive/.test(b[0]))));
   const listed = JSON.parse(read(path.join(__dirname, 'fixtures', 'papers', '2026.0001.json')));
   const off = Object.assign({}, listed, { archive: false });
+  /* 2027-01-02: while a listed record withholds the consent, the top page and the lists, which name its authors, are not
+   * saved either; only the pages and copies of consenting records are. Broken four ways below. */
+  const other = Object.assign({}, listed, { id: '2026.0099' });
+  const homeOk = (Wm) => Wm.savable([site.baseUrl + 'abs/' + listed.id + '.html', site.baseUrl + 'pdf/' + listed.id + 'v2.pdf', site.baseUrl + 'index.html', site.baseUrl + 'list/mathematics.html'], [off]).length === 0
+    && Wm.savable([site.baseUrl + 'index.html', site.baseUrl + 'abs/' + other.id + '.html'], [off, other]).join() === site.baseUrl + 'abs/' + other.id + '.html'
+    && Wm.savable([site.baseUrl + 'index.html', site.baseUrl + 'list/mathematics.html'], [listed]).length === 2
+    && !Wm.archiveUrls([off, other]).includes(site.baseUrl) && Wm.archiveUrls([listed]).includes(site.baseUrl);
+  const wsrc = read(path.join(ROOT, 'tools', 'watch.js'));
+  const wBroken = [
+    wsrc.replace("if (!m) return home;", "if (!m) return true;"),
+    wsrc.replace("return (homeSavable(list) ? [SITE.baseUrl] : [])", "return [SITE.baseUrl]"),
+    wsrc.replace("p.status !== 'removed' && p.archive === false); }", "false); }"),
+    wsrc.replace("    return !no.has(m[1]);\n", "    return true;\n"),
+  ].map((src) => { const mod = { exports: {} }; new Function('module', 'exports', 'require', '__dirname', src.replace(/^#!.*\n/, ''))(mod, mod.exports, (m) => require(m.startsWith('.') ? path.join(ROOT, 'tools', m) : m), path.join(ROOT, 'tools')); return homeOk(mod.exports); });
+  ok('while a listed record withholds the consent, the top page and the lists are not saved, only the consenting records; broken four ways, each fails',
+    homeOk(W) && wBroken.every((b) => b === false), wBroken.map(String).join(','));
   ok('a record without that consent is not saved, and robots.txt asks the Internet Archive not to collect it',
-    W.savable([site.baseUrl + 'abs/' + listed.id + '.html', site.baseUrl + 'pdf/' + listed.id + 'v2.pdf', site.baseUrl + 'index.html'], [off]).join() === site.baseUrl + 'index.html'
+    W.savable([site.baseUrl + 'abs/' + listed.id + '.html', site.baseUrl + 'pdf/' + listed.id + 'v2.pdf'], [off]).length === 0
     && W.savable([site.baseUrl + 'abs/' + listed.id + '.html'], [listed]).length === 1
     && B.robots([off]).includes('Disallow: /abs/' + listed.id + '\n') && !B.robots([listed]).includes('Disallow: /abs/' + listed.id + '\n')
     && B.validate(Object.assign({}, listed, { archive: true }), listed.id + '.json').some((e) => e.includes('archive')) && B.validate(off, listed.id + '.json').length === 0);
@@ -10972,8 +10988,8 @@ console.log('\n152. The law made firm on 2026-11-30: the section on information 
     const on152 = (t) => ((/^(?:Last updated: |最終更新：)(\d{4}-\d{2}-\d{2})/m.exec(String(t || '')) || [])[1] || '') >= DAY;
     for (const f of ['policies/takedown.md', 'policies/terms.md', 'disclaimer.md', 'policies/takedown.ja.md', 'policies/terms.ja.md', 'disclaimer.ja.md']) if (!on152(x[f])) bad.push(f + ': not dated ' + DAY + ' or later');
     /* The Terms: Article 3(1) of the Consumer Contract Act, and its quotation. */
-    if (!String(x['policies/terms.md']).includes(TERMS_EN) || !String(x['policies/terms.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.md: Article 3(1)');
-    if (!String(x['policies/terms.ja.md']).includes(TERMS_JA) || !String(x['policies/terms.ja.md']).includes('<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.ja.md: Article 3(1)');
+    if (!String(x['policies/terms.md']).includes(TERMS_EN) || !String(x['policies/terms.md']).includes('<!-- text: Civil Code 415; Civil Code 416; Civil Code 709; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.md: Article 3(1)');
+    if (!String(x['policies/terms.ja.md']).includes(TERMS_JA) || !String(x['policies/terms.ja.md']).includes('<!-- text: Civil Code 415; Civil Code 416; Civil Code 709; Consumer Contract Act 8; Consumer Contract Act 3 -->')) bad.push('policies/terms.ja.md: Article 3(1)');
     if (!String(x['site/policies/terms.html']).includes(esc152(TERMS_EN)) || !String(x['site/policies/terms.ja.html']).includes(TERMS_JA)) bad.push('the built Terms: Article 3(1)');
     /* The feed and the top pages: the narrowing announced at least 14 days ahead, in both languages. */
     let feed = [];

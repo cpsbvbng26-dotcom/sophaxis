@@ -1,6 +1,6 @@
 # Terms of Use
 
-Last updated: 2027-01-01.
+Last updated: 2027-01-02.
 
 Japanese: [利用規約（日本語訳）](./terms.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -38,6 +38,7 @@ This covers:
 - the truth of everything the submitter confirms in the [Submission Policy](./submission.md).
 
 Moderation does not move any of this to the operator.
+This section does not exclude or limit the operator's own liability, which is set out under No warranty below, or any liability that the law does not allow to be excluded or limited.
 A listing says only that a submission passed the checks in the [Moderation Policy](./moderation.md).
 If a third party makes a claim against Sophaxis or its operator because something the submitter confirmed at submission is untrue, the authors are responsible for it, as the law provides.
 From 2026-12-01, for a submission made on or after that day, the submitter undertakes to the operator that each confirmation in the form is true when it is made.
@@ -105,6 +106,7 @@ It does not guarantee the quality, correctness or completeness of listed work.
 It does not guarantee that the site will always be reachable.
 Nothing on Sophaxis states that a listed work is correct, original or of any quality, and the operator makes no such statement on which anyone could rely; a listing says only that the submission passed the checks of the [Moderation Policy](./moderation.md).
 The operator is liable, as Japanese law provides, for loss that the operator causes by intent or negligence.
+That liability arises for non-performance of these terms under Article 415 of Japan's Civil Code, and in tort under Article 709 of the Civil Code.
 From 2026-12-01, one limit applies to a person who agrees to these terms in a form on or after that day.
 For loss that the operator, or anyone acting for the operator, causes in performing these terms by negligence that is not gross negligence, whether the claim is for non-performance or in tort, the operator is liable only for the loss that would ordinarily arise (Article 416(1) of Japan's Civil Code), and not for loss arising from special circumstances (Article 416(2) of the Civil Code).
 This limit applies only to negligence that is not gross negligence. It does not apply to intent or gross negligence, which stay as the sentence above says, and it does not apply to anyone who has not agreed to these terms in a form, such as a reader.
@@ -115,7 +117,7 @@ The way to have material on Sophaxis removed is the Takedown Policy; it takes aw
 Sophaxis applies Japan's Consumer Contract Act to readers and authors as if its operator were a business operator under it.
 Article 3(1) of the Consumer Contract Act asks a business operator to endeavour to make the terms clear and plain, to give the information needed to ask to be shown standard terms unless they can easily be read, and to give, on request, the information needed to exercise a right to cancel. These terms can be read at any time on this page, in English and in Japanese. On request, by a comment in a submission issue or by email, the operator gives the information needed to end an agreement under these terms, to withdraw a work or to withdraw a consent; the [Withdrawal Policy](./withdrawal.md) and the [Takedown Policy](./takedown.md) give it in advance.
 
-<!-- text: Civil Code 416; Consumer Contract Act 8; Consumer Contract Act 3 -->
+<!-- text: Civil Code 415; Civil Code 416; Civil Code 709; Consumer Contract Act 8; Consumer Contract Act 3 -->
 
 ## Changes and closure
 
@@ -221,7 +223,7 @@ What they say that matters to people who use Sophaxis:
 - If the operator does not enforce a part of these terms at one time, that does not waive it.
 - From 2026-11-21, a person under 13 cannot submit.
 - From 2026-12-01, a work is not accepted if any of its authors is under 16.
-- A person under 18 may submit only with the consent of a parent or guardian.
+- A person under 18 may submit only with the consent of a legal representative (a parent or guardian).
 - Where the law gives a person who submitted as a minor a right to have the listing removed, the [Takedown Policy](./takedown.md) applies.
 - A notice to the operator is given by email to the address on the ORCID record, or in an issue. A notice to an author is given in their submission issue.
 

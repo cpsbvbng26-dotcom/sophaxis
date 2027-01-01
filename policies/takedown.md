@@ -1,6 +1,6 @@
 # Takedown Policy
 
-Last updated: 2027-01-01.
+Last updated: 2027-01-02.
 
 Japanese: [削除の規程（日本語訳）](./takedown.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -60,7 +60,7 @@ A measure taken on a request goes no further than is needed to stop the material
 The automatic step cannot tell which part of the record a report concerns, so it takes the title, the authors, the abstract and the PDF copy offline; once the operator has read the request, any of them that the request does not concern is put back.
 This notice-and-response procedure follows the approach of Japanese law on the liability of providers of online services: the person whose material is concerned hears of the request and can answer before a decision, except where serious harm requires the material to be taken offline at once.
 The operator writes every record page and places every PDF copy on the site; authors submit in GitHub issues, on GitHub's service, and nothing they write reaches the site until the operator merges it.
-The operator therefore considers that, for the record pages and the copies, Sophaxis is itself the sender, as Japan's Act on providers of specified telecommunications services defines the sender; since the amendment of 2024 the title of that Act is 特定電気通信による情報の流通によって発生する権利侵害等への対処に関する法律.
+The operator therefore considers that, for the record pages and the copies, Sophaxis is itself the sender, as Japan's Act on providers of specified telecommunications services defines the sender; since the amendment of 2024 the title of that Act is 特定電気通信による情報の流通によって発生する権利侵害等への対処に関する法律, which the Ministry of Justice's outline of the amendment gives in English as the Act on Measures Against Rights Infringement, etc. Arising from Distribution of Information by Specified Telecommunications (the Information Distribution Platform Act).
 Sophaxis does not rely on the limitation of the liability of providers in that Act, which does not apply to a provider that is the sender, and the operator is liable for the record pages and the copies as Japanese law provides, including Article 709 of the Civil Code.
 This holds for the PDF copies too. The operator records each copy on the services that serve the site, so for the copy Sophaxis is the sender, and Article 3(1) of Japan's Act on providers of specified telecommunications services withholds its limitation from a provider that is the sender of the material.
 What others write in the issues of the Sophaxis repository is kept on GitHub's service, and its sender is the person who wrote it.

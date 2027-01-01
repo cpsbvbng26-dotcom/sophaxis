@@ -1022,6 +1022,12 @@
       "value": "June 1, 2026"
     },
     {
+      "name": "GitHub Terms for Additional Products and Features (docs.github.com)",
+      "url": "https://docs.github.com/en/site-policy/github-terms/github-terms-for-additional-products-and-features",
+      "pattern": "Version Effective Date: ([A-Z][a-z]+ \\d{1,2}, \\d{4})",
+      "value": "August 27, 2026"
+    },
+    {
       "name": "Apple Privacy Policy",
       "url": "https://www.apple.com/legal/privacy/en-ww/",
       "pattern": "Updated ([A-Z][a-z]+ \\d{1,2}, \\d{4})",

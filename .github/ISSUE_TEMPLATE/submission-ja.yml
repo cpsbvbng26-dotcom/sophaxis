@@ -258,7 +258,7 @@ body:
           required: false
         - label: "私が 13 歳以上であることと、2026-12-01 からは著者全員が 16 歳以上であることを確かめました（[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html#一般)）。"
           required: false
-        - label: "私が 18 歳未満なら、親または保護者の同意がある場合に限って投稿していることを確かめました。"
+        - label: "私が 18 歳未満なら、法定代理人（親権者または未成年後見人）の同意がある場合に限って投稿していることを確かめました。"
           required: false
   - type: checkboxes
     id: archive
