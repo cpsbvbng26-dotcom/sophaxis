@@ -5,8 +5,18 @@
   <id>https://sophaxis.vercel.app/policies/changes.xml</id>
   <link rel="self" href="https://sophaxis.vercel.app/policies/changes.xml"/>
   <link href="https://sophaxis.vercel.app/policy.html"/>
-  <updated>2027-01-01T00:00:00Z</updated>
+  <updated>2027-01-02T00:00:00Z</updated>
   <author><name>Takuya Nemoto</name></author>
+  <entry>
+    <id>https://sophaxis.vercel.app/policies/changes.xml#c53</id>
+    <title>Liability, legal representatives and the Internet Archive; nothing narrowed</title>
+    <link href="https://sophaxis.vercel.app/policies/terms.html" title="Terms of Use"/>
+    <link href="https://sophaxis.vercel.app/policies/submission.html" title="Submission Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/privacy.html" title="Privacy Policy"/>
+    <link href="https://sophaxis.vercel.app/policies/takedown.html" title="Takedown Policy"/>
+    <updated>2027-01-02T00:00:00Z</updated>
+    <summary>The Terms of Use say that the section on the authors' responsibility does not exclude or limit the operator's own liability, or any liability that the law does not allow to be excluded or limited, and that the operator's liability arises for non-performance under Article 415 of Japan's Civil Code and in tort under Article 709. The Terms of Use and the Submission Policy ask a submitter under 18 for the consent of a legal representative (a parent or guardian), as Article 5 of the Civil Code does, and the Privacy Policy names a legal representative among the agents who may make a request. The Privacy Policy says that while any listed record is without the consent to the Internet Archive, the top page and the lists, which name every listed work and its authors, are not saved either. The Takedown Policy gives the English title of the Act on Information Distribution Platforms from the Ministry of Justice's outline of its 2024 amendment. No right of an author or a reader is narrowed and no duty is added, so the changes take effect on the day they are published. Claude decided this on 2027-01-02, when the owner asked for the legal safeguards to be strengthened. Policies: Terms of Use, Submission Policy, Privacy Policy, Takedown Policy.</summary>
+  </entry>
   <entry>
     <id>https://sophaxis.vercel.app/policies/changes.xml#c52</id>
     <title>Clearer wording after review; nothing narrowed</title>
