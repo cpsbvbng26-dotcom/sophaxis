@@ -1,6 +1,6 @@
 # Takedown Policy
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-01.
 
 Japanese: [削除の規程（日本語訳）](./takedown.ja.md). It is a translation; where the two differ, the English text applies.
 
@@ -44,6 +44,7 @@ For personal data and other serious harm, the operator then takes the record pag
 ## What happens
 
 The operator aims to answer each request within 7 days.
+A request that says a PDF copy or an abstract infringes copyright takes that copy, and the abstract if the request names it, offline before the decision, as soon as the operator has read the request; the record keeps its link to the repository, and if the request is not upheld, the material is put back.
 For personal data and other serious harm, the record page (its title, authors, abstract and PDF copy) is taken offline at once, before the decision, while GitHub Actions runs for Sophaxis, and OAI-PMH reports the record as deleted until it is put back.
 From 2026-12-01, the automatic step does not do this on a request of an account whose two earlier such requests a person found groundless, once the account has been told so; a person reads its request promptly instead, as the [Moderation Policy](./moderation.md#automatic-hiding) sets out.
 The automatic steps below run as GitHub Actions. GitHub's terms let it restrict the use of GitHub Actions, and Actions can stop. While they do not run, the operator takes these steps by hand, as soon as the operator learns of the request, and the record page is then not taken offline at once.
@@ -54,7 +55,7 @@ A removal issue that has no acknowledgement because the automatic step did not r
 The automatic steps decide nothing; the operator decides every request.
 The authors are told in their submission issue and can respond.
 A request about the requester's own personal data concerns that person, not the work, so the authors are not told of it.
-Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if no objection reaches the operator within 7 days from the day the question is posted, the operator may remove it.
+Except where serious harm requires it at once, the operator removes material on a request only after asking the authors, in their submission issue, whether they agree to its removal, showing them the material concerned, the right said to be infringed and the reason given; if, after 7 days have passed from the day the authors receive the question, no objection to its removal has reached the operator, the operator may remove it.
 A measure taken on a request goes no further than is needed to stop the material concerned from being sent.
 The automatic step cannot tell which part of the record a report concerns, so it takes the title, the authors, the abstract and the PDF copy offline; once the operator has read the request, any of them that the request does not concern is put back.
 This notice-and-response procedure follows the approach of Japanese law on the liability of providers of online services: the person whose material is concerned hears of the request and can answer before a decision, except where serious harm requires the material to be taken offline at once.

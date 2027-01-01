@@ -1,5 +1,12 @@
 [
   {
+    "date": "2027-01-01",
+    "policies": ["terms", "takedown", "privacy"],
+    "title": "Clearer wording after review; nothing narrowed",
+    "text": "The Terms of Use give Article 548-4 of Japan's Civil Code more closely: a change is made when it is in the general interest of authors and readers, or when it does not go against the purpose for which the terms were agreed and is reasonable in the light of the need for it, the appropriateness of its content, this section and the other circumstances. The Takedown Policy counts the 7 days after which material may be removed from the day the authors receive the question, as the Act on Information Distribution Platforms does, and takes a PDF copy or an abstract said to infringe copyright offline before the decision, as soon as the operator has read the request. The Privacy Policy lists the icons each page asks for, and says that the words of a search reach Vercel in the address of the search page and may be kept in its request logs. No right of an author or a reader is narrowed and no duty is added, so the changes take effect on the day they are published. Claude decided this on 2027-01-01, after independent reviews asked for when the owner set Sophaxis out as a non-profit activity beyond a hobby.",
+    "ja": "利用規約は、民法 第 548 条の 4 をより正確に写します。著者と読者の一般の利益に合うとき、または、この規約による契約をした目的に反せず、かつ、変更の必要性、変更後の中身の相当性、この節の定めその他の事情に照らして合理的なときに変えます。削除の規程は、素材を外せるまでの 7 日を、著者が尋ねを受けた日から数えます（情報流通プラットフォーム対処法と同じ数え方です）。PDF の写しか要旨が著作権を侵害しているという求めがあれば、運営者が求めを読みしだい、判断の前に公開から外します。個人情報の取り扱いについては、どの頁もが求めるアイコンを挙げ、検索の語が検索の頁のアドレスとして Vercel に届き、要求の記録に残ることがあると書きます。著者と読者の権利を狭めず、務めも足さないので、公開した日から効力を持ちます。運営者が Sophaxis を趣味を超えた非営利の活動と位置づけたときに求めた独立のレビューのあとで、2027-01-01 に Claude が決めました。"
+  },
+  {
     "date": "2026-12-10",
     "policies": ["privacy"],
     "title": "Where the list of members is kept, how long, and two purposes",
