@@ -11628,7 +11628,7 @@ console.log('\n160. The statement on DORA (2027-01-01): support for the general 
   /* A claim to be a signatory, or to be endorsed, before DORA lists Sophaxis. */
   const CLAIM = /Sophaxis (?:is|has become) a (?:DORA )?signatory|signed DORA|endorsed by DORA|DORA に署名しています|DORA の署名者です|DORA が(?:認め|推薦し)/;
   const okDora = (e, j, site) => EN.every((s) => e.includes(s)) && JA.every((s) => j.includes(s)) && !CLAIM.test(e + j)
-    && site.includes('<h1>Research assessment: a statement on DORA</h1>');
+    && site.includes('<h1>Research assessment: a statement on DORA</h1>') && site.includes('which reads: “Do not use journal-based metrics') && !site.includes('&gt; Do not use');
   const built = read(path.join(ROOT, 'site', 'dora.html'));
   ok('the statement on DORA says what Sophaxis supports, that it is not a signatory until DORA lists it, that it is not affiliated or endorsed, that it does not meet recommendation 7, and its commitments, in both languages, and the built page carries it',
     okDora(en, ja, built));
