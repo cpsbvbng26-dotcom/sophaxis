@@ -94,7 +94,10 @@ Sophaxis takes no fees, sells nothing, shows no advertising and asks for no dona
 The audit of 2026-11-12 (`docs/legal-audit-2026-11-12.md`) found the laws below unconsidered, or considered only in part.
 Their texts were fetched on 2026-11-12 through `sources.yml`, together with the Entry Manual of the Ministry of Internal Affairs and Communications (電気通信事業参入マニュアル［追補版］, revised 2023-01-30) and the Personal Information Protection Commission's General Guidelines (revised in June 2026) and its Q&A on them.
 What follows is Claude's analysis of those texts, made on 2026-11-12. It is not a lawyer's, and no lawyer has reviewed it.
-Whether the operator is registered as a sole proprietor (個人事業主) is not recorded anywhere, so each law below where it could matter is read for both cases.
+Until 2026-12-29 nothing recorded whether the operator works as a sole proprietor (個人事業主), so each law below where it could matter is read for both cases.
+From 2026-12-29 the operator's profile, in the repository cpsbvbng26-dotcom, says that the operator works as one in other work.
+Sophaxis is not part of that work or of any business of the operator's: it earns nothing, sells nothing and advertises nothing. Whether any filing was made is not written here.
+The reading for both cases stays, because it turns on whether Sophaxis itself is a business under each law, not on the operator's other work.
 On 2027-01-01 (Japan time) the operator decided what kind of activity Sophaxis is: a non-profit organisation run by one person, with no legal personality, that calls itself an unincorporated association; it continues beyond a hobby, and it is not a business run for income and not a for-profit organisation. In law it remains the operator's own activity.
 The Disclaimer says so in its section on what kind of activity Sophaxis is.
 The decision describes the activity, not a filing, so the reading for both cases below stays.
