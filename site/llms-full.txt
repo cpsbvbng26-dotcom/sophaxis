@@ -1798,7 +1798,7 @@ Source: https://sophaxis.vercel.app/disclaimer.html
 
 # Disclaimer
 
-Last updated: 2026-11-30.
+Last updated: 2027-01-01.
 
 Japanese: [免責事項（日本語訳）](https://sophaxis.vercel.app/disclaimer.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -1935,9 +1935,20 @@ It is kept for the operator's own reading, as the next section says, and for any
 This is the operator's reason, not a judgement on other archives.
 Sophaxis does not replace them, and a work listed here stays in its own repository.
 
+## What kind of activity Sophaxis is
+
+Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.
+It has no legal personality.
+It is a continuing activity beyond a hobby, but it is neither a sole proprietorship nor a for-profit organisation.
+It has no fees, no advertising and no donations, and it earns no income.
+Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).
+Sophaxis fits that plan because it is non-commercial, not because it is a hobby.
+
+<!-- text: Vercel Terms 4 -->
+
 ## The operator's own use
 
-The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf: a place to keep works in philosophy and mathematics at hand and to read them.
+The operator also uses Sophaxis as a place to keep works in philosophy and mathematics at hand and to read them.
 This use does not change what is listed or how.
 
 - Only an author of a work can submit it. The operator does not list a work by someone else because the operator has read it or wants to keep it; such a work stays on the operator's own shelf, outside Sophaxis.
@@ -2821,7 +2832,7 @@ Source: https://sophaxis.vercel.app/contact.html
 
 # Operator and contact
 
-Last updated: 2026-12-29.
+Last updated: 2027-01-01.
 
 Japanese: [運営者と連絡先（日本語訳）](https://sophaxis.vercel.app/contact.ja.html). It is a translation; where the two differ, the English text applies.
 
@@ -2834,10 +2845,10 @@ A citation whose source could not be fetched is named there as not quoted, with 
 ## Operator
 
 Sophaxis is operated by one person, Takuya Nemoto, in Japan.
-It is a personal, non-commercial project.
+It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.
 It is not run by a company, a university or a publisher.
 The operator runs it as an unpaid volunteer, and is at present the only moderator. It is served only within free services; the operator pays personally for Claude Code, with which it is written.
-The operator keeps it as a hobby, as an extension of a personal reading shelf; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
+It is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
 
 - ORCID iD: [0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
 - GitHub: [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom)
@@ -5126,7 +5137,7 @@ Source: https://sophaxis.vercel.app/disclaimer.ja.html
 
 # 免責事項（日本語訳）
 
-最終更新：2026-11-30。
+最終更新：2027-01-01。
 
 これは英語の [Disclaimer](https://sophaxis.vercel.app/disclaimer.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。このことは、[利用規約](https://sophaxis.vercel.app/policies/terms.ja.html)の「日本国外の方へ」の節に定めています。
 
@@ -5263,9 +5274,20 @@ Sophaxis を始めたのは、運営者が、哲学と数学の公開のプレ�
 これは運営者の理由であって、ほかのアーカイブへの評価ではありません。
 Sophaxis はそれらに代わるものではなく、ここに載る作品は、それぞれの預け先に置かれたままです。
 
+## Sophaxis はどういう活動か
+
+Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、非営利の組織です。
+法人格はありません。
+趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。
+料金も広告も寄付もなく、収入を得ません。
+Vercel は、無料の Hobby プランを「personal or non-commercial use」に限っています（Vercel の利用規約 第 4 条）。
+Sophaxis がこのプランに収まるのは、営利ではないからであって、趣味だからではありません。
+
+<!-- text: Vercel Terms 4 -->
+
 ## 運営者自身の使い方
 
-運営者は、個人の本棚の延長として、趣味で Sophaxis を置いています。哲学と数学の作品を手元に置き、読むための場所です。
+運営者は、哲学と数学の作品を手元に置いて読む場所としても、Sophaxis を使っています。
 この使い方によって、何を載せるか、どう載せるかは変わりません。
 
 - 作品を投稿できるのは、その作品の著者だけです。運営者は、読んだから、手元に置きたいからといって、他人の作品を載せません。そのような作品は、Sophaxis の外の、運営者自身の本棚に置きます。
@@ -6137,7 +6159,7 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 
 # 運営者と連絡先（日本語訳）
 
-最終更新：2026-12-29。
+最終更新：2027-01-01。
 
 これは英語の [Operator and contact](https://sophaxis.vercel.app/contact.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
 
@@ -6150,12 +6172,12 @@ Source: https://sophaxis.vercel.app/contact.ja.html
 ## 運営者
 
 Sophaxis は、日本にいる一人の個人、根本卓哉（Takuya Nemoto）が運営しています。
-個人の、営利を目的としないプロジェクトです。
+非営利の組織で、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。
 会社や大学や出版者が運営しているものではありません。
 運営者は、無報酬のボランティアとして運営しています。いまは唯一のモデレーターでもあります。
 Sophaxis は、無料のサービスの範囲だけで配信しています。
 運営者は、Sophaxis を書く道具である Claude Code の料金を、個人で払っています。
-運営者は、個人の本棚の延長として、趣味で Sophaxis を置いています。
+趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。
 Sophaxis がなぜあるのか、それが記録にとって何を意味するのかは、[免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)にあります。
 
 - ORCID iD：[0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
