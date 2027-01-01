@@ -1,6 +1,6 @@
 # Privacy Policy
 
-Last updated: 2027-01-01.
+Last updated: 2027-01-02.
 
 Japanese: [個人情報の取り扱いについて](./privacy.ja.md), which follows the headings of Japan's Act on the Protection of Personal Information.
 
@@ -136,6 +136,7 @@ Sophaxis treats the personal data in records that reaches GitHub, Vercel, ORCID 
 The submission form asks for each author's consent to this, after giving the information below; the confirmation is required from 2026-11-21.
 Until then, the operator lists a work by an author other than the operator only after every author has given this consent in the submission issue.
 Consent to the Internet Archive is asked in a box of its own, which may be left empty; a record without it is not saved there, and `robots.txt` asks the Internet Archive not to collect it.
+While any listed record is without it, the top page and the lists, which name every listed work and its authors, are not saved either; only the pages and PDF copies of the works whose authors consent are saved.
 Any author can withdraw either consent at any time, by a removal issue or by email, and what was done before the withdrawal stays lawful.
 Withdrawing the consent to the Internet Archive stops the saves without review, once the operator confirms that the request comes from an author; the operator then asks the Internet Archive to exclude the earlier copies.
 Withdrawing the consent to GitHub, Vercel and ORCID removes the record, because Sophaxis cannot list a work without them.
@@ -259,7 +260,7 @@ The submission issue, with its consent, the history of the record in the public 
 The records are kept for at least three years, as the APPI Enforcement Rules require.
 A person whose data is not in a record, such as a GitHub username in an issue or an IP address in Vercel's logs, writes by email.
 Before answering a request about personal data, the operator confirms who is asking, through the ORCID record or by email.
-A request can also be made through an agent, such as a parent or guardian or a person the requester appoints; the operator then confirms the agent's authority as well as the person's identity.
+A request can also be made through an agent, such as a legal representative (a parent or guardian) or a person the requester appoints; the operator then confirms the agent's authority as well as the person's identity.
 A copy of personal data is sent by email, in a commonly used electronic form, or by another method the person asks for, and never in an issue.
 The operator aims to answer within 7 days.
 A request about personal data is answered within one month at the latest.
