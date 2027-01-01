@@ -2772,6 +2772,49 @@ The site has no mailing list, asks no one for an email address, and sends no mes
 
 ---
 
+Source: https://sophaxis.vercel.app/dora.html
+
+# Research assessment: a statement on DORA
+
+Last updated: 2027-01-01.
+
+Japanese: [研究の評価：DORA についての声明（日本語訳）](https://sophaxis.vercel.app/dora.ja.html). It is a translation; where the two differ, the English text applies.
+
+This page is Sophaxis's public statement in support of the San Francisco Declaration on Research Assessment (DORA).
+DORA recommends evaluating research on its own merits rather than by journal-based metrics such as Journal Impact Factors.
+The text of the declaration was read at sfdora.org in a copy of 2026-12-15.
+
+## What Sophaxis supports
+
+Sophaxis supports the general recommendation of the declaration:
+
+> Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.
+
+Sophaxis asks to sign DORA as an organisation, and this page is the public statement that the application links to.
+Until DORA lists Sophaxis among its signatories, Sophaxis is not a signatory.
+Sophaxis is not affiliated with DORA or with the American Society for Cell Biology, which manages DORA's website, and neither has reviewed or endorsed Sophaxis or this page.
+
+## What Sophaxis does, held against the declaration
+
+Sophaxis is an overlay preprint server run by one person. It does not hire, promote or fund anyone, and it does not assess researchers.
+The recommendations that reach it are those for publishers and for organisations that supply metrics.
+What follows states what Sophaxis does now, as the policies set out.
+
+- Sophaxis shows no journal-based metric, no impact factor and no ranking of journals or repositories, and it does not use one to promote itself.
+- A listing is moderation, not peer review, and says nothing about the quality of a work, as the [Moderation Policy](https://sophaxis.vercel.app/policies/moderation.html) and the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html) say.
+- Sophaxis shows no article-level metric either: it counts no views or downloads and runs no analytics, as the [Privacy Policy](https://sophaxis.vercel.app/policies/privacy.html) says. It does not yet meet recommendation 7 of the declaration, which asks publishers to make such metrics available, and it does not claim to.
+- Each record names its authors from the DOI metadata, and each submission states how generative models were used, in the words of its authors, as the [Submission Policy](https://sophaxis.vercel.app/policies/submission.html) asks. Sophaxis does not record the contribution of each author.
+- The record data in `feed.xml`, `papers.json` and the OAI-PMH interface may be reused freely, as the [Licence Policy](https://sophaxis.vercel.app/policies/licences.html) says. Sophaxis holds no reference lists of its own to release.
+- The statistics of Sophaxis are counts of its own records, computed from the records in the public repository; anyone can recompute them.
+
+## What Sophaxis commits to
+
+- Sophaxis will not show or use a journal-based metric as a measure of the quality of a listed work.
+- Sophaxis will not present a listing as a judgement of quality.
+- A change to this page is made in the public repository, with its date.
+
+---
+
 Source: https://sophaxis.vercel.app/repositories.html
 
 # For repositories and DOI registration agencies
@@ -5464,6 +5507,49 @@ Sophaxis 自身は原稿を持ちません。記録はどれも、開かれた�
 - 学術誌ではなく、DOI も発行しません。
 - 機関の運営ではありません。[免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)のとおり、一人が無報酬で運営しています。
 - どの図書館・リポジトリ・索引とも提携していません。
+
+---
+
+Source: https://sophaxis.vercel.app/dora.ja.html
+
+# 研究の評価：DORA についての声明（日本語訳）
+
+最終更新：2027-01-01。
+
+これは英語の [Research assessment: a statement on DORA](https://sophaxis.vercel.app/dora.html) の訳です。訳と英語の文が食い違うときは、英語の文が適用されます。
+
+この頁は、研究評価に関するサンフランシスコ宣言（DORA）を支持する、Sophaxis の公開の声明です。
+DORA は、研究を、インパクトファクターのような誌の指標ではなく、研究そのものの中身で評価するよう勧めています。
+宣言の文は、sfdora.org の 2026-12-15 の写しで読みました。
+
+## Sophaxis が支持すること
+
+Sophaxis は、宣言の全般の勧告を支持します。
+
+> Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.
+
+Sophaxis は、組織として DORA に署名することを申し込みます。この頁は、その申し込みが示す公開の声明です。
+DORA が署名者の一覧に Sophaxis を載せるまで、Sophaxis は署名者ではありません。
+Sophaxis は、DORA とも、DORA のサイトを管理する米国細胞生物学会とも提携していません。どちらも、Sophaxis やこの頁を審査しておらず、推薦もしていません。
+
+## Sophaxis がしていること（宣言と照らして）
+
+Sophaxis は、運営者一人が運営するオーバーレイ型のプレプリントサーバーです。誰も雇わず、昇進させず、資金も出さず、研究者を評価しません。
+Sophaxis に掛かる勧告は、出版者に向けたものと、指標を出す組織に向けたものです。
+次に、規程が定めるとおりの、いま Sophaxis がしていることを書きます。
+
+- Sophaxis は、誌の指標も、インパクトファクターも、誌や預け先の順位も示しません。それらを、自分を宣伝するためにも使いません。
+- 掲載はモデレーションであって査読ではなく、作品の質について何も述べません。[モデレーションの規程](https://sophaxis.vercel.app/policies/moderation.ja.html)と[免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)のとおりです。
+- Sophaxis は、論文ごとの指標も示しません。閲覧や取得の数を数えず、解析も使いません。[個人情報の取り扱いについて](https://sophaxis.vercel.app/policies/privacy.ja.html)のとおりです。そのため、出版者に論文ごとの指標を示すよう求める宣言の勧告 7 は、まだ満たしていません。満たしているとも言いません。
+- それぞれの記録は、DOI のメタデータから著者を示します。投稿ごとに、生成モデルをどう使ったかを、著者自身の言葉で申告します。[投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)のとおりです。著者ごとの貢献は記録していません。
+- `feed.xml`、`papers.json`、OAI-PMH の口の記録のデータは、自由に再利用できます。[ライセンスの規程](https://sophaxis.vercel.app/policies/licences.ja.html)のとおりです。Sophaxis は、公開すべき参考文献の一覧を自分では持っていません。
+- Sophaxis の統計は、公開のリポジトリにある記録から数えた、Sophaxis 自身の記録の数です。だれでも数え直せます。
+
+## Sophaxis が約束すること
+
+- Sophaxis は、誌の指標を、載っている作品の質の物差しとして示すことも使うこともしません。
+- Sophaxis は、掲載を、質の判断として示しません。
+- この頁を変えるときは、公開のリポジトリで、日付を添えて変えます。
 
 ---
 

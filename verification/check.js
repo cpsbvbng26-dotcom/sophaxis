@@ -6877,7 +6877,9 @@ console.log('\n127. The public pages state positions: no page that the site serv
      * construction of the logo came on 2026-11-14, with the shelf; they are read here too, and their section says so (check 133).
      * The page on the legal handling of the design came on 2026-11-23; it is read here too, and check 146 holds it.
      * The call for members came on 2026-12-03; it is read here too, and check 158 holds it. */
-    const LATER = ['mission.md', 'mission.ja.md', 'register.md', 'register.ja.md', 'construction.md', 'construction.ja.md', 'design.md', 'design.ja.md', 'members.md', 'members.ja.md'];
+    const LATER = ['mission.md', 'mission.ja.md', 'register.md', 'register.ja.md', 'construction.md', 'construction.ja.md', 'design.md', 'design.ja.md', 'members.md', 'members.ja.md',
+      /* The statement on DORA came on 2027-01-01; it is read here too, and check 160 holds it. */
+      'dora.md', 'dora.ja.md'];
     if (nPages !== md.filter((f) => f.startsWith('policies/')).length || nOther !== md.filter((f) => !f.startsWith('policies/') && !LATER.includes(f)).length) bad.push('the number of pages read');
     if ((sec.match(/2026-11-13 に Claude が決めました。/g) || []).length < 2 || !sec.includes('見つけたことと直したことを記録が示し、頁が立場を示せば、頁は確かさを言い過ぎず、理由は記録で確かめられるためです。')
       || !sec.includes('注は、提供しない国と地域を決めた根拠の所在を示すもので、続けている行いの疑いを並べるものではないためです。')) bad.push('who decided, and why');
@@ -7158,6 +7160,8 @@ console.log('\n130. The top pages show the later of the day the records last cha
     'site/register.html', 'site/register.ja.html', 'site/construction.html', 'site/construction.ja.html',
     /* Built on 2026-11-23, the page on the legal handling of the design; dated and compared like the others (check 121), and held by check 146. */
     'site/design.html', 'site/design.ja.html',
+    /* Built on 2027-01-01, the statement on DORA; dated and compared like the others (check 121), and held by check 160. */
+    'site/dora.html', 'site/dora.ja.html',
     /* Built on 2026-12-03, the call for members; dated and compared like the others (check 121), and held by check 158. */
     'site/members.html', 'site/members.ja.html'].includes(f)).length,
     first: Object.fromEntries(effectDays(JSON.parse(real['site.json'])).map((d) => [d, lines(['log', '--first-parent', '--reverse', '--format=%cd', '--date=format-local:%Y-%m-%d', '-S', 'From ' + d, '--', 'site.json'])[0] || today])) };
@@ -11606,6 +11610,33 @@ console.log('\n159. The OpenDOAR draft brought up to date (2026-12-07): the incl
 }
 
 console.log('\n' + '-'.repeat(60));
+console.log('\n160. The statement on DORA (2027-01-01): support for the general recommendation, not a signatory until DORA lists Sophaxis, no affiliation or endorsement, what Sophaxis does and does not do, and the commitments, in both languages');
+{
+  const en = read(path.join(ROOT, 'dora.md')), ja = read(path.join(ROOT, 'dora.ja.md'));
+  const EN = ['Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles',
+    'Until DORA lists Sophaxis among its signatories, Sophaxis is not a signatory.',
+    'Sophaxis is not affiliated with DORA or with the American Society for Cell Biology',
+    'It does not yet meet recommendation 7 of the declaration',
+    'Sophaxis will not show or use a journal-based metric as a measure of the quality of a listed work.',
+    'Sophaxis will not present a listing as a judgement of quality.'];
+  const JA = ['Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles',
+    'DORA が署名者の一覧に Sophaxis を載せるまで、Sophaxis は署名者ではありません。',
+    'Sophaxis は、DORA とも、DORA のサイトを管理する米国細胞生物学会とも提携していません。',
+    '出版者に論文ごとの指標を示すよう求める宣言の勧告 7 は、まだ満たしていません。',
+    'Sophaxis は、誌の指標を、載っている作品の質の物差しとして示すことも使うこともしません。',
+    'Sophaxis は、掲載を、質の判断として示しません。'];
+  /* A claim to be a signatory, or to be endorsed, before DORA lists Sophaxis. */
+  const CLAIM = /Sophaxis (?:is|has become) a (?:DORA )?signatory|signed DORA|endorsed by DORA|DORA に署名しています|DORA の署名者です|DORA が(?:認め|推薦し)/;
+  const okDora = (e, j, site) => EN.every((s) => e.includes(s)) && JA.every((s) => j.includes(s)) && !CLAIM.test(e + j)
+    && site.includes('<h1>Research assessment: a statement on DORA</h1>');
+  const built = read(path.join(ROOT, 'site', 'dora.html'));
+  ok('the statement on DORA says what Sophaxis supports, that it is not a signatory until DORA lists it, that it is not affiliated or endorsed, that it does not meet recommendation 7, and its commitments, in both languages, and the built page carries it',
+    okDora(en, ja, built));
+  ok('break on purpose: each of 4 ways (the English page claiming to be a signatory, the Japanese page without the sentence on recommendation 7, the English page without a commitment, the built page missing) fails',
+    !okDora(en + '\nSophaxis is a DORA signatory.', ja, built) && !okDora(en, ja.replace('出版者に論文ごとの指標を示すよう求める宣言の勧告 7 は、まだ満たしていません。', ''), built)
+    && !okDora(en.replace('Sophaxis will not present a listing as a judgement of quality.', ''), ja, built) && !okDora(en, ja, ''));
+}
+
 if (fails.length) {
   console.log(pass + ' passed, ' + fails.length + ' failed.');
   fails.forEach((f) => console.log('  - ' + f));
