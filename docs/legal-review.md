@@ -87,7 +87,7 @@ No one under 13 may submit, and a person under 18 submits only with the consent 
 
 ### The terms of the services used (GitHub, Vercel, ORCID)
 
-The site is served only within free services, which keeps it within Vercel's non-commercial Hobby plan, and only the public ORCID record is read.
+Sophaxis takes no fees, sells nothing, shows no advertising and asks for no donations, so its use is non-commercial within section 4 of Vercel's Terms of Service; only the public ORCID record is read.
 
 ## Laws not considered before 2026-11-12
 
