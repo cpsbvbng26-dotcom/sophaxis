@@ -3,6 +3,22 @@
 The notable changes to Sophaxis, newest first. Each entry names the pull request that made it.
 The entries are grouped by the date of the merge. Version 1.0.0 was released on 2026-11-07 and archived at Zenodo (10.5281/zenodo.24033372; every version: 10.5281/zenodo.24033371). Version 1.1.0 is dated 2026-11-12 and gathers every change merged since 1.0.0, those of 2026-11-12 included. The operator stopped its release on 2026-11-12: no GitHub Release and no Zenodo version of 1.1.0 exist, and no Zenodo DOI of its own is recorded.
 
+## 2027-01-01
+
+- Sophaxis is set out as a non-profit organisation that continues beyond a hobby. The operator decided this on 2027-01-01 (Japan time). The Disclaimer has a new section, "What kind of activity Sophaxis is": an international NGO run by one person and a non-profit organisation, with no legal personality, in law the operator's own activity, not a business run for income and not a for-profit organisation. It fits Vercel's Hobby plan because it is non-commercial ("personal or non-commercial use", section 4), not because it is a hobby. The contact page and the README drop the hobby and personal-shelf wording, and the legal records note the decision without saying whether any filing was made. The check that held the old sentences holds the new ones and refuses the hobby wording (pull request 321).
+- After eight independent reviews, the Terms give Article 548-4 of the Civil Code more closely. The Takedown Policy counts its 7 days from the day the authors receive the question, and takes a PDF copy or an abstract said to infringe copyright offline before the decision. The Privacy Policy lists the icons each page asks for and says that the words of a search reach Vercel in the address of the search page. Nothing is narrowed; the change is in the feed of policy changes, and `verification/superseded.txt` names the commitments it replaces. `docs/review-2027-01-01.md` records what was changed and what was not (pull request 321).
+- This entry, and those below for 2026-12-25 and 2026-12-29, were written by a pull request of their own. The entries of 2026-12-23 for #309 (#310), #311 (#312) and #313 (#314) were written by pull requests of their own. Pull requests 315 to 321 were merged with titles the check does not read ("Merge pull request #N from …"), so their numbers are given in words, not in the form the check counts.
+
+## 2026-12-29
+
+- The README records Sophaxis's Wikidata item, Q142887686 (pull request 317).
+- The README records the registration with OpenAIRE (pull request 318), and the head of the README and of the top pages names OpenAIRE and Wikidata (pull request 319). The link to OpenAIRE Explore was dropped again, because Explore has no page for Sophaxis yet (pull request 320).
+
+## 2026-12-25
+
+- `docs/joss.md` and Check 150 name the four commits pushed straight to main (pull request 315).
+- FAIRsharing record 9430: the notice that the record awaits review was gone on 2026-12-25 (pull request 316).
+
 ## 2026-12-23
 
 - Both top pages give the permanent identifier at w3id.org, <https://w3id.org/sophaxis/>, at the head of the page, right under the entrance and before the card on what Sophaxis is. The operator asked for it there on 2026-12-23 (Japan time). The line says that the identifier is a redirect, not a listing and not a review. It sits below the entrance, not inside it, because the entrance holds only numbers counted from the records. `site.json` carries it as `permanentId`, with the day of the merge and the pull request that asked for it. A new check requires the line on both top pages, in place, and refuses four broken copies (#307).
