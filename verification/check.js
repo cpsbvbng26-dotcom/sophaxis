@@ -981,17 +981,30 @@ console.log('\n24. Disclaimer, the page for repositories, and GitHub');
     && read(path.join(ROOT, 'README.md')).includes('runs Sophaxis as an unpaid volunteer. It is served only within the free services of GitHub and Vercel; the operator pays personally for Claude Code, with which it is written.')
     && read(path.join(ROOT, 'README.md')).includes('無報酬のボランティアとして運営しています。配信は GitHub と Vercel の無料の範囲だけで行っています。サイトとコードを書く Claude Code の利用料は、運営者が個人で払っています。')
     && !read(path.join(ROOT, 'README.md')).includes('費用も広告もありません'));
-  ok('the operator\'s own use is stated: a hobby reading shelf that changes nothing in the listing, authors only, no business, no publishing, licence-bound copies, no rights taken, takedown, and no claim of no legal risk',
-    dis.includes('## The operator\'s own use') && dis.includes('The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf')
+  ok('the kind of activity is stated: an international NGO and a non-profit organisation, beyond a hobby, neither a sole proprietorship nor a for-profit organisation, no income, no legal personality, within Vercel\'s Hobby plan because non-commercial; the operator\'s own use changes nothing in the listing, authors only, no business, no publishing, licence-bound copies, no rights taken, takedown, and no claim of no legal risk',
+    dis.includes('## What kind of activity Sophaxis is') && dis.includes('Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.')
+    && dis.includes('It is a continuing activity beyond a hobby, but it is neither a sole proprietorship nor a for-profit organisation.')
+    && dis.includes('It has no fees, no advertising and no donations, and it earns no income.') && dis.includes('It has no legal personality.')
+    && dis.includes('Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).')
+    && dis.includes('Sophaxis fits that plan because it is non-commercial, not because it is a hobby.')
+    && dis.includes('## The operator\'s own use') && dis.includes('The operator also uses Sophaxis as a place to keep works in philosophy and mathematics at hand and to read them.')
+    && !/keeps? (Sophaxis|it) as a hobby|personal reading shelf|personal, non-commercial project/.test(dis + read(path.join(ROOT, 'contact.md')) + read(path.join(ROOT, 'README.md')))
+    && !/趣味で Sophaxis|趣味の読書棚|個人の本棚の延長|個人の、営利を目的としないプロジェクト/.test(read(path.join(ROOT, 'disclaimer.ja.md')) + read(path.join(ROOT, 'contact.ja.md')) + read(path.join(ROOT, 'README.md')))
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、非営利の組織です。')
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
+    && read(path.join(ROOT, 'disclaimer.ja.md')).includes('Sophaxis がこのプランに収まるのは、営利ではないからであって、趣味だからではありません。')
     && dis.includes('This use does not change what is listed or how.')
     && dis.includes('Only an author of a work can submit it. The operator does not list a work by someone else because the operator has read it or wants to keep it')
     && dis.includes('Sophaxis is not run for profit. It charges no one, sells nothing, shows no advertising and earns nothing.')
     && dis.includes('Sophaxis does not publish works.') && dis.includes('Sophaxis takes no copyright and no exclusive licence in any work.')
     && dis.includes('(./policies/takedown.md)') && dis.includes('They are not legal advice, and they do not claim that no legal question can arise.')
     && !/(no|free of|without) legal risk|legally safe|risk-free/i.test(dis)
-    && read(path.join(ROOT, 'contact.md')).includes('The operator keeps it as a hobby, as an extension of a personal reading shelf')
-    && read(path.join(ROOT, 'README.md')).includes('The operator keeps Sophaxis as a hobby, as an extension of a personal reading shelf.')
-    && read(path.join(ROOT, 'README.md')).includes('運営者は、趣味の読書棚の延長として Sophaxis を使っています。')
+    && read(path.join(ROOT, 'contact.md')).includes('It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.')
+    && read(path.join(ROOT, 'contact.md')).includes('It is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation')
+    && read(path.join(ROOT, 'contact.ja.md')).includes('非営利の組織で、運営者一人が運営する国際 NGO（任意団体）です。法人格はありません。')
+    && read(path.join(ROOT, 'contact.ja.md')).includes('趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。')
+    && read(path.join(ROOT, 'README.md')).includes('Sophaxis is a continuing non-profit activity beyond a hobby, neither a sole proprietorship nor a for-profit organisation.')
+    && read(path.join(ROOT, 'README.md')).includes('Sophaxis は、趣味の範囲を超えて続ける非営利の活動で、個人事業でも営利団体でもありません。')
     && read(path.join(ROOT, 'policies', 'privacy.md')).includes('runs no analytics'));
   ok('the page for repositories lists every repository of site.json with its DOI prefix', Object.entries(site.repositories).every(([p, n]) => rep.includes('<li>' + n.replace(/&/g, '&amp;') + ': DOIs beginning <code>' + p + '</code></li>')));
   const ua = 'Sophaxis (' + site.repo + ')';
