@@ -1824,7 +1824,7 @@ It is not an official identity check.
 
 ## No affiliation
 
-Sophaxis is an independent, personal project.
+Sophaxis is independent, and run by one person.
 It is not affiliated with, endorsed by or a partner of any repository it lists, nor of DataCite, Crossref, JaLC, OpenAlex, ORCID, GitHub, Vercel or the Internet Archive.
 It is not affiliated with, endorsed by or a partner of Elsevier, Cornell University or JST (the Japan Science and Technology Agency), which the operator defines as trusted institutions and publishers in the [Submission Policy](https://sophaxis.vercel.app/policies/submission.html); that definition is the operator's own.
 Their names are used only to identify their services, and belong to their owners. Some of them are trade marks.
@@ -1939,7 +1939,9 @@ Sophaxis does not replace them, and a work listed here stays in its own reposito
 
 Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.
 It has no legal personality.
-It is a continuing activity beyond a hobby, but it is neither a sole proprietorship nor a for-profit organisation.
+In law, it is the operator's own activity.
+It is a continuing activity beyond a hobby.
+It is not a business run for income, as a sole proprietorship would be, and it is not a for-profit organisation.
 It has no fees, no advertising and no donations, and it earns no income.
 Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).
 Sophaxis fits that plan because it is non-commercial, not because it is a hobby.
@@ -2848,7 +2850,7 @@ Sophaxis is operated by one person, Takuya Nemoto, in Japan.
 It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.
 It is not run by a company, a university or a publisher.
 The operator runs it as an unpaid volunteer, and is at present the only moderator. It is served only within free services; the operator pays personally for Claude Code, with which it is written.
-It is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
+It is a continuing activity beyond a hobby, not a business run for income and not a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](https://sophaxis.vercel.app/disclaimer.html).
 
 - ORCID iD: [0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
 - GitHub: [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom)
@@ -5163,7 +5165,7 @@ Sophaxis は証明・論証・データを確かめず、載っている作品�
 
 ## 提携していないこと
 
-Sophaxis は、独立した個人のプロジェクトです。
+Sophaxis は、運営者一人が運営する独立した活動です。
 載せている作品の預け先のどれとも、DataCite、Crossref、JaLC、OpenAlex、ORCID、GitHub、Vercel、Internet Archive のどれとも、提携しておらず、推薦も受けておらず、協力関係にもありません。
 エルゼビア、コーネル大学、JST（科学技術振興機構）とも、提携しておらず、推薦も受けておらず、協力関係にもありません。運営者は、[投稿の規程](https://sophaxis.vercel.app/policies/submission.ja.html)で、この三つを信頼できる機関・出版社と定めていますが、それは運営者自身の定めです。
 それらの名は、それぞれのサービスを示すためだけに使っており、それぞれの持ち主に属します。その中には商標もあります。
@@ -5278,7 +5280,9 @@ Sophaxis はそれらに代わるものではなく、ここに載る作品は�
 
 Sophaxis は、運営者一人が運営する国際 NGO（任意団体）で、非営利の組織です。
 法人格はありません。
-趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。
+法の上では、運営者個人の活動です。
+趣味の範囲を超えて続ける活動です。
+個人事業のように収入を得るための事業ではなく、営利団体でもありません。
 料金も広告も寄付もなく、収入を得ません。
 Vercel は、無料の Hobby プランを「personal or non-commercial use」に限っています（Vercel の利用規約 第 4 条）。
 Sophaxis がこのプランに収まるのは、営利ではないからであって、趣味だからではありません。
@@ -6177,7 +6181,7 @@ Sophaxis は、日本にいる一人の個人、根本卓哉（Takuya Nemoto）�
 運営者は、無報酬のボランティアとして運営しています。いまは唯一のモデレーターでもあります。
 Sophaxis は、無料のサービスの範囲だけで配信しています。
 運営者は、Sophaxis を書く道具である Claude Code の料金を、個人で払っています。
-趣味の範囲を超えて続ける活動ですが、個人事業でも営利団体でもありません。
+趣味の範囲を超えて続ける活動で、収入を得るための事業でも、営利団体でもありません。
 Sophaxis がなぜあるのか、それが記録にとって何を意味するのかは、[免責事項](https://sophaxis.vercel.app/disclaimer.ja.html)にあります。
 
 - ORCID iD：[0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
