@@ -16,7 +16,7 @@ Sophaxis is operated by one person, Takuya Nemoto, in Japan.
 It is a non-profit organisation: an international NGO (an unincorporated association) run by one person. It has no legal personality.
 It is not run by a company, a university or a publisher.
 The operator runs it as an unpaid volunteer, and is at present the only moderator. It is served only within free services; the operator pays personally for Claude Code, with which it is written.
-It is a continuing activity beyond a hobby, but neither a sole proprietorship nor a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](./disclaimer.md).
+It is a continuing activity beyond a hobby, not a business run for income and not a for-profit organisation; why it exists and what that means for the records is in the [Disclaimer](./disclaimer.md).
 
 - ORCID iD: [0009-0000-1406-0547](https://orcid.org/0009-0000-1406-0547)
 - GitHub: [cpsbvbng26-dotcom](https://github.com/cpsbvbng26-dotcom)

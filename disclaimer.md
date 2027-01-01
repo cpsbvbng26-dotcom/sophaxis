@@ -26,7 +26,7 @@ It is not an official identity check.
 
 ## No affiliation
 
-Sophaxis is an independent, personal project.
+Sophaxis is independent, and run by one person.
 It is not affiliated with, endorsed by or a partner of any repository it lists, nor of DataCite, Crossref, JaLC, OpenAlex, ORCID, GitHub, Vercel or the Internet Archive.
 It is not affiliated with, endorsed by or a partner of Elsevier, Cornell University or JST (the Japan Science and Technology Agency), which the operator defines as trusted institutions and publishers in the [Submission Policy](./policies/submission.md); that definition is the operator's own.
 Their names are used only to identify their services, and belong to their owners. Some of them are trade marks.
@@ -141,7 +141,9 @@ Sophaxis does not replace them, and a work listed here stays in its own reposito
 
 Sophaxis is an international NGO (an unincorporated association) run by one person, and a non-profit organisation.
 It has no legal personality.
-It is a continuing activity beyond a hobby, but it is neither a sole proprietorship nor a for-profit organisation.
+In law, it is the operator's own activity.
+It is a continuing activity beyond a hobby.
+It is not a business run for income, as a sole proprietorship would be, and it is not a for-profit organisation.
 It has no fees, no advertising and no donations, and it earns no income.
 Vercel allows its free Hobby plan only "for your personal or non-commercial use" (Vercel Terms, section 4).
 Sophaxis fits that plan because it is non-commercial, not because it is a hobby.
