@@ -10,9 +10,7 @@ The text of the declaration was read at sfdora.org in a copy of 2026-12-15.
 
 ## What Sophaxis supports
 
-Sophaxis supports the general recommendation of the declaration:
-
-> Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.
+Sophaxis supports the general recommendation of the declaration, which reads: “Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.”
 
 Sophaxis asks to sign DORA as an organisation, and this page is the public statement that the application links to.
 Until DORA lists Sophaxis among its signatories, Sophaxis is not a signatory.

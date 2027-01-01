@@ -10,9 +10,7 @@ DORA は、研究を、インパクトファクターのような誌の指標で
 
 ## Sophaxis が支持すること
 
-Sophaxis は、宣言の全般の勧告を支持します。
-
-> Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.
+Sophaxis は、宣言の全般の勧告を支持します。その文は「Do not use journal-based metrics, such as Journal Impact Factors, as a surrogate measure of the quality of individual research articles, to assess an individual scientist's contributions, or in hiring, promotion, or funding decisions.」です。
 
 Sophaxis は、組織として DORA に署名することを申し込みます。この頁は、その申し込みが示す公開の声明です。
 DORA が署名者の一覧に Sophaxis を載せるまで、Sophaxis は署名者ではありません。
