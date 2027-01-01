@@ -3,6 +3,14 @@
 The notable changes to Sophaxis, newest first. Each entry names the pull request that made it.
 The entries are grouped by the date of the merge. Version 1.0.0 was released on 2026-11-07 and archived at Zenodo (10.5281/zenodo.24033372; every version: 10.5281/zenodo.24033371). Version 1.1.0 is dated 2026-11-12 and gathers every change merged since 1.0.0, those of 2026-11-12 included. The operator stopped its release on 2026-11-12: no GitHub Release and no Zenodo version of 1.1.0 exist, and no Zenodo DOI of its own is recorded.
 
+## 2027-01-02
+
+- The legal records (`docs/legal-review.md`, `docs/legal-audit-2026-11-12.md`) say that from 2026-12-29 the operator's profile gives the operator as a sole proprietor in other work, and that Sophaxis is not part of that work or of any business of the operator's; whether any filing was made is not written (pull request 328).
+- The README, in both languages, records that an address of the form w3id.org/sophaxis/ followed by a Sophaxis id reaches that record's page, as read on 2027-01-02 (pull request 329).
+- The workflows use `actions/setup-node` 7.2.0, the version Dependabot proposed, in a commit by Claude rather than by merging Dependabot's pull request, so that the history keeps only the operator's, Claude's and GitHub's bot's commits (pull request 330).
+- The operator's own submission in issue 253 (the resolution of the golden-window conjecture, at Figshare) was closed on 2027-01-02 as withdrawn by its author, not declined: every automatic check had passed, and the rules in force when it was opened would have allowed it. It carries no `declined` label, so the yearly report does not count it as declined.
+- The four entries above were written by a pull request of their own, and give their numbers in words, as for pull requests 315 to 321.
+
 ## 2027-01-01
 
 - Sophaxis is set out as a non-profit organisation that continues beyond a hobby. The operator decided this on 2027-01-01 (Japan time). The Disclaimer has a new section, "What kind of activity Sophaxis is": an international NGO run by one person and a non-profit organisation, with no legal personality, in law the operator's own activity, not a business run for income and not a for-profit organisation. It fits Vercel's Hobby plan because it is non-commercial ("personal or non-commercial use", section 4), not because it is a hobby. The contact page and the README drop the hobby and personal-shelf wording, and the legal records note the decision without saying whether any filing was made. The check that held the old sentences holds the new ones and refuses the hobby wording (pull request 321).
