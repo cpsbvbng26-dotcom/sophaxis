@@ -1362,7 +1362,7 @@ console.log('\n35. General terms: notice of changes, precedence, severability, w
   const site = JSON.parse(read(path.join(ROOT, 'site.json')));
   ok('a change against authors or readers is announced on the top page at least 14 days ahead, with what changes and from when; others take effect on the date shown, never before publication; changes follow Civil Code Article 548-4, and silence or continued use is not agreement',
     terms.includes('is announced on the top page before it takes effect, with what changes and from which date.') && terms.includes('The announcement comes at least 14 days ahead')
-    && terms.includes('Other changes, such as clearer wording or new examples, take effect on the date the page shows, which is never before the day they are published.')
+    && terms.includes('Other changes, such as clearer wording or new examples, take effect on the day they are published, which is the date the page shows.')
     && terms.includes('A change is made only as Article 548-4 of Japan\'s Civil Code allows') && terms.includes('Silence, or continuing to use Sophaxis, is not taken as agreement to a change.')
     && !/means accepting it/.test(terms) && terms.includes('A person who does not accept a change can stop using Sophaxis'));
   ok('the announcement is one setting in site.json, and the top page shows it exactly when it is set',
@@ -2724,6 +2724,10 @@ console.log('\n57. The Japanese translations of the policies and the Disclaimer 
       && enHtml.includes(pair) && jaHtml.includes(pair) && /<html lang="ja"/.test(jaHtml)
       && sitemap.includes(dir + slug + '.ja.html</loc><lastmod>' + jaDate + '</lastmod>'));
   }
+  /* 2027-01-02: a person who agreed through a Japanese form may rely on the more favourable Japanese reading, in both languages. */
+  ok('the Terms let a person who agreed in Japanese rely on the more favourable Japanese translation, in both languages',
+    read(path.join(ROOT, 'policies', 'terms.md')).includes('- A person who agreed to these terms through a Japanese form may rely on the Japanese translation where it is more favourable to them than the English text.\n')
+    && read(path.join(ROOT, 'policies', 'terms.ja.md')).includes('- 日本語の様式でこの規約に同意した人は、訳のほうが英語の文より自分に有利な場合には、その訳に拠ることができます。\n'));
   ok('the Terms say that the English text applies where a translation differs', read(path.join(ROOT, 'policies', 'terms.md')).includes('These terms are written in English, and a Japanese translation is published. Where the translation differs from the English text, the English text applies.'));
 }
 
