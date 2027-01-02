@@ -139,7 +139,7 @@ A change that takes away or narrows a right of authors or readers, or adds a dut
 The announcement comes at least 14 days ahead, unless the law or an urgent problem, such as a security or legal risk, requires the change sooner.
 Even then, the change is announced before it takes effect.
 Each change to a policy is also entered, on the day it is published or announced, in the [feed of policy changes](https://sophaxis.vercel.app/policies/changes.xml), which carries nothing else.
-Other changes, such as clearer wording or new examples, take effect on the date the page shows, which is never before the day they are published.
+Other changes, such as clearer wording or new examples, take effect on the day they are published, which is the date the page shows.
 A change is made only as Article 548-4 of Japan's Civil Code allows: when it is in the general interest of authors and readers, or when it does not go against the purpose for which these terms were agreed and is reasonable in the light of the need for it, the appropriateness of its content, this section and the other circumstances of the change.
 Silence, or continuing to use Sophaxis, is not taken as agreement to a change.
 A person who does not accept a change can stop using Sophaxis, and an author can withdraw their works under the [Withdrawal Policy](https://sophaxis.vercel.app/policies/withdrawal.html).
@@ -198,6 +198,7 @@ Sophaxis is run from Japan and can be read from anywhere.
 - These terms are governed by the laws of Japan. Where the law of a person's own country gives them protection that cannot be set aside by agreement, such as the protection of consumers, that protection still applies.
 - A person outside Japan who may sue in the courts of their own country under that country's law keeps that right; the agreement on the court above does not take it away.
 - These terms are written in English, and a Japanese translation is published. Where the translation differs from the English text, the English text applies.
+- A person who agreed to these terms through a Japanese form may rely on the Japanese translation where it is more favourable to them than the English text.
 
 ## GitHub and Vercel
 
@@ -3971,7 +3972,7 @@ Sophaxis は、運営者を日本の消費者契約法の事業者であるも�
 告知は少なくとも 14 日前に行います。ただし、法令や、安全や法的なリスクのような差し迫った問題が、より早い変更を求める場合は、この限りではありません。
 その場合でも、変更は効力を持つ前に告知します。
 規程の変更は、公表または告知した日に、[規程の変更の配信](https://sophaxis.vercel.app/policies/changes.xml)にも載せます。この配信には、ほかのものを載せません。
-文をわかりやすくすることや、例を足すことのようなほかの変更は、頁に示した日に効力を持ちます。その日が公開の日より前になることはありません。
+文をわかりやすくすることや、例を足すことのようなほかの変更は、公開した日に効力を持ちます。頁に示す日は、その公開の日です。
 変更は、日本の民法第 548 条の 4 が認めるときにだけ行います。著者と読者の一般の利益に合うとき、または、この規約による契約をした目的に反せず、かつ、変更の必要性、変更後の中身の相当性、この節の定めその他の事情に照らして合理的なときです。
 黙っていることや、Sophaxis を使い続けることを、変更への同意とはみなしません。
 変更を受け入れない人は Sophaxis の利用をやめることができ、著者は[撤回の規程](https://sophaxis.vercel.app/policies/withdrawal.ja.html)に沿って自分の作品を撤回できます。
@@ -4030,6 +4031,7 @@ Sophaxis は日本から運営しており、どこからでも読めます。
 - この規約は日本法に準拠します。その人自身の国の法令が、合意で排除できない保護、たとえば消費者の保護を与えている場合、その保護は引き続き適用されます。
 - 日本国外の人が、自国の法令に基づいて自国の裁判所に訴えることができる場合、その権利は残ります。上の裁判所についての合意が、それを奪うことはありません。
 - この規約は英語で書かれており、この日本語の訳を公開しています。訳が英語の文と食い違う場合は、英語の文が適用されます。
+- 日本語の様式でこの規約に同意した人は、訳のほうが英語の文より自分に有利な場合には、その訳に拠ることができます。
 
 ## GitHub と Vercel
 
