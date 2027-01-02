@@ -1940,7 +1940,11 @@ console.log('\n42. The weekly watch says why a save failed, and whether a copy e
   const Wsp = require('../tools/watch.js');
   ok('saves to the Internet Archive are a minute apart, and a refused save is tried twice more, after longer waits',
     Wsp.SAVE_GAP_MS >= 60000 && Wsp.RETRY_WAITS_MS.length === 2 && Wsp.RETRY_WAITS_MS[0] >= 120000 && Wsp.RETRY_WAITS_MS[1] > Wsp.RETRY_WAITS_MS[0]
-    && read(path.join(ROOT, 'tools', 'watch.js')).includes('await pause(SAVE_GAP_MS);'));
+    && read(path.join(ROOT, 'tools', 'watch.js')).includes('await wait(SAVE_GAP_MS);'));
+  /* 2027-01-02: a refused save counts only if the archive holds the bytes served now afterwards. The cases run in
+   * verification/archive_fixture.js (fixture answers). */
+  ok('every address is still asked to be saved; a refused save counts only if the archive then holds the bytes served now; an earlier version, no capture or an unreadable index is "not held" (fixture answers)',
+    require('child_process').spawnSync(process.execPath, [path.join(ROOT, 'verification', 'archive_fixture.js')], { stdio: 'inherit' }).status === 0);
   ok('a save is tried again on any answer other than success, not only on 429 (the archive once answered 404 for a served PDF)',
     w.includes('if (r.ok) break;') && !w.includes('if (r.status !== 429) break;'));
   ok('lookups of a published version are spaced, and one refused with 429 is tried twice more, after longer waits, without adding anything twice',
