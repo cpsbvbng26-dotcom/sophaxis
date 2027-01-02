@@ -147,23 +147,56 @@ function archiveUrls(list) {
     .concat(shown.flatMap((p) => (p.pdfs || []).map((x) => SITE.baseUrl + 'pdf/' + x.file)));
 }
 
+/* Whether the Internet Archive already holds the page as it is served now (2027-01-02). The latest capture of the address
+ * in the archive's CDX index is fetched unchanged (the id_ form) and its bytes are compared with the bytes served now.
+ * Only byte-for-byte equality counts: a capture of an earlier version, no capture, or any answer that cannot be read
+ * gives null. Returns the timestamp of the capture that holds the page.
+ * From 2026-12-14 every anonymous save from the runners of GitHub Actions was answered 429 from the first request on,
+ * after the archive put protections against automated traffic in place (its blog, 2026-09-15), while the archive still
+ * held the pages. The save is still asked for every week; a refusal is judged by what the archive holds. */
+async function heldCopy(u, get = request) {
+  const bytes = async (url) => {
+    const r = await get(url, { signal: AbortSignal.timeout(60000) });
+    if (!r.ok) throw new Error('HTTP ' + r.status + ' for ' + url);
+    return crypto.createHash('sha256').update(Buffer.from(await r.arrayBuffer())).digest('hex');
+  };
+  const now = await bytes(u);
+  const r = await get('https://web.archive.org/cdx/search/cdx?output=json&fl=timestamp&filter=statuscode:200&limit=-1&url=' + encodeURIComponent(u), { signal: AbortSignal.timeout(60000) });
+  if (!r.ok) throw new Error('HTTP ' + r.status + ' from the CDX index');
+  const rows = JSON.parse(await r.text() || '[]');
+  const ts = rows.length > 1 && rows[rows.length - 1][0];
+  if (!/^\d{14}$/.test(String(ts))) return null;
+  return (await bytes('https://web.archive.org/web/' + ts + 'id_/' + u)) === now ? ts : null;
+}
+
+/* heldCopy, with what could not be read logged and read as "not held". */
+async function held(u, get) {
+  try { return await heldCopy(u, get); } catch (e) { console.log('held copy unknown for ' + u + ': ' + describe(e)); return null; }
+}
+
 /* Save addresses to the Internet Archive, spaced and retried as above. Used by the weekly watch and, for the pages
- * a push changed, by tools/indexnow.js. A failure is logged and does not stop the others. */
-async function saveToArchive(urls, list = records(path.join(ROOT, 'data', 'papers'))) {
+ * a push changed, by tools/indexnow.js. A failure is logged and does not stop the others.
+ * A save that is refused still counts if, afterwards, the archive holds the bytes served now (a save answered 429 on
+ * 2026-12-28 still made a capture; an earlier capture of the same bytes counts too). Anything else is a failure. */
+async function saveToArchive(urls, list = records(path.join(ROOT, 'data', 'papers')), { get = request, wait = pause } = {}) {
   const failed = [];
   for (const u of savable(urls, list)) {
     let saved = false;
     for (let attempt = 0; attempt <= RETRY_WAITS_MS.length; attempt++) {
-      if (attempt) await pause(RETRY_WAITS_MS[attempt - 1]);
+      if (attempt) await wait(RETRY_WAITS_MS[attempt - 1]);
       try {
-        const r = await request('https://web.archive.org/save/' + u);
+        const r = await get('https://web.archive.org/save/' + u);
         console.log('archive ' + r.status + ' ' + u);
         saved = r.ok;
         if (r.ok) break;
       } catch (e) { console.log('archive failed ' + u + ': ' + describe(e)); }
     }
+    if (!saved) {
+      const after = await held(u, get);
+      if (after) { console.log('the save was refused, but the archive holds the current copy ' + after + ' ' + u); saved = true; }
+    }
     if (!saved) failed.push(u);
-    await pause(SAVE_GAP_MS);
+    await wait(SAVE_GAP_MS);
   }
   /* The addresses whose save did not succeed after every try (2026-11-15): the weekly watch reports them and fails. */
   return failed;
@@ -373,6 +406,6 @@ async function main() {
   if (notChecked.length || unsavedUrls.length) throw new Error(notChecked.length + ' not checked and ' + unsavedUrls.length + ' not saved; the weekly issue says which');
 }
 
-module.exports = { copyReadings, copyProblems, copyTable, saveToArchive, savable, homeSavable, unsaved, compare, followed, newVersions, candidateNote, publishedProblems, archiveUrls, report, describe, fromOpenAlex, indexTable, SAVE_GAP_MS, RETRY_WAITS_MS, LOOKUP_GAP_MS, LOOKUP_RETRY_WAITS_MS, OPENALEX_GAP_MS, MARK };
+module.exports = { heldCopy, copyReadings, copyProblems, copyTable, saveToArchive, savable, homeSavable, unsaved, compare, followed, newVersions, candidateNote, publishedProblems, archiveUrls, report, describe, fromOpenAlex, indexTable, SAVE_GAP_MS, RETRY_WAITS_MS, LOOKUP_GAP_MS, LOOKUP_RETRY_WAITS_MS, OPENALEX_GAP_MS, MARK };
 
 if (require.main === module) main().catch((e) => { console.error(e.message); process.exit(1); });
